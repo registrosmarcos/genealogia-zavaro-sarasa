@@ -1,0 +1,291 @@
+import { useEffect } from 'react';
+import {
+  X,
+  Calendar,
+  MapPin,
+  Briefcase,
+  Ship,
+  BookOpen,
+  Users,
+  ZoomIn,
+} from 'lucide-react';
+import type { Persona } from '../data/genealogia';
+import { RAMAS, PERSONAS } from '../data/genealogia';
+import { MonogramaPersona } from './MonogramaPersona';
+import type { LightboxItem } from './LightboxModal';
+
+interface PersonaModalProps {
+  persona: Persona;
+  onClose: () => void;
+  onSelectPersona: (persona: Persona) => void;
+  onOpenLightbox: (item: LightboxItem) => void;
+}
+
+export function PersonaModal({
+  persona,
+  onClose,
+  onSelectPersona,
+  onOpenLightbox,
+}: PersonaModalProps) {
+  const ramaInfo = RAMAS.find((r) => r.id === persona.rama);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKey);
+    document.body.style.overflow = 'hidden';
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      document.body.style.overflow = '';
+    };
+  }, [onClose]);
+
+  const buscarPersonaVinculada = (textoNombre: string): Persona | undefined => {
+    const normalizado = textoNombre.toLowerCase();
+    return PERSONAS.find(
+      (p) =>
+        p.id !== persona.id &&
+        (normalizado.includes(p.nombreCorto.toLowerCase()) ||
+          p.nombreCompleto.toLowerCase().includes(normalizado.split('(')[0].trim()))
+    );
+  };
+
+  const fechasResumen = [persona.nacimientoFecha, persona.fallecimientoFecha]
+    .filter(Boolean)
+    .join(' – ');
+
+  return (
+    <div
+      className="fixed inset-0 z-40 flex items-center justify-center bg-[#1F2421]/75 p-4 md:p-6 backdrop-blur-xs"
+      role="dialog"
+      aria-modal="true"
+      aria-label={persona.nombreCompleto}
+      onClick={onClose}
+    >
+      <div
+        className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto bg-[#FCFBF8] border border-[#D8CFC2] rounded-lg shadow-2xl"
+        onClick={(e) => e.stopPropagation()}
+      >
+        {/* Header */}
+        <div className="sticky top-0 z-10 flex items-start justify-between gap-4 px-6 py-4 bg-[#F7F4EE]/95 backdrop-blur-xs border-b border-[#E4DDD1]">
+          <div>
+            <div className="flex flex-wrap items-center gap-2 text-xs font-medium">
+              <span className="px-2.5 py-0.5 rounded-full bg-[#0F5F63]/10 text-[#0F5F63] border border-[#0F5F63]/20">
+                {ramaInfo?.nombre}
+              </span>
+              <span className="text-[#8C7355]">{persona.etiquetaGeneracion}</span>
+              {persona.notaNumero && (
+                <span className="text-[#1F2421]/55">· Nota ({persona.notaNumero})</span>
+              )}
+            </div>
+            <h2 className="font-serif text-2xl md:text-3xl text-[#1F2421] mt-1.5 leading-snug">
+              {persona.nombreCompleto}
+            </h2>
+            {persona.hebreo && (
+              <p className="text-base text-[#8C7355] mt-0.5" dir="rtl">
+                {persona.hebreo}
+              </p>
+            )}
+          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            className="p-2 rounded-full text-[#1F2421]/70 hover:text-[#1F2421] hover:bg-[#E4DDD1]/60 transition-colors cursor-pointer shrink-0"
+            aria-label="Cerrar ficha"
+          >
+            <X className="w-6 h-6" />
+          </button>
+        </div>
+
+        {/* Body */}
+        <div className="p-6 md:p-8 grid grid-cols-1 md:grid-cols-[220px_1fr] gap-6 md:gap-8">
+          {/* Portrait or Typographic Monogram */}
+          <div>
+            <div className="aspect-[3/4] w-full max-w-[240px] mx-auto rounded-md overflow-hidden border border-[#D8CFC2] bg-[#EFEAE0] relative group">
+              {persona.foto ? (
+                <>
+                  <img
+                    src={persona.foto}
+                    alt={persona.nombreCompleto}
+                    className={`w-full h-full ${
+                      persona.esRetratoVertical
+                        ? 'object-cover object-top'
+                        : 'object-cover object-center'
+                    }`}
+                  />
+                  <button
+                    type="button"
+                    onClick={() =>
+                      onOpenLightbox({
+                        src: persona.foto!,
+                        titulo: persona.nombreCompleto,
+                        pie: persona.biografia,
+                        anio: fechasResumen || undefined,
+                        lugar: persona.nacimientoLugar || persona.lugaresClave?.[0],
+                      })
+                    }
+                    className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md bg-[#1F2421]/80 text-[#F7F4EE] text-xs font-medium hover:bg-[#0F5F63] transition-colors cursor-pointer"
+                  >
+                    <ZoomIn className="w-3.5 h-3.5" />
+                    Ampliar
+                  </button>
+                </>
+              ) : (
+                <MonogramaPersona
+                  nombre={persona.nombreCorto}
+                  fechas={fechasResumen || undefined}
+                  lugar={persona.nacimientoLugar}
+                  hebreo={persona.hebreo}
+                />
+              )}
+            </div>
+          </div>
+
+          {/* Details */}
+          <div className="space-y-5">
+            {/* Vital data */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+              {(persona.nacimientoFecha || persona.nacimientoLugar) && (
+                <div className="p-3 rounded-md bg-[#F7F4EE] border border-[#E4DDD1]">
+                  <div className="flex items-center gap-1.5 text-xs uppercase tracking-wider text-[#8C7355] font-semibold">
+                    <Calendar className="w-3.5 h-3.5" /> Nacimiento
+                  </div>
+                  <p className="mt-1 font-medium text-[#1F2421]">
+                    {persona.nacimientoFecha || 'Fecha sin precisar'}
+                  </p>
+                  {persona.nacimientoLugar && (
+                    <p className="text-[#1F2421]/75 mt-0.5">{persona.nacimientoLugar}</p>
+                  )}
+                </div>
+              )}
+
+              {(persona.fallecimientoFecha || persona.fallecimientoLugar) && (
+                <div className="p-3 rounded-md bg-[#F7F4EE] border border-[#E4DDD1]">
+                  <div className="flex items-center gap-1.5 text-xs uppercase tracking-wider text-[#8C7355] font-semibold">
+                    <Calendar className="w-3.5 h-3.5" /> Fallecimiento
+                  </div>
+                  <p className="mt-1 font-medium text-[#1F2421]">
+                    {persona.fallecimientoFecha || 'Fecha sin precisar'}
+                  </p>
+                  {persona.fallecimientoLugar && (
+                    <p className="text-[#1F2421]/75 mt-0.5">{persona.fallecimientoLugar}</p>
+                  )}
+                </div>
+              )}
+            </div>
+
+            {/* Oficio, religión, barco */}
+            <div className="space-y-2 text-sm md:text-base">
+              {persona.oficio && (
+                <div className="flex items-start gap-2.5">
+                  <Briefcase className="w-4 h-4 text-[#0F5F63] mt-1 shrink-0" />
+                  <p>
+                    <span className="font-semibold text-[#1F2421]">Oficio: </span>
+                    <span className="text-[#1F2421]/85">{persona.oficio}</span>
+                  </p>
+                </div>
+              )}
+              {persona.religion && (
+                <div className="flex items-start gap-2.5">
+                  <BookOpen className="w-4 h-4 text-[#8C7355] mt-1 shrink-0" />
+                  <p>
+                    <span className="font-semibold text-[#1F2421]">Tradición / Fe: </span>
+                    <span className="text-[#1F2421]/85">{persona.religion}</span>
+                  </p>
+                </div>
+              )}
+              {persona.barco && (
+                <div className="flex items-start gap-2.5">
+                  <Ship className="w-4 h-4 text-[#0F5F63] mt-1 shrink-0" />
+                  <p>
+                    <span className="font-semibold text-[#1F2421]">Travesía: </span>
+                    <span className="text-[#0F5F63] font-medium">{persona.barco}</span>
+                  </p>
+                </div>
+              )}
+            </div>
+
+            {/* Biografía */}
+            <div className="pt-3 border-t border-[#E4DDD1]">
+              <h3 className="font-serif text-lg text-[#0F5F63] mb-2">
+                Nota biográfica e histórica
+              </h3>
+              <p className="text-base leading-relaxed text-[#1F2421]/90">
+                {persona.biografia}
+              </p>
+            </div>
+
+            {/* Vínculos familiares */}
+            {(persona.padres?.length || persona.conyuges?.length || persona.hijos?.length) && (
+              <div className="pt-3 border-t border-[#E4DDD1] space-y-3">
+                <h3 className="font-serif text-lg text-[#0F5F63] flex items-center gap-2">
+                  <Users className="w-4 h-4" /> Vínculos familiares
+                </h3>
+
+                {[
+                  { etiqueta: 'Padres', lista: persona.padres },
+                  { etiqueta: 'Cónyuge', lista: persona.conyuges },
+                  { etiqueta: 'Hijos / Descendencia', lista: persona.hijos },
+                ]
+                  .filter((g) => g.lista && g.lista.length > 0)
+                  .map((grupo) => (
+                    <div key={grupo.etiqueta} className="text-sm">
+                      <span className="font-semibold text-[#8C7355] uppercase tracking-wider text-xs block mb-1.5">
+                        {grupo.etiqueta}
+                      </span>
+                      <div className="flex flex-wrap gap-2">
+                        {grupo.lista!.map((nombre) => {
+                          const vinculada = buscarPersonaVinculada(nombre);
+                          if (vinculada) {
+                            return (
+                              <button
+                                key={nombre}
+                                type="button"
+                                onClick={() => onSelectPersona(vinculada)}
+                                className="px-3 py-1 rounded-full bg-[#0F5F63]/10 text-[#0F5F63] hover:bg-[#0F5F63] hover:text-white transition-colors font-medium cursor-pointer text-sm"
+                              >
+                                {nombre}
+                              </button>
+                            );
+                          }
+                          return (
+                            <span
+                              key={nombre}
+                              className="px-3 py-1 rounded-full bg-[#F7F4EE] border border-[#E4DDD1] text-[#1F2421]/80 text-sm"
+                            >
+                              {nombre}
+                            </span>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  ))}
+              </div>
+            )}
+
+            {/* Lugares clave */}
+            {persona.lugaresClave && persona.lugaresClave.length > 0 && (
+              <div className="pt-3 border-t border-[#E4DDD1]">
+                <span className="font-semibold text-[#8C7355] uppercase tracking-wider text-xs block mb-2">
+                  Lugares asociados
+                </span>
+                <div className="flex flex-wrap gap-2">
+                  {persona.lugaresClave.map((lugar) => (
+                    <span
+                      key={lugar}
+                      className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-[#EFEAE0] text-[#1F2421]/85 text-sm"
+                    >
+                      <MapPin className="w-3.5 h-3.5 text-[#8C7355]" />
+                      {lugar}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
