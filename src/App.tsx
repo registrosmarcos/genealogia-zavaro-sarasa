@@ -8,6 +8,7 @@ import {
   BookOpen,
   Images,
   Type,
+  Palette,
 } from 'lucide-react';
 import { METADATOS_PROYECTO, PERSONAS } from './data/genealogia';
 import type { Persona, RamaId } from './data/genealogia';
@@ -15,22 +16,31 @@ import { PortadaSection } from './components/PortadaSection';
 import { ArbolSection } from './components/ArbolSection';
 import { TravesiasSection } from './components/TravesiasSection';
 import { ZabbarSection } from './components/ZabbarSection';
+import { MemoriaColorSection } from './components/MemoriaColorSection';
 import { GaleriaSection } from './components/GaleriaSection';
 import { PersonaModal } from './components/PersonaModal';
 import { LightboxModal } from './components/LightboxModal';
 import type { LightboxItem } from './components/LightboxModal';
 
-type SectionId = 'portada' | 'arbol' | 'travesias' | 'zabbar' | 'galeria';
+type SectionId = 'portada' | 'arbol' | 'travesias' | 'zabbar' | 'color' | 'galeria';
 
 const NAV_ITEMS: { id: SectionId; label: string; icon: typeof Home }[] = [
-  { id: 'portada', label: 'Portada y Documental', icon: Home },
-  { id: 'arbol', label: 'Árbol Genealógico', icon: GitBranch },
-  { id: 'travesias', label: 'Travesías y Casas', icon: Compass },
+  { id: 'portada', label: 'Portada', icon: Home },
+  { id: 'arbol', label: 'Árbol', icon: GitBranch },
+  { id: 'travesias', label: 'Travesías', icon: Compass },
   { id: 'zabbar', label: 'Zabbar de Sefarad', icon: BookOpen },
+  { id: 'color', label: 'Fotos a Color', icon: Palette },
   { id: 'galeria', label: 'Galería', icon: Images },
 ];
 
-const VALID_SECTIONS: SectionId[] = ['portada', 'arbol', 'travesias', 'zabbar', 'galeria'];
+const VALID_SECTIONS: SectionId[] = [
+  'portada',
+  'arbol',
+  'travesias',
+  'zabbar',
+  'color',
+  'galeria',
+];
 
 export default function App() {
   const [seccion, setSeccion] = useState<SectionId>('portada');
@@ -220,9 +230,16 @@ export default function App() {
             onSelectPersona={abrirPersona}
           />
         )}
+        {seccion === 'color' && (
+          <MemoriaColorSection
+            onOpenLightbox={(items, idx) => setLightbox({ items, index: idx })}
+            onSelectPersona={abrirPersona}
+          />
+        )}
         {seccion === 'galeria' && (
           <GaleriaSection
             onOpenLightbox={(items, idx) => setLightbox({ items, index: idx })}
+            onGoToColor={() => irASeccion('color')}
           />
         )}
       </main>
@@ -262,6 +279,14 @@ export default function App() {
               className="hover:text-[#0F5F63] cursor-pointer"
             >
               Zabbar de Sefarad
+            </button>
+            <span>·</span>
+            <button
+              type="button"
+              onClick={() => irASeccion('color')}
+              className="hover:text-[#0F5F63] cursor-pointer"
+            >
+              Fotos a Color
             </button>
             <span>·</span>
             <button

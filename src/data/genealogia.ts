@@ -93,6 +93,20 @@ export interface ElementoGaleria {
   destacada?: boolean;
 }
 
+export interface FotoColorArchivo {
+  id: string;
+  src: string;
+  originalBnSrc?: string;
+  titulo: string;
+  pie: string;
+  anio: string;
+  lugar: string;
+  tipo: 'retratos' | 'escenas';
+  rama: RamaId;
+  esRetratoVertical: boolean;
+  personasVinculadas?: { id: string; nombre: string }[];
+}
+
 export const METADATOS_PROYECTO = {
   titulo: 'Familia Zavaro – Sarasa',
   periodo: '1627–2027',
@@ -1884,5 +1898,147 @@ export const GALERIA: ElementoGaleria[] = [
     lugar: 'Mar del Plata, Argentina',
     categoria: 'presente',
     rama: 'italia',
+  },
+];
+
+export const FOTOS_COLOR: FotoColorArchivo[] = [
+  {
+    id: 'color-01',
+    src: './images/color/01_roberto_zavaro_color.jpg',
+    originalBnSrc: './images/familia/roberto_zavaro_hd.jpg',
+    titulo: 'Roberto Zavaro (Bejor Nissim)',
+    pie: 'Restauración cromática del retrato de Roberto Zavaro (Constantinopla, 1899 – Mar del Plata, 1973), abuelo paterno y fundador del hogar en Saavedra 2337.',
+    anio: 'Constantinopla 1899 – Mar del Plata 1973',
+    lugar: 'Mar del Plata, Argentina',
+    tipo: 'retratos',
+    rama: 'sefarad',
+    esRetratoVertical: true,
+    personasVinculadas: [{ id: 'roberto-zavaro', nombre: 'Roberto Zavaro' }],
+  },
+  {
+    id: 'color-02',
+    src: './images/color/02_antonio_sarasa_color.jpg',
+    originalBnSrc: './images/familia/antonio_sarasa_hd.jpg',
+    titulo: 'Antonio Sarasa',
+    pie: 'Retrato restaurado a color de Antonio Sarasa (1916–1960), hijo de Antonio Gregorio Sarasa y Valentina Garós, comerciante de bebidas gaseosas en Mar del Plata.',
+    anio: '1916–1960',
+    lugar: 'Mar del Plata, Argentina',
+    tipo: 'retratos',
+    rama: 'aragon',
+    esRetratoVertical: true,
+    personasVinculadas: [{ id: 'antonio-sarasa', nombre: 'Antonio Sarasa' }],
+  },
+  {
+    id: 'color-03',
+    src: './images/color/03_mirta_tiribelli_color.jpg',
+    originalBnSrc: './images/familia/mirta_tiribelli_hd.jpg',
+    titulo: 'Mirta Esther Tiribelli',
+    pie: 'Versión a color del retrato de estudio de Mirta Esther Tiribelli (1924–2012), esposa de Antonio Sarasa y madre de María Teresa y Susana.',
+    anio: 'c. 1945',
+    lugar: 'Mar del Plata, Argentina',
+    tipo: 'retratos',
+    rama: 'italia',
+    esRetratoVertical: true,
+    personasVinculadas: [{ id: 'mirta-esther-tiribelli', nombre: 'Mirta Esther Tiribelli' }],
+  },
+  {
+    id: 'color-04',
+    src: './images/color/04_mirta_tiribelli_joven_color.jpg',
+    titulo: 'Mirta Esther Tiribelli (retrato juvenil del álbum)',
+    pie: 'Retrato juvenil conservado en el álbum familiar de Mar del Plata, digitalizado y restaurado a color en formato vertical.',
+    anio: 'Década de 1940',
+    lugar: 'Mar del Plata, Argentina',
+    tipo: 'retratos',
+    rama: 'italia',
+    esRetratoVertical: true,
+    personasVinculadas: [{ id: 'mirta-esther-tiribelli', nombre: 'Mirta Esther Tiribelli' }],
+  },
+  {
+    id: 'color-05',
+    src: './images/color/05_giuseppe_pepe_tiribelli_color.jpg',
+    originalBnSrc: './images/familia/giuseppe_tiribelli_hd.jpg',
+    titulo: 'Giuseppe Matteo Filippo (José «Pepe») Tiribelli',
+    pie: 'Retrato ovalado enmarcado y restaurado a color de José «Pepe» Tiribelli (Sant’Angelo in Vado, 1878 – Mar del Plata, 1956), cofundador de Tiribelli Hnos.',
+    anio: 'Primera mitad s. XX',
+    lugar: 'Mar del Plata, Argentina',
+    tipo: 'retratos',
+    rama: 'italia',
+    esRetratoVertical: true,
+    personasVinculadas: [{ id: 'giuseppe-tiribelli', nombre: 'José «Pepe» Tiribelli' }],
+  },
+  {
+    id: 'color-06',
+    src: './images/color/06_josefa_pepa_sueyro_color.jpg',
+    originalBnSrc: './images/familia/josefa_sueyro_hd.jpg',
+    titulo: 'Josefa «Pepa» Sueyro',
+    pie: 'Restauración a color de Josefa «Pepa» Sueyro (Mar de Ajó, 1886 – Mar del Plata, 1956), hija de inmigrantes gallegos de Pontevedra.',
+    anio: 'Primera mitad s. XX',
+    lugar: 'Mar del Plata, Argentina',
+    tipo: 'retratos',
+    rama: 'galicia',
+    esRetratoVertical: true,
+    personasVinculadas: [{ id: 'josefa-sueyro', nombre: 'Josefa «Pepa» Sueyro' }],
+  },
+  {
+    id: 'color-07',
+    src: './images/color/07_familia_tiribelli_sueyro_estudio_color.jpg',
+    originalBnSrc: './images/familia/familia_tiribelli_sueyro_estudio.jpg',
+    titulo: 'Familia Tiribelli – Sueyro en estudio',
+    pie: 'Posado completo en estudio fotográfico de José «Pepe» Tiribelli y Josefa «Pepa» Sueyro junto a sus once hijos en Mar del Plata.',
+    anio: 'Década de 1920–1930',
+    lugar: 'Mar del Plata, Argentina',
+    tipo: 'escenas',
+    rama: 'italia',
+    esRetratoVertical: false,
+    personasVinculadas: [
+      { id: 'giuseppe-tiribelli', nombre: 'José «Pepe» Tiribelli' },
+      { id: 'josefa-sueyro', nombre: 'Josefa «Pepa» Sueyro' },
+      { id: 'mirta-esther-tiribelli', nombre: 'Mirta Esther Tiribelli' },
+    ],
+  },
+  {
+    id: 'color-08',
+    src: './images/color/08_familia_tiribelli_sueyro_reunion_color.jpg',
+    originalBnSrc: './images/familia/familia_tiribelli_sueyro_reunion.jpg',
+    titulo: 'Reunión familiar Tiribelli – Sueyro',
+    pie: 'Escena doméstica restaurada a color: José «Pepe» Tiribelli y Josefa «Pepa» Sueyro rodeados por sus hijas y nieta.',
+    anio: 'Década de 1940–1950',
+    lugar: 'Mar del Plata, Argentina',
+    tipo: 'escenas',
+    rama: 'italia',
+    esRetratoVertical: false,
+    personasVinculadas: [
+      { id: 'giuseppe-tiribelli', nombre: 'José «Pepe» Tiribelli' },
+      { id: 'josefa-sueyro', nombre: 'Josefa «Pepa» Sueyro' },
+    ],
+  },
+  {
+    id: 'color-09',
+    src: './images/color/09_encuentro_campestre_familia_color.jpg',
+    titulo: 'Encuentro campestre multigeneracional en Mar del Plata',
+    pie: 'Fotografía histórica al aire libre restaurada a color con cuatro generaciones reunidas alrededor de la abuela, niños sentados sobre la hierba y jóvenes con bicicletas.',
+    anio: 'Década de 1920–1930',
+    lugar: 'Mar del Plata, Argentina',
+    tipo: 'escenas',
+    rama: 'italia',
+    esRetratoVertical: false,
+    personasVinculadas: [
+      { id: 'felice-tiribelli', nombre: 'Félix Tiribelli' },
+      { id: 'agata-gostoli', nombre: 'Agata Gostoli' },
+      { id: 'giuseppe-tiribelli', nombre: 'José «Pepe» Tiribelli' },
+    ],
+  },
+  {
+    id: 'color-10',
+    src: './images/color/10_aserradero_tiribelli_hnos_color.jpg',
+    originalBnSrc: './images/familia/tiribelli_hnos_camiones.jpg',
+    titulo: 'Camiones y aserradero de Tiribelli Hnos. (Av. Independencia 2301)',
+    pie: 'Escena laboral restaurada a color frente a las instalaciones de Tiribelli Hnos. (Av. Independencia 2301, U.T. 375), con operarios cargando tirantes de madera.',
+    anio: 'Década de 1920–1930',
+    lugar: 'Mar del Plata, Argentina',
+    tipo: 'escenas',
+    rama: 'italia',
+    esRetratoVertical: false,
+    personasVinculadas: [{ id: 'giuseppe-tiribelli', nombre: 'José «Pepe» Tiribelli' }],
   },
 ];

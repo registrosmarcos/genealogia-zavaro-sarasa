@@ -1,11 +1,12 @@
 import { useMemo, useState } from 'react';
-import { ZoomIn, MapPin } from 'lucide-react';
-import { GALERIA, RAMAS } from '../data/genealogia';
+import { ZoomIn, MapPin, Palette, ArrowRight } from 'lucide-react';
+import { GALERIA, RAMAS, FOTOS_COLOR } from '../data/genealogia';
 import type { ElementoGaleria, RamaId } from '../data/genealogia';
 import type { LightboxItem } from './LightboxModal';
 
 interface GaleriaSectionProps {
   onOpenLightbox: (items: LightboxItem[], startIndex: number) => void;
+  onGoToColor?: () => void;
 }
 
 const CATEGORIAS: { id: 'todas' | ElementoGaleria['categoria']; label: string }[] = [
@@ -16,7 +17,10 @@ const CATEGORIAS: { id: 'todas' | ElementoGaleria['categoria']; label: string }[
   { id: 'presente', label: 'Presente familiar' },
 ];
 
-export function GaleriaSection({ onOpenLightbox }: GaleriaSectionProps) {
+export function GaleriaSection({
+  onOpenLightbox,
+  onGoToColor,
+}: GaleriaSectionProps) {
   const [categoria, setCategoria] = useState<'todas' | ElementoGaleria['categoria']>('todas');
   const [rama, setRama] = useState<RamaId | 'todas'>('todas');
 
@@ -55,6 +59,22 @@ export function GaleriaSection({ onOpenLightbox }: GaleriaSectionProps) {
           Pulsa cualquier imagen para abrirla en el visor a pantalla completa con su pie de
           foto detallado.
         </p>
+        {onGoToColor && (
+          <div className="mt-4 inline-flex flex-wrap items-center gap-3 px-4 py-2.5 rounded-lg bg-[#FAF7F0] border border-[#DFD7C8] text-sm">
+            <span className="inline-flex items-center gap-1.5 text-[#8A6724] font-semibold">
+              <Palette className="w-4 h-4 text-[#0F5F63]" />
+              ¿Buscas las restauraciones cromáticas?
+            </span>
+            <button
+              type="button"
+              onClick={onGoToColor}
+              className="inline-flex items-center gap-1 font-semibold text-[#0F5F63] hover:underline cursor-pointer"
+            >
+              Explora la sección Fotos a Color ({FOTOS_COLOR.length} piezas)
+              <ArrowRight className="w-4 h-4" />
+            </button>
+          </div>
+        )}
       </div>
 
       {/* Filters */}

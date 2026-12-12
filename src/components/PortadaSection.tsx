@@ -8,13 +8,22 @@ import {
   Images,
   Sparkles,
   ZoomIn,
+  Palette,
 } from 'lucide-react';
-import { METADATOS_PROYECTO, RAMAS, PERSONAS, GALERIA } from '../data/genealogia';
+import {
+  METADATOS_PROYECTO,
+  RAMAS,
+  PERSONAS,
+  GALERIA,
+  FOTOS_COLOR,
+} from '../data/genealogia';
 import type { RamaId } from '../data/genealogia';
 import type { LightboxItem } from './LightboxModal';
 
 interface PortadaSectionProps {
-  onNavigateSection: (section: 'arbol' | 'travesias' | 'zabbar' | 'galeria') => void;
+  onNavigateSection: (
+    section: 'arbol' | 'travesias' | 'zabbar' | 'color' | 'galeria'
+  ) => void;
   onSelectRama: (rama: RamaId) => void;
   onOpenLightbox: (items: LightboxItem[], startIndex: number) => void;
 }
@@ -33,6 +42,20 @@ export function PortadaSection({
     pie: d.pie,
     anio: d.anio,
     lugar: d.lugar,
+  }));
+
+  const muestraColor = [
+    FOTOS_COLOR[0],
+    FOTOS_COLOR[1],
+    FOTOS_COLOR[2],
+    FOTOS_COLOR[6],
+  ].filter(Boolean);
+  const muestraColorLightbox: LightboxItem[] = muestraColor.map((c) => ({
+    src: c.src,
+    titulo: c.titulo,
+    pie: c.pie,
+    anio: c.anio,
+    lugar: c.lugar,
   }));
 
   return (
@@ -186,6 +209,66 @@ export function PortadaSection({
                 </p>
               </div>
             )}
+          </div>
+        </div>
+      </section>
+
+      {/* MEMORIA FAMILIAR A COLOR (NUEVA COLECCIÓN) */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="archivo-card rounded-xl p-6 sm:p-8 bg-gradient-to-br from-[#FCFBF8] to-[#F3EEE4] space-y-6">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div>
+              <span className="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.22em] text-[#8A6724] font-semibold">
+                <Palette className="w-3.5 h-3.5 text-[#0F5F63]" />
+                Nueva sección · {FOTOS_COLOR.length} restauraciones cromáticas
+              </span>
+              <h2 className="font-serif text-2xl sm:text-3xl text-[#1F2421] mt-1">
+                Memoria familiar a color
+              </h2>
+              <p className="text-sm sm:text-base text-[#1F2421]/80 mt-2 max-w-2xl">
+                Retratos y escenas históricas restauradas a color desde el álbum real, con
+                comparativa directa frente a sus originales en blanco y negro.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => onNavigateSection('color')}
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-[#0F5F63] text-[#F7F4EE] text-sm font-semibold hover:bg-[#0A4346] transition-colors cursor-pointer self-start md:self-auto shrink-0"
+            >
+              Explorar las {FOTOS_COLOR.length} fotos a color
+              <ArrowRight className="w-4 h-4" />
+            </button>
+          </div>
+
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            {muestraColor.map((item, idx) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => onOpenLightbox(muestraColorLightbox, idx)}
+                className="group text-left rounded-lg overflow-hidden border border-[#D8CFC2] bg-[#FCFBF8] hover:border-[#0F5F63] transition-all cursor-pointer flex flex-col"
+              >
+                <div className="aspect-[4/3] w-full bg-[#EFEAE0] overflow-hidden relative">
+                  <img
+                    src={item.src}
+                    alt={item.titulo}
+                    loading="lazy"
+                    className={`w-full h-full object-cover ${
+                      item.esRetratoVertical ? 'object-top' : 'object-center'
+                    } group-hover:scale-[1.03] transition-transform duration-500`}
+                  />
+                  <span className="absolute bottom-2 right-2 p-1.5 rounded-sm bg-[#1F2421]/75 text-[#F7F4EE]">
+                    <ZoomIn className="w-3.5 h-3.5" />
+                  </span>
+                </div>
+                <div className="p-3">
+                  <p className="font-serif text-sm sm:text-base text-[#1F2421] group-hover:text-[#0F5F63] leading-snug">
+                    {item.titulo}
+                  </p>
+                  <p className="text-xs text-[#8C7355] mt-0.5">{item.anio}</p>
+                </div>
+              </button>
+            ))}
           </div>
         </div>
       </section>
