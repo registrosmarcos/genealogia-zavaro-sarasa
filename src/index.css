@@ -4,12 +4,14 @@
   --font-serif: "Playfair Display", "Cormorant Garamond", Georgia, serif;
   --font-display: "Cormorant Garamond", "Playfair Display", Georgia, serif;
   --font-sans: "Source Sans 3", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
   --color-marfil: #F7F4EE;
   --color-marfil-alt: #EFEAE0;
   --color-carbon: #1F2421;
   --color-petroleo: #0F5F63;
   --color-petroleo-oscuro: #0A4346;
   --color-sepia: #8C7355;
+  --color-ocre: #8A6724;
   --color-piedra: #D8CFC2;
 }
 

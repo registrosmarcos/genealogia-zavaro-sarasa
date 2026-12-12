@@ -52,7 +52,7 @@ export default function App() {
         const pid = raw.slice('persona/'.length);
         const found = PERSONAS.find((p) => p.id === pid);
         if (found) {
-          setSeccion('arbol');
+          setSeccion((prev) => (prev === 'portada' ? 'arbol' : prev));
           setPersonaActiva(found);
         }
         return;
@@ -217,6 +217,7 @@ export default function App() {
         {seccion === 'zabbar' && (
           <ZabbarSection
             onOpenLightbox={(items, idx) => setLightbox({ items, index: idx })}
+            onSelectPersona={abrirPersona}
           />
         )}
         {seccion === 'galeria' && (

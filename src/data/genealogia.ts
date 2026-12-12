@@ -540,6 +540,35 @@ export const PERSONAS: Persona[] = [
   // RAMA SEFARAD / CONSTANTINOPLA (Zavaro - Nahamias)
   // ========================
   {
+    id: 'estirpe-zavaro-sefarad',
+    nombreCompleto: 'Estirpe medieval Zavaro de Sefarad',
+    nombreCorto: 'Estirpe Zavaro (Sefarad)',
+    apellidoPrincipal: 'Zavaro',
+    hebreo: 'זאבארו · זבארו · זברו',
+    rama: 'sefarad',
+    generacion: 1,
+    etiquetaGeneracion: 'Raíz Medieval Sefardí (s. XII–XV)',
+    nacimientoFecha: 'Siglos XII–XV',
+    nacimientoLugar: 'Sefarad (Al-Ándalus · Cataluña · Pedraza y Cuéllar, Castilla)',
+    fallecimientoFecha: '1492 (Edicto de Expulsión)',
+    fallecimientoLugar: 'Diáspora hacia Portugal y Constantinopla',
+    oficio: 'Vinateros y podadores de viñas (żabbàr), comerciantes, recaudadores, albarderos y rabinos',
+    religion: 'Judía sefardita',
+    notaNumero: 13,
+    foto: './images/historicas/juderia_medieval_pedraza.jpg',
+    esRetratoVertical: false,
+    biografia:
+      'Estirpe sefardí cuyo apellido hereditario, adoptado en la Península Ibérica entre los siglos X y XII, proviene del término árabe y judeoárabe żabbàr («podador de viñas» / «vinatero», raíz hebrea זבר). Documentada en los protocolos de Juan Ferranz en la aljama de Pedraza (1422–1430) —con Yaco Zavaro, Orobella, Rabí Simanya, don Yuto Savaron, Çag, Levy y Abraham— y en Cuéllar (1488–1495). Tras la expulsión de 1492 y su paso por Portugal, arraigó durante cuatro siglos en Constantinopla (Balat, Hasköy y Ortaköy) conservando el judeoespañol hasta enlazar con Nisim Zavaro.',
+    hijos: ['Nisim Zavaro'],
+    lugaresClave: [
+      'Pedraza (Calle de Mediavilla)',
+      'Cuéllar',
+      'Girona y Barcelona',
+      'Oporto y Lisboa',
+      'Constantinopla (Balat y Hasköy)',
+    ],
+  },
+  {
     id: 'nisim-zavaro',
     nombreCompleto: 'Nisim Zavaro',
     nombreCorto: 'Nisim Zavaro',
