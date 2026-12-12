@@ -1,5 +1,13 @@
 import { useMemo, useState } from 'react';
-import { Palette, Sparkles, ZoomIn, MapPin, Contrast, User } from 'lucide-react';
+import {
+  Palette,
+  Sparkles,
+  ZoomIn,
+  MapPin,
+  Contrast,
+  User,
+  ArrowRight,
+} from 'lucide-react';
 import { FOTOS_COLOR, PERSONAS, RAMAS } from '../data/genealogia';
 import type { FotoColorArchivo, Persona } from '../data/genealogia';
 import type { LightboxItem } from './LightboxModal';
@@ -7,11 +15,13 @@ import type { LightboxItem } from './LightboxModal';
 interface MemoriaColorSectionProps {
   onOpenLightbox: (items: LightboxItem[], startIndex: number) => void;
   onSelectPersona: (persona: Persona) => void;
+  onGoToVida?: () => void;
 }
 
 export function MemoriaColorSection({
   onOpenLightbox,
   onSelectPersona,
+  onGoToVida,
 }: MemoriaColorSectionProps) {
   const [filtroTipo, setFiltroTipo] = useState<'todas' | 'retratos' | 'escenas'>(
     'todas'
@@ -79,6 +89,22 @@ export function MemoriaColorSection({
           archivo familiar. Conservamos intactos los originales monocromos para que
           puedas alternar y comparar cada retrato o escena histórica con un solo toque.
         </p>
+        {onGoToVida && (
+          <div className="mt-3 inline-flex flex-wrap items-center gap-3 px-4 py-2.5 rounded-lg bg-[#FAF7F0] border border-[#DFD7C8] text-sm">
+            <span className="inline-flex items-center gap-1.5 text-[#8A6724] font-semibold">
+              <Sparkles className="w-4 h-4 text-[#0F5F63]" />
+              ¿Quieres ver estos retratos respirar y moverse?
+            </span>
+            <button
+              type="button"
+              onClick={onGoToVida}
+              className="inline-flex items-center gap-1 font-semibold text-[#0F5F63] hover:underline cursor-pointer"
+            >
+              Entra en la sección Cobrando vida
+              <ArrowRight className="w-4 h-4" />
+            </button>
+          </div>
+        )}
       </div>
 
       {/* Controls Bar */}

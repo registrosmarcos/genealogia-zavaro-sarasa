@@ -9,6 +9,7 @@ import {
   Images,
   Type,
   Palette,
+  Sparkles,
 } from 'lucide-react';
 import { METADATOS_PROYECTO, PERSONAS } from './data/genealogia';
 import type { Persona, RamaId } from './data/genealogia';
@@ -17,12 +18,20 @@ import { ArbolSection } from './components/ArbolSection';
 import { TravesiasSection } from './components/TravesiasSection';
 import { ZabbarSection } from './components/ZabbarSection';
 import { MemoriaColorSection } from './components/MemoriaColorSection';
+import { CobrandoVidaSection } from './components/CobrandoVidaSection';
 import { GaleriaSection } from './components/GaleriaSection';
 import { PersonaModal } from './components/PersonaModal';
 import { LightboxModal } from './components/LightboxModal';
 import type { LightboxItem } from './components/LightboxModal';
 
-type SectionId = 'portada' | 'arbol' | 'travesias' | 'zabbar' | 'color' | 'galeria';
+type SectionId =
+  | 'portada'
+  | 'arbol'
+  | 'travesias'
+  | 'zabbar'
+  | 'color'
+  | 'vida'
+  | 'galeria';
 
 const NAV_ITEMS: { id: SectionId; label: string; icon: typeof Home }[] = [
   { id: 'portada', label: 'Portada', icon: Home },
@@ -30,6 +39,7 @@ const NAV_ITEMS: { id: SectionId; label: string; icon: typeof Home }[] = [
   { id: 'travesias', label: 'Travesías', icon: Compass },
   { id: 'zabbar', label: 'Zabbar de Sefarad', icon: BookOpen },
   { id: 'color', label: 'Fotos a Color', icon: Palette },
+  { id: 'vida', label: 'Cobrando vida', icon: Sparkles },
   { id: 'galeria', label: 'Galería', icon: Images },
 ];
 
@@ -39,6 +49,7 @@ const VALID_SECTIONS: SectionId[] = [
   'travesias',
   'zabbar',
   'color',
+  'vida',
   'galeria',
 ];
 
@@ -124,7 +135,7 @@ export default function App() {
           </button>
 
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-1" aria-label="Navegación principal">
+          <nav className="hidden xl:flex items-center gap-0.5" aria-label="Navegación principal">
             {NAV_ITEMS.map((item) => {
               const Icon = item.icon;
               const activo = seccion === item.id;
@@ -133,13 +144,13 @@ export default function App() {
                   key={item.id}
                   type="button"
                   onClick={() => irASeccion(item.id)}
-                  className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-md text-sm font-semibold transition-colors cursor-pointer ${
+                  className={`inline-flex items-center gap-1.5 px-2.5 py-2 rounded-md text-sm font-semibold whitespace-nowrap transition-colors cursor-pointer ${
                     activo
                       ? 'bg-[#0F5F63] text-[#F7F4EE]'
                       : 'text-[#1F2421]/80 hover:text-[#0F5F63] hover:bg-[#EFEAE0]'
                   }`}
                 >
-                  <Icon className="w-4 h-4" />
+                  <Icon className="w-4 h-4 shrink-0" />
                   {item.label}
                 </button>
               );
@@ -166,7 +177,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => setMenuMovilAbierto((v) => !v)}
-              className="lg:hidden p-2 rounded-md border border-[#D8CFC2] text-[#1F2421] hover:bg-[#EFEAE0] cursor-pointer"
+              className="xl:hidden p-2 rounded-md border border-[#D8CFC2] text-[#1F2421] hover:bg-[#EFEAE0] cursor-pointer"
               aria-label={menuMovilAbierto ? 'Cerrar menú' : 'Abrir menú'}
             >
               {menuMovilAbierto ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -177,7 +188,7 @@ export default function App() {
         {/* Mobile Drawer */}
         {menuMovilAbierto && (
           <nav
-            className="lg:hidden border-t border-[#D8CFC2] bg-[#FCFBF8] px-4 py-3 space-y-1 shadow-md"
+            className="xl:hidden border-t border-[#D8CFC2] bg-[#FCFBF8] px-4 py-3 space-y-1 shadow-md"
             aria-label="Navegación móvil"
           >
             {NAV_ITEMS.map((item) => {
@@ -234,7 +245,11 @@ export default function App() {
           <MemoriaColorSection
             onOpenLightbox={(items, idx) => setLightbox({ items, index: idx })}
             onSelectPersona={abrirPersona}
+            onGoToVida={() => irASeccion('vida')}
           />
+        )}
+        {seccion === 'vida' && (
+          <CobrandoVidaSection onSelectPersona={abrirPersona} />
         )}
         {seccion === 'galeria' && (
           <GaleriaSection
@@ -287,6 +302,14 @@ export default function App() {
               className="hover:text-[#0F5F63] cursor-pointer"
             >
               Fotos a Color
+            </button>
+            <span>·</span>
+            <button
+              type="button"
+              onClick={() => irASeccion('vida')}
+              className="hover:text-[#0F5F63] cursor-pointer"
+            >
+              Cobrando vida
             </button>
             <span>·</span>
             <button

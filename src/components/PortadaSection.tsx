@@ -9,6 +9,7 @@ import {
   Sparkles,
   ZoomIn,
   Palette,
+  Play,
 } from 'lucide-react';
 import {
   METADATOS_PROYECTO,
@@ -16,13 +17,14 @@ import {
   PERSONAS,
   GALERIA,
   FOTOS_COLOR,
+  VIDEOS_COBRANDO_VIDA,
 } from '../data/genealogia';
 import type { RamaId } from '../data/genealogia';
 import type { LightboxItem } from './LightboxModal';
 
 interface PortadaSectionProps {
   onNavigateSection: (
-    section: 'arbol' | 'travesias' | 'zabbar' | 'color' | 'galeria'
+    section: 'arbol' | 'travesias' | 'zabbar' | 'color' | 'vida' | 'galeria'
   ) => void;
   onSelectRama: (rama: RamaId) => void;
   onOpenLightbox: (items: LightboxItem[], startIndex: number) => void;
@@ -209,6 +211,68 @@ export function PortadaSection({
                 </p>
               </div>
             )}
+          </div>
+        </div>
+      </section>
+
+      {/* COBRANDO VIDA (RETRATOS Y ESCENAS EN MOVIMIENTO) */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="rounded-xl p-6 sm:p-8 bg-[#1A1E1C] text-[#F7F4EE] border border-[#8C7355]/40 shadow-md space-y-6">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div>
+              <span className="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.22em] text-[#D8CFC2] font-semibold">
+                <Sparkles className="w-3.5 h-3.5 text-[#5BB8BD]" />
+                Nueva sala · {VIDEOS_COBRANDO_VIDA.length} piezas audiovisuales
+              </span>
+              <h2 className="font-serif text-2xl sm:text-3xl text-[#F7F4EE] mt-1">
+                Cobrando vida · Retratos y escenas en movimiento
+              </h2>
+              <p className="text-sm sm:text-base text-[#D8CFC2]/90 mt-2 max-w-2xl">
+                Cuando la fotografía antigua vuelve a respirar: proyecciones animadas con
+                sonido ambiente a partir de nuestros retratos reales.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => onNavigateSection('vida')}
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-[#0F5F63] text-[#F7F4EE] text-sm font-semibold hover:bg-[#0A4346] transition-colors cursor-pointer self-start md:self-auto shrink-0"
+            >
+              Entrar a la sala «Cobrando vida»
+              <ArrowRight className="w-4 h-4" />
+            </button>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            {VIDEOS_COBRANDO_VIDA.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => onNavigateSection('vida')}
+                className="group text-left rounded-lg overflow-hidden border border-white/15 bg-[#232825] hover:border-[#5BB8BD] transition-all cursor-pointer flex flex-col"
+              >
+                <div className="aspect-[16/10] w-full bg-black overflow-hidden relative">
+                  <img
+                    src={item.poster}
+                    alt={item.titulo}
+                    loading="lazy"
+                    className={`w-full h-full object-cover ${
+                      item.tipo === 'retrato' ? 'object-top' : 'object-center'
+                    } opacity-90 group-hover:scale-[1.03] group-hover:opacity-100 transition-all duration-500`}
+                  />
+                  <span className="absolute inset-0 flex items-center justify-center">
+                    <span className="w-11 h-11 rounded-full bg-[#0F5F63]/90 text-[#F7F4EE] flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+                      <Play className="w-5 h-5 fill-current ml-0.5" />
+                    </span>
+                  </span>
+                </div>
+                <div className="p-3.5">
+                  <p className="font-serif text-base text-[#F7F4EE] group-hover:text-[#7FD1D6] leading-snug">
+                    {item.titulo}
+                  </p>
+                  <p className="text-xs text-[#D8CFC2]/75 mt-0.5">{item.subtitulo}</p>
+                </div>
+              </button>
+            ))}
           </div>
         </div>
       </section>

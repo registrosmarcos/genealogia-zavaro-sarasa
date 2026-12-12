@@ -107,6 +107,21 @@ export interface FotoColorArchivo {
   personasVinculadas?: { id: string; nombre: string }[];
 }
 
+export interface VideoCobrandoVida {
+  id: string;
+  src: string;
+  poster: string;
+  titulo: string;
+  subtitulo: string;
+  descripcion: string;
+  epoca: string;
+  lugar: string;
+  tipo: 'retrato' | 'escena';
+  orientacion: 'vertical' | 'horizontal';
+  rama: RamaId;
+  personasVinculadas?: { id: string; nombre: string }[];
+}
+
 export const METADATOS_PROYECTO = {
   titulo: 'Familia Zavaro – Sarasa',
   periodo: '1627–2027',
@@ -2039,6 +2054,54 @@ export const FOTOS_COLOR: FotoColorArchivo[] = [
     tipo: 'escenas',
     rama: 'italia',
     esRetratoVertical: false,
+    personasVinculadas: [{ id: 'giuseppe-tiribelli', nombre: 'José «Pepe» Tiribelli' }],
+  },
+];
+
+export const VIDEOS_COBRANDO_VIDA: VideoCobrandoVida[] = [
+  {
+    id: 'vida-01',
+    src: './video/cobrando-vida/01_roberto_zavaro_vivo.mp4',
+    poster: './images/color/01_roberto_zavaro_color.jpg',
+    titulo: 'Roberto Zavaro (Bejor Nissim)',
+    subtitulo: 'La mirada serena del abuelo',
+    descripcion:
+      'Recreación en movimiento a partir del retrato real del álbum familiar de Roberto Zavaro (Constantinopla, 1899 – Mar del Plata, 1973), fundador del hogar en calle Saavedra 2337.',
+    epoca: 'Constantinopla 1899 – Mar del Plata 1973',
+    lugar: 'Mar del Plata, Argentina',
+    tipo: 'retrato',
+    orientacion: 'vertical',
+    rama: 'sefarad',
+    personasVinculadas: [{ id: 'roberto-zavaro', nombre: 'Roberto Zavaro' }],
+  },
+  {
+    id: 'vida-02',
+    src: './video/cobrando-vida/02_jose_pepe_tiribelli_vivo.mp4',
+    poster: './images/color/05_giuseppe_pepe_tiribelli_color.jpg',
+    titulo: 'Giuseppe Matteo Filippo (José «Pepe») Tiribelli',
+    subtitulo: 'El retrato ovalado cobra movimiento',
+    descripcion:
+      'Animación realizada sobre el retrato ovalado original de José «Pepe» Tiribelli (Sant’Angelo in Vado, 1878 – Mar del Plata, 1956), pionero industrial maderero en Mar del Plata.',
+    epoca: 'Primera mitad s. XX',
+    lugar: 'Mar del Plata, Argentina',
+    tipo: 'retrato',
+    orientacion: 'vertical',
+    rama: 'italia',
+    personasVinculadas: [{ id: 'giuseppe-tiribelli', nombre: 'José «Pepe» Tiribelli' }],
+  },
+  {
+    id: 'vida-03',
+    src: './video/cobrando-vida/03_aserradero_tiribelli_hnos_vivo.mp4',
+    poster: './images/color/10_aserradero_tiribelli_hnos_color.jpg',
+    titulo: 'Una mañana en el aserradero Tiribelli Hnos.',
+    subtitulo: 'Camión +U.T. 375 y patio de maderas',
+    descripcion:
+      'Escena en movimiento inspirada en la fotografía histórica del aserradero Tiribelli Hnos. (Av. Independencia 2301, Mar del Plata), con sus operarios, pilas de tablones y vehículo de reparto.',
+    epoca: 'Década de 1920–1930',
+    lugar: 'Av. Independencia 2301, Mar del Plata',
+    tipo: 'escena',
+    orientacion: 'vertical',
+    rama: 'italia',
     personasVinculadas: [{ id: 'giuseppe-tiribelli', nombre: 'José «Pepe» Tiribelli' }],
   },
 ];
