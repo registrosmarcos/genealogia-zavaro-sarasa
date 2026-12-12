@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { MapPin, Ship, Home, ZoomIn, Compass } from 'lucide-react';
+import { MapPin, Ship, Home, ZoomIn, Compass, ArrowDown } from 'lucide-react';
 import { HITOS_TRAVESIA, BARCOS_MIGRATORIOS, RAMAS } from '../data/genealogia';
 import type { RamaId } from '../data/genealogia';
 import type { LightboxItem } from './LightboxModal';
@@ -8,20 +8,90 @@ interface TravesiasSectionProps {
   onOpenLightbox: (items: LightboxItem[], startIndex: number) => void;
 }
 
+const NODOS_MAPA = [
+  {
+    id: 'remscheid-hamburgo',
+    x: 635,
+    y: 62,
+    label: 'Remscheid y Hamburgo',
+    sub: '1627 · 1937 · 1951',
+    color: '#3B596A',
+    rama: 'alemania' as RamaId,
+  },
+  {
+    id: 'pontevedra-galicia',
+    x: 470,
+    y: 132,
+    label: 'Pontevedra',
+    sub: 'Galicia (s. XIX)',
+    color: '#2D6A6E',
+    rama: 'galicia' as RamaId,
+  },
+  {
+    id: 'pedraza-aljama',
+    x: 565,
+    y: 162,
+    label: 'Pedraza · Ascara · Santa Cilia',
+    sub: '1422 · 1910 · Retorno',
+    color: '#8C5A3C',
+    rama: 'aragon' as RamaId,
+  },
+  {
+    id: 'sant-angelo-in-vado',
+    x: 695,
+    y: 140,
+    label: "Sant'Angelo in Vado",
+    sub: 'Italia (1897)',
+    color: '#6E5D4F',
+    rama: 'italia' as RamaId,
+  },
+  {
+    id: 'constantinopla-galipoli',
+    x: 825,
+    y: 170,
+    label: 'Constantinopla',
+    sub: '1492–1922 (Pincio)',
+    color: '#0F5F63',
+    rama: 'sefarad' as RamaId,
+  },
+  {
+    id: 'mar-del-plata-convergencia',
+    x: 165,
+    y: 262,
+    label: 'MAR DEL PLATA',
+    sub: 'Saavedra 2337 · 3 de Febrero 4071',
+    color: '#0F5F63',
+    rama: 'convergencia' as RamaId,
+    big: true,
+  },
+];
+
 export function TravesiasSection({ onOpenLightbox }: TravesiasSectionProps) {
   const [filtroRama, setFiltroRama] = useState<RamaId | 'todas'>('todas');
+  const [nodoActivo, setNodoActivo] = useState<string>('mar-del-plata-convergencia');
 
   const hitosFiltrados =
     filtroRama === 'todas'
       ? HITOS_TRAVESIA
       : HITOS_TRAVESIA.filter((h) => h.rama === filtroRama);
 
+  const hitoSeleccionado = HITOS_TRAVESIA.find((h) => h.id === nodoActivo);
+
+  const saltarAHito = (id: string) => {
+    setFiltroRama('todas');
+    setNodoActivo(id);
+    setTimeout(() => {
+      const el = document.getElementById(`hito-${id}`);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 60);
+  };
+
   return (
-    <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-14 space-y-12">
+    <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-14 space-y-12 editorial-fade">
       {/* Header */}
       <div className="border-b border-[#D8CFC2] pb-6">
         <span className="text-xs uppercase tracking-[0.22em] text-[#8C7355] font-semibold">
-          Cartografía y Memoria · Siglo XV – 2025
+          Cartografía y Memoria · 1627–2027
         </span>
         <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl text-[#1F2421] mt-1.5">
           Ruta de las travesías y casas solares
@@ -34,96 +104,157 @@ export function TravesiasSection({ onOpenLightbox }: TravesiasSectionProps) {
         </p>
       </div>
 
-      {/* Stylized SVG Archival Convergence Map */}
-      <div className="archivo-card rounded-xl p-5 sm:p-7 bg-[#FAF7F0]">
-        <div className="flex items-center justify-between flex-wrap gap-2 mb-4">
+      {/* Interactive Responsive SVG Convergence Map */}
+      <div className="archivo-card rounded-xl p-4 sm:p-7 bg-[#FAF7F0] space-y-4">
+        <div className="flex items-center justify-between flex-wrap gap-2">
           <div className="flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-[#8C7355] font-semibold">
             <Compass className="w-4 h-4 text-[#0F5F63]" />
-            Esquema geográfico de convergencia atlántica
+            Mapa interactivo de convergencia atlántica
           </div>
-          <span className="text-xs text-[#1F2421]/60">
-            5 orígenes europeos y mediterráneos → Mar del Plata → Retorno a España
+          <span className="text-xs text-[#1F2421]/65">
+            Pulsa cualquier ciudad para ver su resumen y saltar a su crónica
           </span>
         </div>
 
-        <div className="w-full overflow-x-auto">
+        <div className="w-full">
           <svg
-            viewBox="0 0 920 340"
-            className="w-full min-w-[640px] h-auto"
+            viewBox="0 0 940 345"
+            className="w-full h-auto block"
             role="img"
-            aria-label="Esquema de rutas migratorias de la familia Zavaro – Sarasa hacia Mar del Plata y retorno a España"
+            aria-label="Mapa interactivo de rutas migratorias de la familia Zavaro – Sarasa hacia Mar del Plata y retorno a España"
           >
-            <rect width="920" height="340" rx="8" fill="#F3EFE6" />
-            {/* Subtle grid lines */}
+            <rect width="940" height="345" rx="8" fill="#F3EFE6" />
+            {/* Subtle cartographic graticule */}
             <g stroke="#D8CFC2" strokeWidth="0.75" strokeDasharray="3 5">
-              <line x1="0" y1="85" x2="920" y2="85" />
-              <line x1="0" y1="170" x2="920" y2="170" />
-              <line x1="0" y1="255" x2="920" y2="255" />
-              <line x1="230" y1="0" x2="230" y2="340" />
-              <line x1="460" y1="0" x2="460" y2="340" />
-              <line x1="690" y1="0" x2="690" y2="340" />
+              <line x1="0" y1="86" x2="940" y2="86" />
+              <line x1="0" y1="172" x2="940" y2="172" />
+              <line x1="0" y1="258" x2="940" y2="258" />
+              <line x1="235" y1="0" x2="235" y2="345" />
+              <line x1="470" y1="0" x2="470" y2="345" />
+              <line x1="705" y1="0" x2="705" y2="345" />
             </g>
 
-            {/* Curved routes to Mar del Plata (170, 265) */}
-            <g fill="none" strokeWidth="2.2" strokeLinecap="round">
-              {/* Alemania -> MdP */}
-              <path d="M 650 58 Q 410 70 175 260" stroke="#3B596A" strokeDasharray="6 4" />
-              {/* Galicia -> MdP */}
-              <path d="M 520 128 Q 345 145 175 260" stroke="#2D6A6E" />
-              {/* Pedraza & Aragón -> MdP */}
-              <path d="M 580 148 Q 375 185 175 260" stroke="#8C5A3C" />
-              {/* Italia -> MdP */}
-              <path d="M 705 142 Q 450 220 175 260" stroke="#6E5D4F" />
-              {/* Sefarad -> Constantinopla -> MdP */}
-              <path d="M 580 148 Q 705 178 825 162" stroke="#0F5F63" strokeWidth="2.5" />
-              <path d="M 825 162 Q 520 295 175 265" stroke="#0F5F63" strokeWidth="2.5" />
-              {/* Retorno MdP -> España (2000-2025) */}
-              <path d="M 182 252 Q 375 110 568 140" stroke="#8C7355" strokeWidth="2" strokeDasharray="3 4" />
+            {/* Curved routes to Mar del Plata (165, 262) */}
+            <g fill="none" strokeWidth="2.3" strokeLinecap="round">
+              <path
+                d="M 635 62 Q 395 72 170 258"
+                stroke="#3B596A"
+                strokeDasharray="6 4"
+                opacity={nodoActivo === 'remscheid-hamburgo' ? 1 : 0.55}
+              />
+              <path
+                d="M 470 132 Q 320 150 170 258"
+                stroke="#2D6A6E"
+                opacity={nodoActivo === 'pontevedra-galicia' ? 1 : 0.55}
+              />
+              <path
+                d="M 565 162 Q 365 195 170 258"
+                stroke="#8C5A3C"
+                opacity={nodoActivo === 'pedraza-aljama' ? 1 : 0.55}
+              />
+              <path
+                d="M 695 140 Q 445 225 170 258"
+                stroke="#6E5D4F"
+                opacity={nodoActivo === 'sant-angelo-in-vado' ? 1 : 0.55}
+              />
+              <path
+                d="M 565 162 Q 700 190 825 170"
+                stroke="#0F5F63"
+                strokeWidth="2.6"
+                opacity={nodoActivo === 'constantinopla-galipoli' ? 1 : 0.65}
+              />
+              <path
+                d="M 825 170 Q 515 300 170 264"
+                stroke="#0F5F63"
+                strokeWidth="2.6"
+                opacity={nodoActivo === 'constantinopla-galipoli' ? 1 : 0.65}
+              />
+              <path
+                d="M 178 250 Q 370 112 554 152"
+                stroke="#8C7355"
+                strokeWidth="2"
+                strokeDasharray="3 4"
+                opacity={0.75}
+              />
             </g>
 
-            {/* Nodes */}
-            {[
-              { x: 650, y: 58, label: 'Remscheid & Hamburgo', sub: '1627 · 1937 · 1951', color: '#3B596A' },
-              { x: 520, y: 128, label: 'Pontevedra', sub: 'Galicia (s. XIX)', color: '#2D6A6E' },
-              { x: 580, y: 148, label: 'Pedraza · Ascara · Santa Cilia', sub: '1422 · 1910 · Retorno', color: '#8C5A3C' },
-              { x: 705, y: 142, label: "Sant'Angelo in Vado", sub: 'Italia (1897)', color: '#6E5D4F' },
-              { x: 825, y: 162, label: 'Constantinopla', sub: '1492–1922 (Pincio)', color: '#0F5F63' },
-              { x: 170, y: 262, label: 'MAR DEL PLATA', sub: 'Saavedra 2337 · 3 de Febrero 4071', color: '#0F5F63', big: true },
-            ].map((node) => (
-              <g key={node.label}>
-                <circle
-                  cx={node.x}
-                  cy={node.y}
-                  r={node.big ? 9 : 6}
-                  fill={node.color}
-                  stroke="#F7F4EE"
-                  strokeWidth="2.5"
-                />
-                <text
-                  x={node.x}
-                  y={node.big ? node.y + 24 : node.y - 14}
-                  textAnchor="middle"
-                  fill="#1F2421"
-                  fontSize={node.big ? '13' : '11.5'}
-                  fontWeight="700"
-                  fontFamily="Source Sans 3, sans-serif"
+            {/* Interactive Nodes */}
+            {NODOS_MAPA.map((node) => {
+              const seleccionado = nodoActivo === node.id;
+              return (
+                <g
+                  key={node.id}
+                  onClick={() => setNodoActivo(node.id)}
+                  className="cursor-pointer"
                 >
-                  {node.label}
-                </text>
-                <text
-                  x={node.x}
-                  y={node.big ? node.y + 39 : node.y - 2}
-                  textAnchor="middle"
-                  fill="#6E5D4F"
-                  fontSize="10"
-                  fontFamily="Source Sans 3, sans-serif"
-                >
-                  {node.sub}
-                </text>
-              </g>
-            ))}
+                  {seleccionado && (
+                    <circle
+                      cx={node.x}
+                      cy={node.y}
+                      r={node.big ? 16 : 13}
+                      fill={node.color}
+                      opacity="0.2"
+                    />
+                  )}
+                  <circle
+                    cx={node.x}
+                    cy={node.y}
+                    r={node.big ? 9.5 : 7}
+                    fill={node.color}
+                    stroke="#F7F4EE"
+                    strokeWidth="2.5"
+                  />
+                  <text
+                    x={node.x}
+                    y={node.big ? node.y + 25 : node.y - 16}
+                    textAnchor="middle"
+                    fill="#1F2421"
+                    fontSize={node.big ? '14' : '12.5'}
+                    fontWeight="700"
+                    fontFamily="Source Sans 3, sans-serif"
+                  >
+                    {node.label}
+                  </text>
+                  <text
+                    x={node.x}
+                    y={node.big ? node.y + 41 : node.y - 3}
+                    textAnchor="middle"
+                    fill="#6E5D4F"
+                    fontSize="10.5"
+                    fontFamily="Source Sans 3, sans-serif"
+                  >
+                    {node.sub}
+                  </text>
+                </g>
+              );
+            })}
           </svg>
         </div>
+
+        {/* Selected Node Quick Card */}
+        {hitoSeleccionado && (
+          <div className="rounded-lg bg-[#FCFBF8] border border-[#D8CFC2] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="min-w-0">
+              <p className="text-xs uppercase tracking-wider text-[#8C7355] font-semibold">
+                {hitoSeleccionado.lugar} · {hitoSeleccionado.periodo}
+              </p>
+              <h3 className="font-serif text-lg sm:text-xl text-[#0F5F63] mt-0.5">
+                {hitoSeleccionado.titulo}
+              </h3>
+              <p className="text-sm text-[#1F2421]/80 mt-1 line-clamp-2">
+                {hitoSeleccionado.descripcion}
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => saltarAHito(hitoSeleccionado.id)}
+              className="shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-[#0F5F63] text-[#F7F4EE] text-sm font-semibold hover:bg-[#0A4346] transition-colors cursor-pointer self-start sm:self-center"
+            >
+              Ver crónica y fotos
+              <ArrowDown className="w-4 h-4" />
+            </button>
+          </div>
+        )}
       </div>
 
       {/* Barcos Migratorios */}
@@ -234,8 +365,11 @@ export function TravesiasSection({ onOpenLightbox }: TravesiasSectionProps) {
           }));
 
           return (
-            <article key={hito.id} className="relative md:pl-14">
-              {/* Timeline marker */}
+            <article
+              key={hito.id}
+              id={`hito-${hito.id}`}
+              className="relative md:pl-14 scroll-mt-24"
+            >
               <div className="hidden md:flex absolute left-1 top-6 w-8 h-8 rounded-full bg-[#0F5F63] text-[#F7F4EE] font-serif font-semibold text-sm items-center justify-center shadow-xs">
                 {hito.orden}
               </div>
@@ -284,7 +418,6 @@ export function TravesiasSection({ onOpenLightbox }: TravesiasSectionProps) {
                   </div>
                 )}
 
-                {/* Images grid with lightbox trigger */}
                 {hito.imagenes.length > 0 && (
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 pt-2">
                     {hito.imagenes.map((img, idx) => (
@@ -300,7 +433,9 @@ export function TravesiasSection({ onOpenLightbox }: TravesiasSectionProps) {
                             alt={img.pie}
                             loading="lazy"
                             className={`w-full h-full object-cover ${
-                              img.src.includes('retrato_') ? 'object-top' : 'object-center'
+                              img.src.includes('retrato_') || img.src.includes('_archivo')
+                                ? 'object-top'
+                                : 'object-center'
                             } group-hover:scale-[1.03] transition-transform duration-500`}
                           />
                           <span className="absolute bottom-2 right-2 p-1.5 rounded-sm bg-[#1F2421]/75 text-[#F7F4EE] opacity-90 group-hover:bg-[#0F5F63] transition-colors">

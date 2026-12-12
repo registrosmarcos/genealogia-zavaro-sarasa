@@ -1,4 +1,4 @@
-# Reglas del Proyecto — Genealogía Zavaro – Sarasa (1627–2025)
+# Reglas del Proyecto — Genealogía Zavaro – Sarasa (1627–2027)
 
 Este documento recoge las normas obligatorias de autenticidad documental y diseño editorial para toda la aplicación.
 

@@ -31,7 +31,7 @@ export interface Persona {
   apellidoPrincipal: string;
   hebreo?: string;
   rama: RamaId;
-  generacion: number; // 1 (más antiguo, 1627) a 10 (generación actual, 1972-1982)
+  generacion: number; // 1 (1627) a 11 (generación actual)
   etiquetaGeneracion: string;
   nacimientoFecha?: string;
   nacimientoLugar?: string;
@@ -41,7 +41,7 @@ export interface Persona {
   religion?: string;
   notaNumero?: number;
   biografia: string;
-  foto?: string; // Ruta exacta en /images/...
+  foto?: string; // Ruta exacta verificada en /images/...
   esRetratoVertical?: boolean;
   conyuges?: string[];
   padres?: string[];
@@ -90,14 +90,17 @@ export interface ElementoGaleria {
   categoria: 'retratos' | 'casas' | 'lugares' | 'presente';
   rama: RamaId;
   esRetratoVertical?: boolean;
+  destacada?: boolean;
 }
 
 export const METADATOS_PROYECTO = {
   titulo: 'Familia Zavaro – Sarasa',
-  periodo: '1627–2025',
+  periodo: '1627–2027',
+  aniosHistoria: '400 años de memoria documentada',
   lema: '«Se olvida a una persona recién cuando se olvida su nombre…»',
   autorInvestigacion: 'Rafael Zavaro Böcker (1998–2025)',
   videoDocumental: './video/documental-zavaro-sarasa.mp4',
+  fotoPortadaFamiliar: './images/familia/familia_zavaro_sarasa_e_hijos.jpg',
   estadisticasApellidos: [
     { apellido: 'Zavaro', personasEnElMundo: 188 },
     { apellido: 'Tiribelli', personasEnElMundo: 212 },
@@ -129,7 +132,7 @@ export const RAMAS: Rama[] = [
     origenes: 'Remscheid (Bruch, Vieringhausen) · Hamburgo · Düsseldorf · Essen',
     periodo: '1627 – 1986',
     resumen:
-      'Diez generaciones documentadas desde Luther Böcker (1627) en el Bergisches Land: maestros de iglesia, herreros de cabrestantes fundadores de la fábrica Carl & Gustav Böcker (1848) en Scheiderstraße 28 y carpinteros de Hamburgo que migraron a Argentina en 1937 y 1951.',
+      'Once generaciones documentadas desde Luther Böcker (1627) en el Bergisches Land: maestros de iglesia, herreros de cabrestantes fundadores de la fábrica Carl & Gustav Böcker (1848) en Scheiderstraße 28 y carpinteros de Hamburgo que migraron a Argentina en 1937 y 1951.',
     colorAcento: '#3B596A',
     imagenPortada: './images/familia/01_herreria_scheiderstrasse_28_remscheid.png',
     altPortada: 'Herrería de la familia Böcker en Scheiderstraße 28, Remscheid',
@@ -157,8 +160,8 @@ export const RAMAS: Rama[] = [
     resumen:
       'Desde la región de Le Marche, Félix Tiribelli (zapatero) y Águeda Gostoli emigraron en 1897 a Mar del Plata. Sus hijos fundaron en 1905 la histórica firma industrial Tiribelli Hnos., clave en el desarrollo edilicio marplatense.',
     colorAcento: '#6E5D4F',
-    imagenPortada: './images/historicas/sant_angelo_in_vado.jpg',
-    altPortada: "Vista histórica de Sant'Angelo in Vado, Italia",
+    imagenPortada: './images/familia/tiribelli_hnos_camiones.jpg',
+    altPortada: 'Camiones y aserradero de Tiribelli Hnos. en Mar del Plata',
   },
   {
     id: 'galicia',
@@ -170,7 +173,7 @@ export const RAMAS: Rama[] = [
     resumen:
       'Rama gallega originaria de Pontevedra. Ignacio Sueiro y Purificación García llevaron el apellido Sueiro (inscrito como Sueyro en Argentina) hasta la costa bonaerense, donde nació Josefa «Pepa» Sueyro en Mar de Ajó en 1886.',
     colorAcento: '#2D6A6E',
-    imagenPortada: './images/familia/24_retrato_josefa_sueyro.png',
+    imagenPortada: './images/familia/josefa_sueyro_hd.jpg',
     altPortada: 'Retrato de Josefa Sueyro (Pepa)',
   },
   {
@@ -179,11 +182,11 @@ export const RAMAS: Rama[] = [
     subtitulo: 'Zavaro – Sarasa · Saavedra 2337 y 3 de Febrero 4071',
     apellidos: ['Zavaro', 'Sarasa', 'Böcker'],
     origenes: 'Tandil · Mar del Plata (Argentina) · España (Madrid, Valencia, Cartagena, Tarragona, Tenerife)',
-    periodo: '1941 – 2025',
+    periodo: '1941 – 2027',
     resumen:
       'Las cinco tradiciones confluyen en Mar del Plata con el matrimonio de Carlos David Zavaro (Böcker) y María Teresa Sarasa (Tiribelli) en 1970, sus cinco hijos (Eva, Marcos, Rafael, Alejo y Ana) y el retorno a España cinco siglos después.',
     colorAcento: '#0F5F63',
-    imagenPortada: './images/familia/27_foto_familiar_carlos_david_zavaro_maria_teresa_sarasa_e_hijos.png',
+    imagenPortada: './images/familia/familia_zavaro_sarasa_e_hijos.jpg',
     altPortada: 'Carlos David Zavaro, María Teresa Sarasa y sus cinco hijos',
   },
 ];
@@ -453,9 +456,7 @@ export const PERSONAS: Persona[] = [
     religion: 'Evangélica luterana',
     notaNumero: 21,
     biografia:
-      'Nacida en Moorburg (Hamburgo). Casada el 2/4/1871 en Hamburgo con el maestro carpintero Joachim Heinrich Christoph Kruße.',
-    foto: './images/familia/13_retrato_anna_margaretha_dorothea_reimers.png',
-    esRetratoVertical: true,
+      'Nacida en Moorburg (Hamburgo). Casada el 2/4/1871 en Hamburgo con el maestro carpintero Joachim Heinrich Christoph Kruße. No se conserva fotografía documentada en el archivo familiar.',
     conyuges: ['Joachim Heinrich Christoph Kruße'],
     hijos: ['Max Christien (Máximo) Kruße'],
     lugaresClave: ['Moorburg', 'Hamburgo'],
@@ -478,7 +479,7 @@ export const PERSONAS: Persona[] = [
     barco: 'Vapor Yapeyú (20/7/1951)',
     biografia:
       'Acta de nacimiento n.º 4179 (Standesamt Hamburgo). Reconoció como hija propia a Johanna Herta Böcker en Düsseldorf (4/12/1913) y se casó con Johanna Aline Böcker en Essen el 22/5/1943. Partieron de Hamburgo hacia Argentina en el vapor Yapeyú el 20/7/1951 desde su último domicilio en Giselastraße 21, Essen.',
-    foto: './images/familia/14_retrato_max_christien_krusse.png',
+    foto: './images/familia/max_krusse_hd.jpg',
     esRetratoVertical: true,
     padres: ['Joachim Heinrich Christoph Kruße', 'Anna Margaretha Dorothea Reimers'],
     conyuges: ['Johanna Aline (Juana) Böcker'],
@@ -502,7 +503,7 @@ export const PERSONAS: Persona[] = [
     barco: 'Vapor Yapeyú (20/7/1951)',
     biografia:
       'Nacida en Remscheid. Tras divorciarse de Albert Werner en 1910, fue madre de Johanna Herta Böcker en 1913. Se casó con Max Kruße en Essen en 1943 y emigró junto a él a la Argentina en 1951 a bordo del vapor Yapeyú.',
-    foto: './images/familia/15_retrato_johanna_aline_bocker.png',
+    foto: './images/familia/johanna_aline_bocker_hd.jpg',
     esRetratoVertical: true,
     padres: ['Carl Gustav Böcker', 'Amalie Winterhoff'],
     conyuges: ['Max Christien (Máximo) Kruße'],
@@ -527,7 +528,7 @@ export const PERSONAS: Persona[] = [
     barco: 'Vapor Jamaïque (5–16 de enero de 1937)',
     biografia:
       'Criada en Essen, vivió desde los 15 años en Holanda y Bélgica. Se convirtió al judaísmo a mediados de los años 30 y embarcó en el vapor Jamaïque desde Hamburgo hacia Buenos Aires el 5/1/1937. Se casó con Roberto Zavaro en México (21/4/1942), vivieron en Tandil y luego en Mar del Plata (Saavedra 2337). Descansa junto a Roberto en el Cementerio Israelita de Mar del Plata.',
-    foto: './images/familia/16_retrato_johanna_herta_bocker.png',
+    foto: './images/familia/johanna_herta_bocker_hd.jpg',
     esRetratoVertical: true,
     padres: ['Max Christien Kruße', 'Johanna Aline Böcker'],
     conyuges: ['Roberto Zavaro (Bejor Nissim)'],
@@ -618,6 +619,8 @@ export const PERSONAS: Persona[] = [
     barco: 'Vapor Pincio (10/7/1922 desde Marsella)',
     biografia:
       'Primogénito (Bejor Nissim: «primogénito milagroso»). Llegó a Argentina el 10/7/1922 en el vapor Pincio junto a su primera esposa Esther Pilosoff (†1931). Tras conocer a Herta Böcker se trasladaron a Tandil («Casa La Moda», San Martín 647) y luego a Mar del Plata («Modas Ópera», Av. Independencia 1667). En 1953 se mudaron a la emblemática casa de Saavedra 2337.',
+    foto: './images/familia/roberto_zavaro_hd.jpg',
+    esRetratoVertical: true,
     padres: ['Avraham (Alberto) Zavaro', 'Sinyoru (Eugenia) Nahamias'],
     conyuges: ['Johanna Herta Böcker'],
     hijos: ['Alberto Zavaro', 'Esther Eugenia Zavaro', 'Carlos David Zavaro (Böcker)', 'Leonor Zavaro'],
@@ -803,7 +806,7 @@ export const PERSONAS: Persona[] = [
     notaNumero: 36,
     biografia:
       'Continuó el oficio familiar en el comercio de bebidas gaseosas en Mar del Plata. Casado con Mirta Esther Tiribelli, formaron su hogar en la casa de calle 3 de Febrero 4071. Descansa en el Cementerio de La Loma.',
-    foto: './images/familia/19_retrato_antonio_sarasa.png',
+    foto: './images/familia/antonio_sarasa_hd.jpg',
     esRetratoVertical: true,
     padres: ['Antonio Gregorio Sarasa Sánchez', 'Valentina Garós Sieso'],
     conyuges: ['Mirta Esther Tiribelli'],
@@ -895,7 +898,7 @@ export const PERSONAS: Persona[] = [
     notaNumero: 33,
     biografia:
       "Llegó a Mar del Plata con 19 años. En 1905 fundó junto a sus hermanos la firma industrial Tiribelli Hnos. (primera carpintería en Rioja 2163, aserradero en Rioja y Alvarado y Casa Central en Av. Independencia y Alte. Brown). Participaron además como donantes de la Plaza Mar del Plata y su fuente en Sant'Angelo in Vado.",
-    foto: './images/familia/23_retrato_giuseppe_matteo_filippo_tiribelli.png',
+    foto: './images/familia/giuseppe_tiribelli_hd.jpg',
     esRetratoVertical: true,
     padres: ['Figlio di Felice (Félix) Tiribelli', 'Agata (Águeda) Gostoli'],
     conyuges: ['Josefa Sueyro (Pepa)'],
@@ -917,7 +920,7 @@ export const PERSONAS: Persona[] = [
     notaNumero: 37,
     biografia:
       'Hija de José «Pepe» Tiribelli y Josefa «Pepa» Sueyro, parte de una numerosa familia de once hermanos. Casada con Antonio Sarasa, crió a sus hijas María Teresa y Susana en la casa de calle 3 de Febrero 4071 en Mar del Plata.',
-    foto: './images/familia/20_retrato_mirta_esther_tiribelli.png',
+    foto: './images/familia/mirta_tiribelli_hd.jpg',
     esRetratoVertical: true,
     padres: ['Giuseppe Matteo Filippo (José) Tiribelli', 'Josefa Sueyro (Pepa)'],
     conyuges: ['Antonio Sarasa'],
@@ -940,7 +943,7 @@ export const PERSONAS: Persona[] = [
     notaNumero: 26,
     biografia:
       'Oriundo de Pontevedra (Galicia). En documentación antigua el apellido figura como Sueiro —como el topónimo gallego—, cambiando a Sueyro en las inscripciones de Argentina.',
-    foto: './images/familia/25_retrato_ignacio_sueiro.png',
+    foto: './images/familia/ignacio_sueiro_archivo.png',
     esRetratoVertical: true,
     conyuges: ['Purificación García'],
     hijos: ['Josefa Sueyro (Pepa)'],
@@ -957,7 +960,7 @@ export const PERSONAS: Persona[] = [
     nacimientoLugar: 'Pontevedra, Galicia, España',
     biografia:
       'Oriunda de Pontevedra, Galicia. Junto a Ignacio Sueiro emigró a la costa bonaerense argentina, donde nació su hija Josefa.',
-    foto: './images/familia/26_retrato_purificacion_garcia.png',
+    foto: './images/familia/purificacion_garcia_archivo.png',
     esRetratoVertical: true,
     conyuges: ['Ignacio Sueiro'],
     hijos: ['Josefa Sueyro (Pepa)'],
@@ -977,7 +980,7 @@ export const PERSONAS: Persona[] = [
     fallecimientoLugar: 'Mar del Plata, Argentina',
     biografia:
       'Nacida en Mar de Ajó de padres gallegos (Ignacio Sueiro y Purificación García). Casada con José «Pepe» Tiribelli, con quien tuvo once hijos en Mar del Plata.',
-    foto: './images/familia/24_retrato_josefa_sueyro.png',
+    foto: './images/familia/josefa_sueyro_hd.jpg',
     esRetratoVertical: true,
     padres: ['Ignacio Sueiro', 'Purificación García'],
     conyuges: ['Giuseppe Matteo Filippo (José) Tiribelli'],
@@ -1002,7 +1005,7 @@ export const PERSONAS: Persona[] = [
     notaNumero: 38,
     biografia:
       'Arquitecto y autor del poema «Bella eres Granada» (1992). Casado con María Teresa Sarasa el 17/12/1970, criaron a sus cinco hijos en la casa de Saavedra 2337 (Mar del Plata) hasta 2022. En la década de 1990 obtuvo la nacionalidad alemana con el apellido Böcker y el 12 de octubre de 2022 emigró a España junto a Teresa.',
-    foto: './images/familia/27_foto_familiar_carlos_david_zavaro_maria_teresa_sarasa_e_hijos.png',
+    foto: './images/familia/familia_zavaro_sarasa_e_hijos.jpg',
     esRetratoVertical: false,
     padres: ['Roberto Zavaro', 'Johanna Herta Böcker'],
     conyuges: ['María Teresa Sarasa (Tiribelli)'],
@@ -1023,7 +1026,7 @@ export const PERSONAS: Persona[] = [
     notaNumero: 39,
     biografia:
       'Arquitecta. Nació y se crió junto a su hermana Susana en la casa de calle 3 de Febrero 4071 en Mar del Plata. Casada con Carlos David Zavaro en 1970. Obtuvo la nacionalidad española en 2011 con los apellidos Sarasa Tiribelli y emigró a España en 2022.',
-    foto: './images/familia/27_foto_familiar_carlos_david_zavaro_maria_teresa_sarasa_e_hijos.png',
+    foto: './images/familia/familia_zavaro_sarasa_e_hijos.jpg',
     esRetratoVertical: false,
     padres: ['Antonio Sarasa', 'Mirta Esther Tiribelli'],
     conyuges: ['Carlos David Zavaro (Böcker)'],
@@ -1044,7 +1047,7 @@ export const PERSONAS: Persona[] = [
     notaNumero: 40,
     biografia:
       'Emigró a España en 2003 con la nacionalidad alemana y el apellido Böcker. Reside en Cartagena. Casada con Francisco (Paco) Navarro Sánchez; madre de Mateo (2012) y Martina Navarro Böcker (2013).',
-    foto: './images/familia/28_detalle_familiar_hijos_zavaro_sarasa.png',
+    foto: './images/familia/familia_zavaro_sarasa_e_hijos.jpg',
     esRetratoVertical: false,
     padres: ['Carlos David Zavaro', 'María Teresa Sarasa'],
     hijos: ['Mateo Navarro Böcker (2012)', 'Martina Navarro Böcker (2013)'],
@@ -1064,7 +1067,7 @@ export const PERSONAS: Persona[] = [
     notaNumero: 41,
     biografia:
       'Emigró a España en el año 2000 con la nacionalidad alemana y el apellido Böcker. Casado con Margarita Toruño de León (guatemalteca); padre de Emma (Valencia, 2005), Clara (Madrid, 2008) y Matías Böcker Toruño (Madrid, 2010).',
-    foto: './images/familia/28_detalle_familiar_hijos_zavaro_sarasa.png',
+    foto: './images/familia/familia_zavaro_sarasa_e_hijos.jpg',
     esRetratoVertical: false,
     padres: ['Carlos David Zavaro', 'María Teresa Sarasa'],
     hijos: ['Emma Böcker Toruño (2005)', 'Clara Böcker Toruño (2008)', 'Matías Böcker Toruño (2010)'],
@@ -1084,7 +1087,7 @@ export const PERSONAS: Persona[] = [
     notaNumero: 42,
     biografia:
       'Hermano gemelo de Alejo. Emigró a España en 2002; residió en Reus hasta 2017 y luego en Tarragona. En 2025 obtuvo la nacionalidad española con el doble apellido Zavaro Bocker. En pareja con Tara Banach Esteve desde 2020; padres de David / Uma Zavaro Banach (Tarragona, 2025).',
-    foto: './images/familia/28_detalle_familiar_hijos_zavaro_sarasa.png',
+    foto: './images/familia/familia_zavaro_sarasa_e_hijos.jpg',
     esRetratoVertical: false,
     padres: ['Carlos David Zavaro', 'María Teresa Sarasa'],
     hijos: ['David / Uma Zavaro Banach (2025)'],
@@ -1104,7 +1107,7 @@ export const PERSONAS: Persona[] = [
     notaNumero: 43,
     biografia:
       'Hermano gemelo de Rafael. Reside en Buenos Aires desde 1996. Casado con Karina Lorena Martin (26/4/2012); padre por adopción de María Agustina Zavaro (n. 11/11/2015). En su nacionalidad alemana adoptó el apellido Zavaro.',
-    foto: './images/familia/28_detalle_familiar_hijos_zavaro_sarasa.png',
+    foto: './images/familia/familia_zavaro_sarasa_e_hijos.jpg',
     esRetratoVertical: false,
     padres: ['Carlos David Zavaro', 'María Teresa Sarasa'],
     hijos: ['María Agustina Zavaro (2015)'],
@@ -1123,7 +1126,7 @@ export const PERSONAS: Persona[] = [
     notaNumero: 44,
     biografia:
       'Emigró a España en 2003. Junto a Mauricio Fidel Sarlo tuvo a sus hijos mellizos Tomás y Luca (Tenerife, 30/3/2007). Tras vivir en Mar del Plata entre 2010 y 2018, regresaron a Tenerife. En su nacionalidad alemana adoptó el apellido Zavaro.',
-    foto: './images/familia/28_detalle_familiar_hijos_zavaro_sarasa.png',
+    foto: './images/familia/familia_zavaro_sarasa_e_hijos.jpg',
     esRetratoVertical: false,
     padres: ['Carlos David Zavaro', 'María Teresa Sarasa'],
     hijos: ['Tomás Sarlo Zavaro (2007)', 'Luca Sarlo Zavaro (2007)'],
@@ -1282,16 +1285,24 @@ export const HITOS_TRAVESIA: HitoTravesia[] = [
     titulo: "Puente entre Sant'Angelo in Vado y Mar del Plata",
     lugar: "Sant'Angelo in Vado (Pesaro e Urbino)",
     pais: 'Italia',
-    periodo: '1842 – 1897',
+    periodo: '1842 – 1905',
     rama: 'italia',
     coordenadasTexto: '43°39′ N, 12°24′ E',
     descripcion:
-      "En el corazón de Le Marche nació la familia Tiribelli–Gostoli. En 1897 Félix Tiribelli y Águeda Gostoli emigraron con sus hijos hacia Mar del Plata, iniciando una red migratoria histórica entre ambas ciudades que culminó con la fundación de Tiribelli Hnos. en 1905.",
+      "En el corazón de Le Marche nació la familia Tiribelli–Gostoli. En 1897 Félix Tiribelli y Águeda Gostoli emigraron con sus hijos hacia Mar del Plata, iniciando una red migratoria histórica entre ambas ciudades que culminó con la fundación de la industria maderera Tiribelli Hnos. en 1905.",
     personasVinculadas: ['Leopoldo Tiribelli', 'Félix Tiribelli', 'Agata Gostoli', 'José «Pepe» Tiribelli'],
     imagenes: [
       {
         src: './images/historicas/sant_angelo_in_vado.jpg',
         pie: "Vista histórica de Sant'Angelo in Vado (Pesaro e Urbino, Le Marche, Italia).",
+      },
+      {
+        src: './images/familia/tiribelli_hnos_camiones.jpg',
+        pie: 'Camiones cargados de madera frente al aserradero de Tiribelli Hnos. (Av. Independencia 2301, Mar del Plata).',
+      },
+      {
+        src: './images/familia/tiribelli_hnos_aserradero.jpg',
+        pie: 'Operarios cargando madera en un camión con el rótulo «TIRIBELLI HNOS.».',
       },
     ],
   },
@@ -1309,12 +1320,16 @@ export const HITOS_TRAVESIA: HitoTravesia[] = [
     personasVinculadas: ['Ignacio Sueiro', 'Purificación García', 'Josefa «Pepa» Sueyro'],
     imagenes: [
       {
-        src: './images/familia/25_retrato_ignacio_sueiro.png',
-        pie: 'Retrato de Ignacio Sueiro, natural de Pontevedra (Galicia).',
+        src: './images/familia/ignacio_sueiro_archivo.png',
+        pie: 'Retrato de archivo de Ignacio Sueiro, natural de Pontevedra (Galicia).',
       },
       {
-        src: './images/familia/26_retrato_purificacion_garcia.png',
-        pie: 'Retrato de Purificación García, natural de Pontevedra (Galicia).',
+        src: './images/familia/purificacion_garcia_archivo.png',
+        pie: 'Retrato de archivo de Purificación García, natural de Pontevedra (Galicia).',
+      },
+      {
+        src: './images/familia/familia_tiribelli_sueyro_estudio.jpg',
+        pie: 'José «Pepe» Tiribelli y Josefa «Pepa» Sueyro junto a sus hijos en retrato de estudio.',
       },
     ],
   },
@@ -1352,32 +1367,44 @@ export const HITOS_TRAVESIA: HitoTravesia[] = [
     titulo: 'El retorno a España y el reencuentro con las raíces',
     lugar: 'Madrid, Valencia, Cartagena, Tarragona, Tenerife · Viajes a Remscheid, Ascara, Pedraza y Estambul',
     pais: 'España / Europa',
-    periodo: '2000 – 2025',
+    periodo: '2000 – 2027',
     rama: 'convergencia',
     coordenadasTexto: '40°25′ N, 3°42′ O',
     descripcion:
-      'Entre 2000 y 2003 cuatro de los cinco hijos emigraron a España, y en octubre de 2022 se sumaron sus padres Carlos David y María Teresa. La familia ha recorrido las huellas de sus ancestros en Remscheid (2011), Ascara y Santa Cilia (2022–2023), y Estambul y Pedraza (2024), cerrando un ciclo de cinco siglos.',
+      'Entre 2000 y 2003 cuatro de los cinco hijos emigraron a España, y en octubre de 2022 se sumaron sus padres Carlos David y María Teresa. La familia ha recorrido las huellas de sus ancestros en Remscheid (2011), Ascara y Santa Cilia (2022–2023), y Estambul y Pedraza (2024), cerrando un ciclo de cuatro siglos.',
     personasVinculadas: ['Carlos David Zavaro', 'María Teresa Sarasa', 'Eva Böcker', 'Marcos Böcker', 'Rafael Zavaro Böcker', 'Alejo Zavaro', 'Ana Zavaro'],
     imagenes: [
       {
-        src: './images/familia/27_foto_familiar_carlos_david_zavaro_maria_teresa_sarasa_e_hijos.png',
-        pie: 'Carlos David Zavaro, María Teresa Sarasa y sus cinco hijos.',
+        src: './images/familia/familia_zavaro_sarasa_e_hijos.jpg',
+        pie: 'Carlos David Zavaro, María Teresa Sarasa y sus cinco hijos: Eva, Marcos, Rafael, Alejo y Ana.',
       },
       {
-        src: './images/familia/28_detalle_familiar_hijos_zavaro_sarasa.png',
-        pie: 'Detalle familiar de los cinco hermanos: Eva, Marcos, Rafael, Alejo y Ana.',
+        src: './images/familia/roberto_herta_johanna_aline.jpg',
+        pie: 'Roberto Zavaro, Johanna Herta Böcker y Johanna Aline Böcker en reunión familiar.',
       },
     ],
   },
 ];
 
 export const GALERIA: ElementoGaleria[] = [
-  // ---- RETRATOS (16 archivos) ----
+  // ---- RETRATOS VERIFICADOS (18 archivos, versiones HD donde disponibles) ----
+  {
+    id: 'gal-roberto-hd',
+    src: './images/familia/roberto_zavaro_hd.jpg',
+    titulo: 'Roberto Zavaro (Bejor Nissim)',
+    pie: 'Abuelo paterno (Constantinopla, 1899 – Mar del Plata, 1973). Retrato original en alta resolución digitalizado del álbum familiar.',
+    anio: 'Siglo XX',
+    lugar: 'Mar del Plata, Argentina',
+    categoria: 'retratos',
+    rama: 'sefarad',
+    esRetratoVertical: true,
+    destacada: true,
+  },
   {
     id: 'gal-11',
     src: './images/familia/11_retrato_sinyoru_eugenia_nahamias.png',
     titulo: 'Sinyoru (Eugenia) Nahamias',
-    pie: 'Bisabuela materna de Carlos David Zavaro. Natural de Constantinopla (†21/2/1944, Estambul), esposa de Avraham Zavaro.',
+    pie: 'Bisabuela paterna de Carlos David Zavaro. Natural de Constantinopla (†21/2/1944, Estambul), esposa de Avraham Zavaro.',
     anio: 'c. 1900–1940',
     lugar: 'Constantinopla (Estambul)',
     categoria: 'retratos',
@@ -1396,21 +1423,10 @@ export const GALERIA: ElementoGaleria[] = [
     esRetratoVertical: true,
   },
   {
-    id: 'gal-13',
-    src: './images/familia/13_retrato_anna_margaretha_dorothea_reimers.png',
-    titulo: 'Anna Margaretha Dorothea Reimers',
-    pie: 'Nacida en Moorburg (Estado de Hamburgo) el 25/11/1849. Esposa de Joachim Kruße.',
-    anio: 'Finales s. XIX',
-    lugar: 'Moorburg / Hamburgo',
-    categoria: 'retratos',
-    rama: 'alemania',
-    esRetratoVertical: true,
-  },
-  {
-    id: 'gal-14',
-    src: './images/familia/14_retrato_max_christien_krusse.png',
+    id: 'gal-max-hd',
+    src: './images/familia/max_krusse_hd.jpg',
     titulo: 'Max Christien (Máximo) Kruße',
-    pie: 'Nacido en Hamburgo (1885–1969). Emigró a Argentina en el vapor Yapeyú en 1951 junto a Johanna Aline Böcker.',
+    pie: 'Nacido en Hamburgo (1885–1969). Emigró a Argentina en el vapor Yapeyú en 1951 junto a Johanna Aline Böcker. Copia en alta definición.',
     anio: 'Primera mitad s. XX',
     lugar: 'Alemania / Mar del Plata',
     categoria: 'retratos',
@@ -1418,23 +1434,34 @@ export const GALERIA: ElementoGaleria[] = [
     esRetratoVertical: true,
   },
   {
-    id: 'gal-15',
-    src: './images/familia/15_retrato_johanna_aline_bocker.png',
+    id: 'gal-johanna-aline-hd',
+    src: './images/familia/johanna_aline_bocker_hd.jpg',
     titulo: 'Johanna Aline (Juana) Böcker',
-    pie: 'Nacida en Remscheid (1884–1958), nieta de Gottlieb Böcker. Emigró a Argentina en 1951.',
-    anio: 'Primera mitad s. XX',
-    lugar: 'Remscheid / Mar del Plata',
+    pie: 'Nacida en Remscheid (1884–1958), nieta de Gottlieb Böcker. Emigró a Argentina en 1951. Retrato original de alta resolución.',
+    anio: 'Siglo XX',
+    lugar: 'Alemania / Mar del Plata',
     categoria: 'retratos',
     rama: 'alemania',
     esRetratoVertical: true,
   },
   {
-    id: 'gal-16',
-    src: './images/familia/16_retrato_johanna_herta_bocker.png',
+    id: 'gal-herta-hd',
+    src: './images/familia/johanna_herta_bocker_hd.jpg',
     titulo: 'Johanna Herta Böcker',
-    pie: 'Nacida en Düsseldorf (1913–1986). Emigró en el vapor Jamaïque en 1937 y formó familia con Roberto Zavaro.',
-    anio: 'c. 1935–1960',
-    lugar: 'Alemania / Mar del Plata',
+    pie: 'Nacida en Düsseldorf (1913–1986). Emigró en el vapor Jamaïque en 1937 y formó familia con Roberto Zavaro. Copia original de estudio.',
+    anio: 'Siglo XX',
+    lugar: 'Mar del Plata, Argentina',
+    categoria: 'retratos',
+    rama: 'alemania',
+    esRetratoVertical: true,
+  },
+  {
+    id: 'gal-herta-joven',
+    src: './images/familia/johanna_herta_bocker_joven.png',
+    titulo: 'Johanna Herta Böcker (juventud)',
+    pie: 'Retrato de juventud de Johanna Herta Böcker conservado en el diagrama genealógico familiar.',
+    anio: 'c. 1935–1945',
+    lugar: 'Europa / Argentina',
     categoria: 'retratos',
     rama: 'alemania',
     esRetratoVertical: true,
@@ -1462,10 +1489,10 @@ export const GALERIA: ElementoGaleria[] = [
     esRetratoVertical: true,
   },
   {
-    id: 'gal-19',
-    src: './images/familia/19_retrato_antonio_sarasa.png',
+    id: 'gal-antonio-hd',
+    src: './images/familia/antonio_sarasa_hd.jpg',
     titulo: 'Antonio Sarasa',
-    pie: 'Nacido en Mar del Plata (1916–1960). Esposo de Mirta Esther Tiribelli y padre de María Teresa y Susana.',
+    pie: 'Nacido en Mar del Plata (1916–1960). Esposo de Mirta Esther Tiribelli y padre de María Teresa y Susana. Copia original en alta resolución.',
     anio: 'c. 1940–1955',
     lugar: 'Mar del Plata',
     categoria: 'retratos',
@@ -1473,11 +1500,11 @@ export const GALERIA: ElementoGaleria[] = [
     esRetratoVertical: true,
   },
   {
-    id: 'gal-20',
-    src: './images/familia/20_retrato_mirta_esther_tiribelli.png',
+    id: 'gal-mirta-hd',
+    src: './images/familia/mirta_tiribelli_hd.jpg',
     titulo: 'Mirta Esther Tiribelli',
-    pie: 'Nacida en Mar del Plata (1924–2012). Esposa de Antonio Sarasa, hogar en 3 de Febrero 4071.',
-    anio: 'c. 1945–1960',
+    pie: 'Nacida en Mar del Plata (1924–2012). Esposa de Antonio Sarasa, hogar en 3 de Febrero 4071. Copia original en alta resolución.',
+    anio: 'c. 1945–1955',
     lugar: 'Mar del Plata',
     categoria: 'retratos',
     rama: 'italia',
@@ -1506,21 +1533,22 @@ export const GALERIA: ElementoGaleria[] = [
     esRetratoVertical: true,
   },
   {
-    id: 'gal-23',
-    src: './images/familia/23_retrato_giuseppe_matteo_filippo_tiribelli.png',
+    id: 'gal-pepe-hd',
+    src: './images/familia/giuseppe_tiribelli_hd.jpg',
     titulo: 'Giuseppe Matteo Filippo (José «Pepe») Tiribelli',
-    pie: 'Carpintero industrial (1878–1956), cofundador de Tiribelli Hnos. en Mar del Plata en 1905.',
+    pie: 'Carpintero industrial (1878–1956), cofundador de Tiribelli Hnos. en Mar del Plata en 1905. Retrato de estudio original restaurado.',
     anio: 'Primera mitad s. XX',
     lugar: 'Mar del Plata',
     categoria: 'retratos',
     rama: 'italia',
     esRetratoVertical: true,
+    destacada: true,
   },
   {
-    id: 'gal-24',
-    src: './images/familia/24_retrato_josefa_sueyro.png',
+    id: 'gal-josefa-hd',
+    src: './images/familia/josefa_sueyro_hd.jpg',
     titulo: 'Josefa Sueyro (Pepa)',
-    pie: 'Nacida en Mar de Ajó (1886–1956), hija de inmigrantes pontevedreses y esposa de José «Pepe» Tiribelli.',
+    pie: 'Nacida en Mar de Ajó (1886–1956), hija de inmigrantes pontevedreses y esposa de José «Pepe» Tiribelli. Retrato en alta resolución.',
     anio: 'Primera mitad s. XX',
     lugar: 'Mar del Plata',
     categoria: 'retratos',
@@ -1528,8 +1556,19 @@ export const GALERIA: ElementoGaleria[] = [
     esRetratoVertical: true,
   },
   {
-    id: 'gal-25',
-    src: './images/familia/25_retrato_ignacio_sueiro.png',
+    id: 'gal-josefa-joven',
+    src: './images/familia/josefa_sueyro_joven.png',
+    titulo: 'Josefa Sueyro (Pepa) — Juventud',
+    pie: 'Retrato de juventud de Josefa «Pepa» Sueyro, madre de once hijos junto a José Tiribelli.',
+    anio: 'Principios s. XX',
+    lugar: 'Mar del Plata',
+    categoria: 'retratos',
+    rama: 'galicia',
+    esRetratoVertical: true,
+  },
+  {
+    id: 'gal-ignacio',
+    src: './images/familia/ignacio_sueiro_archivo.png',
     titulo: 'Ignacio Sueiro',
     pie: 'Natural de Pontevedra, Galicia (España). Padre de Josefa Sueyro.',
     anio: 'Finales s. XIX',
@@ -1539,8 +1578,8 @@ export const GALERIA: ElementoGaleria[] = [
     esRetratoVertical: true,
   },
   {
-    id: 'gal-26',
-    src: './images/familia/26_retrato_purificacion_garcia.png',
+    id: 'gal-purificacion',
+    src: './images/familia/purificacion_garcia_archivo.png',
     titulo: 'Purificación García',
     pie: 'Natural de Pontevedra, Galicia (España). Esposa de Ignacio Sueiro y madre de Josefa Sueyro.',
     anio: 'Finales s. XIX',
@@ -1550,7 +1589,7 @@ export const GALERIA: ElementoGaleria[] = [
     esRetratoVertical: true,
   },
 
-  // ---- CASAS SOLARES Y LÁPIDA (9 archivos) ----
+  // ---- CASAS SOLARES, LÁPIDA Y ASERRADERO (11 archivos) ----
   {
     id: 'gal-01',
     src: './images/familia/01_herreria_scheiderstrasse_28_remscheid.png',
@@ -1640,6 +1679,27 @@ export const GALERIA: ElementoGaleria[] = [
     lugar: 'Estambul / Mar del Plata',
     categoria: 'casas',
     rama: 'sefarad',
+  },
+  {
+    id: 'gal-tiribelli-camiones',
+    src: './images/familia/tiribelli_hnos_camiones.jpg',
+    titulo: 'Aserradero y camiones de Tiribelli Hnos.',
+    pie: 'Fotografía histórica de los camiones cargados de madera frente a las instalaciones de Tiribelli Hnos. (Av. Independencia 2301, U.T. 375, Mar del Plata).',
+    anio: 'Década de 1920–1930',
+    lugar: 'Mar del Plata, Argentina',
+    categoria: 'casas',
+    rama: 'italia',
+    destacada: true,
+  },
+  {
+    id: 'gal-tiribelli-aserradero',
+    src: './images/familia/tiribelli_hnos_aserradero.jpg',
+    titulo: 'Carga de madera en Tiribelli Hnos.',
+    pie: 'Operarios cargando tablones sobre un camión rotulado «TIRIBELLI HNOS.» en el histórico aserradero marplatense.',
+    anio: 'Década de 1920–1930',
+    lugar: 'Mar del Plata, Argentina',
+    categoria: 'casas',
+    rama: 'italia',
   },
 
   // ---- LUGARES HISTÓRICOS Y BARCOS (11 archivos) ----
@@ -1754,25 +1814,46 @@ export const GALERIA: ElementoGaleria[] = [
     rama: 'convergencia',
   },
 
-  // ---- PRESENTE FAMILIAR (2 archivos) ----
+  // ---- PRESENTE Y REUNIONES FAMILIARES (4 archivos) ----
   {
-    id: 'gal-27',
-    src: './images/familia/27_foto_familiar_carlos_david_zavaro_maria_teresa_sarasa_e_hijos.png',
+    id: 'gal-familia-actual',
+    src: './images/familia/familia_zavaro_sarasa_e_hijos.jpg',
     titulo: 'Carlos David Zavaro, María Teresa Sarasa y sus cinco hijos',
-    pie: 'Retrato familiar de Carlos David Zavaro (Böcker) y María Teresa Sarasa (Tiribelli) rodeados por sus cinco hijos: Eva, Marcos, Rafael, Alejo y Ana.',
+    pie: 'Retrato familiar de Carlos David Zavaro (Böcker) y María Teresa Sarasa (Tiribelli) rodeados por sus cinco hijos: arriba izquierda Rafael, arriba derecha Alejo, abajo izquierda Ana, abajo derecha Eva y Marcos.',
     anio: 'Archivo familiar',
+    lugar: 'Mar del Plata, Argentina',
+    categoria: 'presente',
+    rama: 'convergencia',
+    destacada: true,
+  },
+  {
+    id: 'gal-roberto-herta-aline',
+    src: './images/familia/roberto_herta_johanna_aline.jpg',
+    titulo: 'Roberto Zavaro, Herta Böcker y Johanna Aline Böcker',
+    pie: 'Fotografía familiar inédita de Roberto Zavaro junto a su esposa Johanna Herta Böcker y su suegra Johanna Aline Böcker.',
+    anio: 'Década de 1950',
     lugar: 'Mar del Plata, Argentina',
     categoria: 'presente',
     rama: 'convergencia',
   },
   {
-    id: 'gal-28',
-    src: './images/familia/28_detalle_familiar_hijos_zavaro_sarasa.png',
-    titulo: 'Los cinco hermanos Zavaro – Sarasa',
-    pie: 'Detalle familiar: arriba izquierda Rafael, arriba derecha Alejo, abajo izquierda Ana, abajo derecha Eva y Marcos.',
-    anio: 'Archivo familiar',
+    id: 'gal-tiribelli-estudio',
+    src: './images/familia/familia_tiribelli_sueyro_estudio.jpg',
+    titulo: 'Familia Tiribelli – Sueyro (retrato de estudio)',
+    pie: 'José «Pepe» Tiribelli y Josefa «Pepa» Sueyro posando en retrato de estudio junto a sus hijos en Mar del Plata.',
+    anio: 'Primera mitad s. XX',
     lugar: 'Mar del Plata, Argentina',
     categoria: 'presente',
-    rama: 'convergencia',
+    rama: 'italia',
+  },
+  {
+    id: 'gal-tiribelli-reunion',
+    src: './images/familia/familia_tiribelli_sueyro_reunion.jpg',
+    titulo: 'Reunión familiar Tiribelli – Sueyro',
+    pie: 'José «Pepe» Tiribelli y Josefa «Pepa» Sueyro rodeados de sus hijas y nieta en Mar del Plata.',
+    anio: 'Década de 1940–1950',
+    lugar: 'Mar del Plata, Argentina',
+    categoria: 'presente',
+    rama: 'italia',
   },
 ];

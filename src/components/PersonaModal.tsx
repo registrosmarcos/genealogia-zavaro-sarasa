@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import {
   X,
   Calendar,
@@ -8,6 +8,8 @@ import {
   BookOpen,
   Users,
   ZoomIn,
+  Share2,
+  Check,
 } from 'lucide-react';
 import type { Persona } from '../data/genealogia';
 import { RAMAS, PERSONAS } from '../data/genealogia';
@@ -27,6 +29,7 @@ export function PersonaModal({
   onSelectPersona,
   onOpenLightbox,
 }: PersonaModalProps) {
+  const [copiado, setCopiado] = useState(false);
   const ramaInfo = RAMAS.find((r) => r.id === persona.rama);
 
   useEffect(() => {
@@ -40,6 +43,19 @@ export function PersonaModal({
       document.body.style.overflow = '';
     };
   }, [onClose]);
+
+  const copiarEnlace = async () => {
+    const url = `${window.location.origin}${window.location.pathname}#persona/${persona.id}`;
+    try {
+      await navigator.clipboard.writeText(url);
+      setCopiado(true);
+      setTimeout(() => setCopiado(false), 2200);
+    } catch {
+      window.location.hash = `persona/${persona.id}`;
+      setCopiado(true);
+      setTimeout(() => setCopiado(false), 2200);
+    }
+  };
 
   const buscarPersonaVinculada = (textoNombre: string): Persona | undefined => {
     const normalizado = textoNombre.toLowerCase();
@@ -64,7 +80,7 @@ export function PersonaModal({
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto bg-[#FCFBF8] border border-[#D8CFC2] rounded-lg shadow-2xl"
+        className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto bg-[#FCFBF8] border border-[#D8CFC2] rounded-lg shadow-2xl editorial-fade"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
@@ -88,14 +104,34 @@ export function PersonaModal({
               </p>
             )}
           </div>
-          <button
-            type="button"
-            onClick={onClose}
-            className="p-2 rounded-full text-[#1F2421]/70 hover:text-[#1F2421] hover:bg-[#E4DDD1]/60 transition-colors cursor-pointer shrink-0"
-            aria-label="Cerrar ficha"
-          >
-            <X className="w-6 h-6" />
-          </button>
+          <div className="flex items-center gap-1.5 shrink-0">
+            <button
+              type="button"
+              onClick={copiarEnlace}
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-md border border-[#D8CFC2] bg-[#FCFBF8] text-xs font-semibold text-[#1F2421] hover:border-[#0F5F63] hover:text-[#0F5F63] transition-colors cursor-pointer"
+              title="Copiar enlace directo a esta ficha"
+            >
+              {copiado ? (
+                <>
+                  <Check className="w-3.5 h-3.5 text-[#0F5F63]" />
+                  <span>Copiado</span>
+                </>
+              ) : (
+                <>
+                  <Share2 className="w-3.5 h-3.5" />
+                  <span className="hidden sm:inline">Compartir</span>
+                </>
+              )}
+            </button>
+            <button
+              type="button"
+              onClick={onClose}
+              className="p-2 rounded-full text-[#1F2421]/70 hover:text-[#1F2421] hover:bg-[#E4DDD1]/60 transition-colors cursor-pointer"
+              aria-label="Cerrar ficha"
+            >
+              <X className="w-6 h-6" />
+            </button>
+          </div>
         </div>
 
         {/* Body */}
@@ -144,7 +180,6 @@ export function PersonaModal({
 
           {/* Details */}
           <div className="space-y-5">
-            {/* Vital data */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
               {(persona.nacimientoFecha || persona.nacimientoLugar) && (
                 <div className="p-3 rounded-md bg-[#F7F4EE] border border-[#E4DDD1]">
@@ -175,7 +210,6 @@ export function PersonaModal({
               )}
             </div>
 
-            {/* Oficio, religión, barco */}
             <div className="space-y-2 text-sm md:text-base">
               {persona.oficio && (
                 <div className="flex items-start gap-2.5">
@@ -206,7 +240,6 @@ export function PersonaModal({
               )}
             </div>
 
-            {/* Biografía */}
             <div className="pt-3 border-t border-[#E4DDD1]">
               <h3 className="font-serif text-lg text-[#0F5F63] mb-2">
                 Nota biográfica e histórica
@@ -216,7 +249,6 @@ export function PersonaModal({
               </p>
             </div>
 
-            {/* Vínculos familiares */}
             {(persona.padres?.length || persona.conyuges?.length || persona.hijos?.length) && (
               <div className="pt-3 border-t border-[#E4DDD1] space-y-3">
                 <h3 className="font-serif text-lg text-[#0F5F63] flex items-center gap-2">
@@ -264,7 +296,6 @@ export function PersonaModal({
               </div>
             )}
 
-            {/* Lugares clave */}
             {persona.lugaresClave && persona.lugaresClave.length > 0 && (
               <div className="pt-3 border-t border-[#E4DDD1]">
                 <span className="font-semibold text-[#8C7355] uppercase tracking-wider text-xs block mb-2">

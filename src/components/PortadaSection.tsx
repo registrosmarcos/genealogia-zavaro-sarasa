@@ -7,75 +7,128 @@ import {
   BookOpen,
   Images,
   Sparkles,
+  ZoomIn,
 } from 'lucide-react';
 import { METADATOS_PROYECTO, RAMAS, PERSONAS, GALERIA } from '../data/genealogia';
 import type { RamaId } from '../data/genealogia';
+import type { LightboxItem } from './LightboxModal';
 
 interface PortadaSectionProps {
   onNavigateSection: (section: 'arbol' | 'travesias' | 'zabbar' | 'galeria') => void;
   onSelectRama: (rama: RamaId) => void;
+  onOpenLightbox: (items: LightboxItem[], startIndex: number) => void;
 }
 
 export function PortadaSection({
   onNavigateSection,
   onSelectRama,
+  onOpenLightbox,
 }: PortadaSectionProps) {
   const [videoError, setVideoError] = useState(false);
 
-  return (
-    <div className="space-y-16 pb-16">
-      {/* HERO EDITORIAL */}
-      <section className="relative border-b border-[#D8CFC2] bg-gradient-to-b from-[#F3EFE6] to-[#F7F4EE]">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-18">
-          <div className="max-w-3xl mx-auto text-center">
-            <p className="inline-flex items-center gap-2 text-xs sm:text-sm uppercase tracking-[0.24em] text-[#8C7355] font-semibold">
-              <span>Archivo Histórico Familiar</span>
-              <span className="text-[#0F5F63]">·</span>
-              <span>{METADATOS_PROYECTO.periodo}</span>
-            </p>
-            <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl font-semibold text-[#1F2421] mt-4 tracking-tight leading-[1.12]">
-              {METADATOS_PROYECTO.titulo}
-            </h1>
-            <blockquote className="font-display italic text-2xl sm:text-3xl text-[#0F5F63] mt-5 leading-snug">
-              {METADATOS_PROYECTO.lema}
-            </blockquote>
-            <p className="mt-5 text-base sm:text-lg text-[#1F2421]/80 leading-relaxed max-w-2xl mx-auto">
-              Un recorrido documental por cuatro siglos de memoria: desde la judería medieval
-              de Pedraza y las herrerías de Remscheid hasta el Pirineo aragonés, Le Marche y
-              Pontevedra, convergiendo en Mar del Plata y retornando hoy a Europa.
-            </p>
-            <p className="mt-3 text-sm text-[#8C7355]">
-              Investigación genealógica de {METADATOS_PROYECTO.autorInvestigacion}
-            </p>
+  const destacadas = GALERIA.filter((g) => g.destacada);
+  const destacadasLightbox: LightboxItem[] = destacadas.map((d) => ({
+    src: d.src,
+    titulo: d.titulo,
+    pie: d.pie,
+    anio: d.anio,
+    lugar: d.lugar,
+  }));
 
-            {/* Quick actions */}
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-              <button
-                type="button"
-                onClick={() => onNavigateSection('arbol')}
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-md bg-[#0F5F63] text-[#F7F4EE] font-semibold text-base hover:bg-[#0A4346] transition-colors cursor-pointer shadow-xs"
-              >
-                <GitBranch className="w-4 h-4" />
-                Explorar el árbol genealógico
-              </button>
-              <button
-                type="button"
-                onClick={() => onNavigateSection('travesias')}
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-md bg-[#FCFBF8] text-[#1F2421] border border-[#D8CFC2] font-semibold text-base hover:border-[#0F5F63] hover:text-[#0F5F63] transition-colors cursor-pointer"
-              >
-                <Compass className="w-4 h-4" />
-                Ruta de las travesías
-              </button>
+  return (
+    <div className="space-y-16 pb-16 editorial-fade">
+      {/* HERO EDITORIAL 400 AÑOS (1627-2027) */}
+      <section className="relative border-b border-[#D8CFC2] bg-gradient-to-b from-[#F2EDE3] via-[#F7F4EE] to-[#F7F4EE]">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
+          <div className="grid grid-cols-1 lg:grid-cols-[1.15fr_0.85fr] gap-10 items-center">
+            {/* Editorial Copy */}
+            <div className="text-center lg:text-left">
+              <p className="inline-flex items-center gap-2 text-xs sm:text-sm uppercase tracking-[0.22em] text-[#8C7355] font-semibold">
+                <span>Archivo Histórico Familiar</span>
+                <span className="text-[#0F5F63]">·</span>
+                <span>{METADATOS_PROYECTO.periodo}</span>
+              </p>
+              <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl font-semibold text-[#1F2421] mt-3.5 tracking-tight leading-[1.1]">
+                {METADATOS_PROYECTO.titulo}
+              </h1>
+              <blockquote className="font-display italic text-2xl sm:text-3xl text-[#0F5F63] mt-5 leading-snug">
+                {METADATOS_PROYECTO.lema}
+              </blockquote>
+              <p className="mt-5 text-base sm:text-lg text-[#1F2421]/80 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                <strong>Cuatro siglos de historia viva:</strong> desde la judería medieval
+                de Pedraza y las herrerías de Remscheid hasta el Pirineo aragonés, Le Marche
+                y Pontevedra, convergiendo en Mar del Plata y retornando hoy a Europa.
+              </p>
+              <p className="mt-3 text-sm text-[#8C7355]">
+                Investigación genealógica de {METADATOS_PROYECTO.autorInvestigacion}
+              </p>
+
+              {/* Quick actions */}
+              <div className="mt-7 flex flex-wrap items-center justify-center lg:justify-start gap-3">
+                <button
+                  type="button"
+                  onClick={() => onNavigateSection('arbol')}
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-md bg-[#0F5F63] text-[#F7F4EE] font-semibold text-base hover:bg-[#0A4346] transition-colors cursor-pointer shadow-xs"
+                >
+                  <GitBranch className="w-4 h-4" />
+                  Explorar el árbol genealógico
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onNavigateSection('travesias')}
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-md bg-[#FCFBF8] text-[#1F2421] border border-[#D8CFC2] font-semibold text-base hover:border-[#0F5F63] hover:text-[#0F5F63] transition-colors cursor-pointer"
+                >
+                  <Compass className="w-4 h-4" />
+                  Ruta de las travesías
+                </button>
+              </div>
+            </div>
+
+            {/* Framed Family Portrait */}
+            <div className="max-w-md mx-auto lg:max-w-none w-full">
+              <div className="archivo-card rounded-xl p-3 sm:p-4 bg-[#FCFBF8] shadow-md">
+                <button
+                  type="button"
+                  onClick={() =>
+                    onOpenLightbox(
+                      [
+                        {
+                          src: METADATOS_PROYECTO.fotoPortadaFamiliar,
+                          titulo: 'Carlos David Zavaro, María Teresa Sarasa y sus cinco hijos',
+                          pie: 'Arriba izquierda: Rafael; arriba derecha: Alejo; abajo izquierda: Ana; abajo derecha: Eva y Marcos, junto a sus padres Carlos David y María Teresa.',
+                          anio: 'Archivo familiar',
+                          lugar: 'Mar del Plata, Argentina',
+                        },
+                      ],
+                      0
+                    )
+                  }
+                  className="group relative block w-full overflow-hidden rounded-md border border-[#D8CFC2] cursor-pointer"
+                >
+                  <img
+                    src={METADATOS_PROYECTO.fotoPortadaFamiliar}
+                    alt="Carlos David Zavaro, María Teresa Sarasa y sus cinco hijos"
+                    className="w-full aspect-[16/10] object-cover object-center group-hover:scale-[1.02] transition-transform duration-500"
+                  />
+                  <span className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-sm bg-[#1F2421]/80 text-[#F7F4EE] text-xs font-medium">
+                    <ZoomIn className="w-3.5 h-3.5" /> Ampliar
+                  </span>
+                </button>
+                <div className="pt-3 px-1 flex items-center justify-between gap-2 text-xs text-[#8C7355]">
+                  <span>Carlos David, María Teresa y sus cinco hijos</span>
+                  <span className="font-semibold text-[#0F5F63]">400 años · 1627–2027</span>
+                </div>
+              </div>
             </div>
           </div>
 
           {/* Archival metrics strip */}
-          <div className="mt-12 grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 max-w-4xl mx-auto">
+          <div className="mt-12 grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
             {[
-              { valor: '1627–2025', etiqueta: 'Casi 400 años documentados' },
+              { valor: '1627–2027', etiqueta: 'Cuatro siglos documentados' },
               { valor: '5 ramas', etiqueta: 'Sefarad, Alemania, Aragón, Italia y Galicia' },
               { valor: `${PERSONAS.length} fichas`, etiqueta: '11 generaciones y 45 notas' },
-              { valor: `${GALERIA.length} archivos`, etiqueta: 'Retratos, casas y lugares reales' },
+              { valor: `${GALERIA.length} piezas`, etiqueta: 'Retratos HD, casas y archivo real' },
             ].map((item) => (
               <div
                 key={item.etiqueta}
@@ -117,7 +170,7 @@ export function PortadaSection({
                 controls
                 preload="metadata"
                 playsInline
-                poster="./images/familia/27_foto_familiar_carlos_david_zavaro_maria_teresa_sarasa_e_hijos.png"
+                poster={METADATOS_PROYECTO.fotoPortadaFamiliar}
                 onError={() => setVideoError(true)}
                 className="w-full aspect-video rounded-md bg-black shadow-lg"
               >
@@ -129,13 +182,67 @@ export function PortadaSection({
                 <Film className="w-12 h-12 text-[#8C7355] mb-3" />
                 <h3 className="font-serif text-2xl">Documental familiar listo para cargar</h3>
                 <p className="text-sm sm:text-base text-[#D8CFC2] max-w-md mt-2">
-                  Copia el archivo en <code className="text-[#F7F4EE]">public/video/documental-zavaro-sarasa.mp4</code> o vincula una URL de vídeo oculto para reproducirlo aquí.
+                  Copia el archivo en <code className="text-[#F7F4EE]">public/video/documental-zavaro-sarasa.mp4</code> para reproducirlo aquí.
                 </p>
               </div>
             )}
           </div>
         </div>
       </section>
+
+      {/* TESOROS DEL ARCHIVO DIGITALIZADO EN ALTA RESOLUCIÓN */}
+      {destacadas.length > 0 && (
+        <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
+            <div>
+              <span className="text-xs uppercase tracking-[0.22em] text-[#8C7355] font-semibold">
+                Selección en alta resolución
+              </span>
+              <h2 className="font-serif text-2xl sm:text-3xl text-[#1F2421] mt-1">
+                Tesoros del álbum familiar
+              </h2>
+            </div>
+            <button
+              type="button"
+              onClick={() => onNavigateSection('galeria')}
+              className="text-sm font-semibold text-[#0F5F63] hover:text-[#0A4346] inline-flex items-center gap-1.5 cursor-pointer self-start sm:self-auto"
+            >
+              Ver las {GALERIA.length} piezas <ArrowRight className="w-4 h-4" />
+            </button>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {destacadas.map((item, idx) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => onOpenLightbox(destacadasLightbox, idx)}
+                className="group text-left archivo-card rounded-lg overflow-hidden hover:border-[#0F5F63] hover:shadow-md transition-all flex flex-col cursor-pointer"
+              >
+                <div className="aspect-[4/3] w-full bg-[#EFEAE0] overflow-hidden relative">
+                  <img
+                    src={item.src}
+                    alt={item.titulo}
+                    loading="lazy"
+                    className={`w-full h-full object-cover ${
+                      item.esRetratoVertical ? 'object-top' : 'object-center'
+                    } group-hover:scale-[1.03] transition-transform duration-500`}
+                  />
+                  <span className="absolute bottom-2 right-2 p-1.5 rounded-sm bg-[#1F2421]/75 text-[#F7F4EE]">
+                    <ZoomIn className="w-3.5 h-3.5" />
+                  </span>
+                </div>
+                <div className="p-3.5">
+                  <h3 className="font-serif text-base text-[#1F2421] group-hover:text-[#0F5F63] leading-snug">
+                    {item.titulo}
+                  </h3>
+                  <p className="text-xs text-[#8C7355] mt-1">{item.lugar}</p>
+                </div>
+              </button>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* ACCESO RÁPIDO A LAS RAMAS */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -235,8 +342,8 @@ export function PortadaSection({
                 {GALERIA.length} fotografías y documentos familiares
               </h3>
               <p className="text-base text-[#1F2421]/80 mt-3 leading-relaxed">
-                Explora retratos antiguos, las casas solares de Ascara, Santa Cilia, Remscheid
-                y Mar del Plata, la lápida sefardí y vistas históricas con visor ampliado.
+                Explora retratos en alta definición, el aserradero Tiribelli Hnos., las casas
+                solares de Ascara, Santa Cilia, Remscheid y Mar del Plata, y la lápida sefardí.
               </p>
             </div>
             <button
