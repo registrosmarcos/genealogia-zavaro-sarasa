@@ -2,6 +2,10 @@ import { useMemo, useState } from 'react';
 import { Search, X, MapPin, Briefcase, Ship, Layers, Network } from 'lucide-react';
 import { PERSONAS, RAMAS } from '../data/genealogia';
 import type { Persona, RamaId } from '../data/genealogia';
+import {
+  TEXTOS_SECCIONES,
+  obtenerParentescoLegible,
+} from '../data/relatosArticulados';
 import { MonogramaPersona } from './MonogramaPersona';
 
 interface ArbolSectionProps {
@@ -94,16 +98,30 @@ export function ArbolSection({
 
   const grupos = useMemo(() => {
     if (vista === 'generacion') {
-      const map = new Map<number, { titulo: string; items: Persona[] }>();
+      const map = new Map<
+        number,
+        {
+          titulo: string;
+          romano: string;
+          contexto: string;
+          items: Persona[];
+        }
+      >();
       for (const p of personasFiltradas) {
         if (!map.has(p.generacion)) {
-          map.set(p.generacion, { titulo: p.etiquetaGeneracion, items: [] });
+          const infoGen = obtenerParentescoLegible(p.generacion);
+          map.set(p.generacion, {
+            titulo: `${infoGen.romano} · ${infoGen.parentesco}`,
+            romano: infoGen.romano,
+            contexto: infoGen.contexto,
+            items: [],
+          });
         }
         map.get(p.generacion)!.items.push(p);
       }
       return Array.from(map.entries())
         .sort((a, b) => a[0] - b[0])
-        .map(([key, val]) => ({ key: String(key), ...val }));
+        .map(([key, val]) => ({ key: `gen-${key}`, genNum: key, ...val }));
     }
 
     const order: RamaId[] = [
@@ -122,6 +140,9 @@ export function ArbolSection({
           .sort((a, b) => a.generacion - b.generacion);
         return {
           key: rid,
+          genNum: undefined as number | undefined,
+          romano: '',
+          contexto: info.origenes,
           titulo: `${info.nombre} — ${info.subtitulo}`,
           items,
         };
@@ -134,15 +155,13 @@ export function ArbolSection({
       {/* Header */}
       <div className="border-b border-[#D8CFC2] pb-6">
         <span className="text-xs uppercase tracking-[0.22em] text-[#8C7355] font-semibold">
-          Genealogía Documentada · 1627–2027
+          {TEXTOS_SECCIONES.arbol.eyebrow} · 1627–2027
         </span>
         <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl text-[#1F2421] mt-1.5">
-          Árbol genealógico y fichas biográficas
+          {TEXTOS_SECCIONES.arbol.titulo}
         </h1>
         <p className="text-base sm:text-lg text-[#1F2421]/80 mt-3 max-w-3xl leading-relaxed">
-          Explora las once generaciones desde Luther Böcker (1627) hasta el presente familiar.
-          Alterna entre las vistas por generación, por rama o el diagrama visual de convergencia,
-          y pulsa cualquier persona para abrir su ficha completa.
+          {TEXTOS_SECCIONES.arbol.entradilla}
         </p>
       </div>
 
@@ -366,9 +385,28 @@ export function ArbolSection({
         </div>
       ) : (
         <>
-          {/* Results count */}
-          <div className="text-sm text-[#8C7355] font-medium">
-            Mostrando {personasFiltradas.length} de {PERSONAS.length} fichas documentadas
+          {/* Results count + Quick generation jump bar */}
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="text-sm text-[#8C7355] font-medium">
+              Mostrando {personasFiltradas.length} de {PERSONAS.length} fichas documentadas
+            </div>
+            {vista === 'generacion' && grupos.length > 1 && (
+              <div className="flex flex-wrap gap-1.5">
+                {grupos.map((g) => (
+                  <button
+                    key={g.key}
+                    type="button"
+                    onClick={() => {
+                      const el = document.getElementById(`grupo-${g.key}`);
+                      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }}
+                    className="px-2.5 py-1 rounded bg-[#EFEAE0] hover:bg-[#0F5F63] hover:text-[#F7F4EE] text-[11px] font-mono font-semibold text-[#1F2421]/80 transition-colors cursor-pointer"
+                  >
+                    {g.romano.replace('Generación ', 'Gen. ')}
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
 
           {/* Grouped cards */}
@@ -394,13 +432,22 @@ export function ArbolSection({
           ) : (
             <div className="space-y-10">
               {grupos.map((grupo) => (
-                <div key={grupo.key} className="space-y-4">
-                  <div className="flex items-center gap-3">
-                    <h2 className="font-serif text-2xl text-[#0F5F63]">{grupo.titulo}</h2>
-                    <div className="flex-1 h-px bg-[#D8CFC2]" />
-                    <span className="text-xs font-semibold uppercase tracking-wider text-[#8C7355]">
-                      {grupo.items.length} {grupo.items.length === 1 ? 'ficha' : 'fichas'}
-                    </span>
+                <div
+                  key={grupo.key}
+                  id={`grupo-${grupo.key}`}
+                  className="space-y-4 scroll-mt-24"
+                >
+                  <div className="space-y-1">
+                    <div className="flex items-center gap-3">
+                      <h2 className="font-serif text-2xl text-[#0F5F63]">{grupo.titulo}</h2>
+                      <div className="flex-1 h-px bg-[#D8CFC2]" />
+                      <span className="text-xs font-semibold uppercase tracking-wider text-[#8C7355]">
+                        {grupo.items.length} {grupo.items.length === 1 ? 'ficha' : 'fichas'}
+                      </span>
+                    </div>
+                    {grupo.contexto && (
+                      <p className="text-xs text-[#8C7355]">{grupo.contexto}</p>
+                    )}
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">

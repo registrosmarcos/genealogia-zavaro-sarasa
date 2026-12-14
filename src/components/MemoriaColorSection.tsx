@@ -7,9 +7,12 @@ import {
   Contrast,
   User,
   ArrowRight,
+  ChevronsLeftRight,
 } from 'lucide-react';
 import { FOTOS_COLOR, PERSONAS, RAMAS } from '../data/genealogia';
 import type { FotoColorArchivo, Persona } from '../data/genealogia';
+import { TEXTOS_SECCIONES } from '../data/relatosArticulados';
+import { BeforeAfterSlider } from './BeforeAfterSlider';
 import type { LightboxItem } from './LightboxModal';
 
 interface MemoriaColorSectionProps {
@@ -26,6 +29,7 @@ export function MemoriaColorSection({
   const [filtroTipo, setFiltroTipo] = useState<'todas' | 'retratos' | 'escenas'>(
     'todas'
   );
+  const [modoCortina, setModoCortina] = useState(false);
   const [modoGlobalBn, setModoGlobalBn] = useState(false);
   const [overridesBn, setOverridesBn] = useState<Record<string, boolean>>({});
 
@@ -79,15 +83,13 @@ export function MemoriaColorSection({
       <div className="border-b border-[#D8CFC2] pb-6 space-y-3">
         <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.18em] text-[#8A6724] font-semibold">
           <Palette className="w-3.5 h-3.5 text-[#0F5F63]" />
-          RESTAURACIÓN CROMÁTICA · {FOTOS_COLOR.length} FOTOGRAFÍAS DEL ÁLBUM FAMILIAR
+          {TEXTOS_SECCIONES.color.eyebrow} · {FOTOS_COLOR.length} FOTOGRAFÍAS DEL ÁLBUM FAMILIAR
         </span>
         <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl text-[#1F2421]">
-          Memoria familiar a color
+          {TEXTOS_SECCIONES.color.titulo}
         </h1>
         <p className="text-base sm:text-lg text-[#1F2421]/80 max-w-3xl leading-relaxed">
-          Versiones restauradas a color a partir de las fotografías reales de nuestro
-          archivo familiar. Conservamos intactos los originales monocromos para que
-          puedas alternar y comparar cada retrato o escena histórica con un solo toque.
+          {TEXTOS_SECCIONES.color.entradilla}
         </p>
         {onGoToVida && (
           <div className="mt-3 inline-flex flex-wrap items-center gap-3 px-4 py-2.5 rounded-lg bg-[#FAF7F0] border border-[#DFD7C8] text-sm">
@@ -140,22 +142,43 @@ export function MemoriaColorSection({
           ))}
         </div>
 
-        <button
-          type="button"
-          onClick={toggleGlobalBn}
-          className={`inline-flex items-center gap-2 px-4 py-2 rounded-md text-sm font-semibold border transition-colors cursor-pointer self-start md:self-auto ${
-            modoGlobalBn
-              ? 'bg-[#1F2421] text-[#F7F4EE] border-[#1F2421]'
-              : 'bg-[#FAF7F0] text-[#0F5F63] border-[#0F5F63]/40 hover:bg-[#0F5F63] hover:text-[#F7F4EE]'
-          }`}
-        >
-          <Contrast className="w-4 h-4" />
-          <span>
-            {modoGlobalBn
-              ? 'Mostrando originales en B/N'
-              : 'Comparar originales en B/N'}
-          </span>
-        </button>
+        <div className="flex flex-wrap items-center gap-2 self-start md:self-auto">
+          <button
+            type="button"
+            onClick={() => setModoCortina((v) => !v)}
+            className={`inline-flex items-center gap-2 px-4 py-2 rounded-md text-sm font-semibold border transition-colors cursor-pointer ${
+              modoCortina
+                ? 'bg-[#0F5F63] text-[#F7F4EE] border-[#0F5F63]'
+                : 'bg-[#FAF7F0] text-[#0F5F63] border-[#0F5F63]/40 hover:bg-[#0F5F63] hover:text-[#F7F4EE]'
+            }`}
+          >
+            <ChevronsLeftRight className="w-4 h-4" />
+            <span>
+              {modoCortina
+                ? 'Cortina comparativa activa'
+                : 'Activar cortina B/N ↔ Color'}
+            </span>
+          </button>
+
+          {!modoCortina && (
+            <button
+              type="button"
+              onClick={toggleGlobalBn}
+              className={`inline-flex items-center gap-2 px-4 py-2 rounded-md text-sm font-semibold border transition-colors cursor-pointer ${
+                modoGlobalBn
+                  ? 'bg-[#1F2421] text-[#F7F4EE] border-[#1F2421]'
+                  : 'bg-[#FCFBF8] text-[#1F2421]/85 border-[#D8CFC2] hover:border-[#0F5F63]'
+              }`}
+            >
+              <Contrast className="w-4 h-4" />
+              <span>
+                {modoGlobalBn
+                  ? 'Mostrando originales en B/N'
+                  : 'Comparar originales en B/N'}
+              </span>
+            </button>
+          )}
+        </div>
       </div>
 
       {/* Cards Grid */}
@@ -164,62 +187,72 @@ export function MemoriaColorSection({
           const enBn = estaEnBn(foto);
           const srcActual = enBn && foto.originalBnSrc ? foto.originalBnSrc : foto.src;
           const ramaInfo = RAMAS.find((r) => r.id === foto.rama);
+          const usarCortina = modoCortina && Boolean(foto.originalBnSrc);
 
           return (
             <article
               key={foto.id}
               className="archivo-card rounded-xl overflow-hidden flex flex-col hover:border-[#0F5F63] hover:shadow-md transition-all"
             >
-              {/* Image frame */}
-              <div
-                className={`relative w-full bg-[#EFEAE0] overflow-hidden group ${
-                  foto.esRetratoVertical ? 'aspect-[4/4.6]' : 'aspect-[16/11]'
-                }`}
-              >
-                <button
-                  type="button"
-                  onClick={() => onOpenLightbox(lightboxList, idx)}
-                  className="w-full h-full block cursor-pointer"
-                  aria-label={`Ampliar ${foto.titulo}`}
+              {usarCortina && foto.originalBnSrc ? (
+                <BeforeAfterSlider
+                  colorSrc={foto.src}
+                  bnSrc={foto.originalBnSrc}
+                  alt={foto.titulo}
+                  esRetratoVertical={foto.esRetratoVertical}
+                  onOpenLightbox={() => onOpenLightbox(lightboxList, idx)}
+                />
+              ) : (
+                <div
+                  className={`relative w-full bg-[#EFEAE0] overflow-hidden group ${
+                    foto.esRetratoVertical ? 'aspect-[4/4.6]' : 'aspect-[16/11]'
+                  }`}
                 >
-                  <img
-                    src={srcActual}
-                    alt={foto.titulo}
-                    loading="lazy"
-                    className={`w-full h-full object-cover ${
-                      foto.esRetratoVertical ? 'object-top' : 'object-center'
-                    } group-hover:scale-[1.03] transition-transform duration-500`}
-                  />
-                </button>
-
-                {/* Top-left year/mode badge */}
-                <span className="absolute top-2.5 left-2.5 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-sm bg-[#1F2421]/80 text-[#F7F4EE] text-xs font-medium pointer-events-none">
-                  <Sparkles className="w-3 h-3 text-[#D8CFC2]" />
-                  {enBn ? 'Original B/N' : 'Color'}
-                </span>
-
-                {/* Top-right individual B/N vs Color toggle */}
-                {foto.originalBnSrc && (
                   <button
                     type="button"
-                    onClick={() => toggleFotoBn(foto)}
-                    className="absolute top-2.5 right-2.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-sm bg-[#FCFBF8]/95 text-[#1F2421] border border-[#D8CFC2] text-xs font-semibold hover:bg-[#0F5F63] hover:text-[#F7F4EE] hover:border-[#0F5F63] transition-colors cursor-pointer shadow-xs"
+                    onClick={() => onOpenLightbox(lightboxList, idx)}
+                    className="w-full h-full block cursor-pointer"
+                    aria-label={`Ampliar ${foto.titulo}`}
                   >
-                    <Contrast className="w-3 h-3" />
-                    {enBn ? 'Ver color' : 'Ver B/N'}
+                    <img
+                      src={srcActual}
+                      alt={foto.titulo}
+                      loading="lazy"
+                      className={`w-full h-full object-cover ${
+                        foto.esRetratoVertical ? 'object-top' : 'object-center'
+                      } group-hover:scale-[1.03] transition-transform duration-500`}
+                    />
                   </button>
-                )}
 
-                {/* Bottom-right Zoom button */}
-                <button
-                  type="button"
-                  onClick={() => onOpenLightbox(lightboxList, idx)}
-                  className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-sm bg-[#1F2421]/80 text-[#F7F4EE] text-xs font-medium hover:bg-[#0F5F63] transition-colors cursor-pointer"
-                >
-                  <ZoomIn className="w-3.5 h-3.5" />
-                  Ampliar
-                </button>
-              </div>
+                  {/* Top-left year/mode badge */}
+                  <span className="absolute top-2.5 left-2.5 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-sm bg-[#1F2421]/80 text-[#F7F4EE] text-xs font-medium pointer-events-none">
+                    <Sparkles className="w-3 h-3 text-[#D8CFC2]" />
+                    {enBn ? 'Original B/N' : 'Color'}
+                  </span>
+
+                  {/* Top-right individual B/N vs Color toggle */}
+                  {foto.originalBnSrc && (
+                    <button
+                      type="button"
+                      onClick={() => toggleFotoBn(foto)}
+                      className="absolute top-2.5 right-2.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-sm bg-[#FCFBF8]/95 text-[#1F2421] border border-[#D8CFC2] text-xs font-semibold hover:bg-[#0F5F63] hover:text-[#F7F4EE] hover:border-[#0F5F63] transition-colors cursor-pointer shadow-xs"
+                    >
+                      <Contrast className="w-3 h-3" />
+                      {enBn ? 'Ver color' : 'Ver B/N'}
+                    </button>
+                  )}
+
+                  {/* Bottom-right Zoom button */}
+                  <button
+                    type="button"
+                    onClick={() => onOpenLightbox(lightboxList, idx)}
+                    className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-sm bg-[#1F2421]/80 text-[#F7F4EE] text-xs font-medium hover:bg-[#0F5F63] transition-colors cursor-pointer"
+                  >
+                    <ZoomIn className="w-3.5 h-3.5" />
+                    Ampliar
+                  </button>
+                </div>
+              )}
 
               {/* Card body */}
               <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-4">

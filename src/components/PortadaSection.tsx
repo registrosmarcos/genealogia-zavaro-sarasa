@@ -19,20 +19,23 @@ import {
   FOTOS_COLOR,
   VIDEOS_COBRANDO_VIDA,
 } from '../data/genealogia';
-import type { RamaId } from '../data/genealogia';
+import type { Persona, RamaId } from '../data/genealogia';
+import { HILOS_MEMORIA, TEXTOS_SECCIONES } from '../data/relatosArticulados';
+import type { DestinoSeccion } from '../data/relatosArticulados';
+import { HilosMemoriaBlock } from './HilosMemoriaBlock';
 import type { LightboxItem } from './LightboxModal';
 
 interface PortadaSectionProps {
-  onNavigateSection: (
-    section: 'arbol' | 'travesias' | 'zabbar' | 'color' | 'vida' | 'galeria'
-  ) => void;
+  onNavigateSection: (section: DestinoSeccion, ramaFiltro?: RamaId) => void;
   onSelectRama: (rama: RamaId) => void;
+  onSelectPersona: (persona: Persona) => void;
   onOpenLightbox: (items: LightboxItem[], startIndex: number) => void;
 }
 
 export function PortadaSection({
   onNavigateSection,
   onSelectRama,
+  onSelectPersona,
   onOpenLightbox,
 }: PortadaSectionProps) {
   const [videoError, setVideoError] = useState(false);
@@ -68,21 +71,17 @@ export function PortadaSection({
           <div className="grid grid-cols-1 lg:grid-cols-[1.15fr_0.85fr] gap-10 items-center">
             {/* Editorial Copy */}
             <div className="text-center lg:text-left">
-              <p className="inline-flex items-center gap-2 text-xs sm:text-sm uppercase tracking-[0.22em] text-[#8C7355] font-semibold">
-                <span>Archivo Histórico Familiar</span>
-                <span className="text-[#0F5F63]">·</span>
-                <span>{METADATOS_PROYECTO.periodo}</span>
+              <p className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-[#8C7355] font-semibold">
+                <span>{TEXTOS_SECCIONES.portada.eyebrow}</span>
               </p>
               <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl font-semibold text-[#1F2421] mt-3.5 tracking-tight leading-[1.1]">
-                {METADATOS_PROYECTO.titulo}
+                {TEXTOS_SECCIONES.portada.titulo}
               </h1>
               <blockquote className="font-display italic text-2xl sm:text-3xl text-[#0F5F63] mt-5 leading-snug">
                 {METADATOS_PROYECTO.lema}
               </blockquote>
               <p className="mt-5 text-base sm:text-lg text-[#1F2421]/80 leading-relaxed max-w-2xl mx-auto lg:mx-0">
-                <strong>Cuatro siglos de historia viva:</strong> desde la judería medieval
-                de Pedraza y las herrerías de Remscheid hasta el Pirineo aragonés, Le Marche
-                y Pontevedra, convergiendo en Mar del Plata y retornando hoy a Europa.
+                {TEXTOS_SECCIONES.portada.entradilla}
               </p>
               <p className="mt-3 text-sm text-[#8C7355]">
                 Investigación genealógica de {METADATOS_PROYECTO.autorInvestigacion}
@@ -399,7 +398,7 @@ export function PortadaSection({
               Cinco orígenes, una historia compartida
             </span>
             <h2 className="font-serif text-3xl sm:text-4xl text-[#1F2421] mt-1">
-              Las ramas de la familia
+              {TEXTOS_SECCIONES.portada.subtitulo || 'Cinco raíces, una sola mesa'}
             </h2>
           </div>
           <p className="text-sm sm:text-base text-[#1F2421]/75 max-w-md">
@@ -416,6 +415,11 @@ export function PortadaSection({
               onClick={() => onSelectRama(rama.id)}
               className="group text-left archivo-card rounded-lg overflow-hidden hover:border-[#0F5F63] hover:shadow-md transition-all flex flex-col cursor-pointer"
             >
+              <div
+                className="h-1 w-full shrink-0"
+                style={{ backgroundColor: rama.colorAcento }}
+                aria-hidden="true"
+              />
               <div className="aspect-[16/10] w-full bg-[#EFEAE0] overflow-hidden relative">
                 <img
                   src={rama.imagenPortada}
@@ -451,6 +455,22 @@ export function PortadaSection({
           ))}
         </div>
       </section>
+
+      {/* HILOS DE LA MEMORIA (ARTICULACIÓN TRANSVERSAL) */}
+      <div className="editorial-divider max-w-4xl mx-auto px-4" aria-hidden="true">
+        <span className="editorial-divider-diamond" />
+      </div>
+
+      <HilosMemoriaBlock
+        hilos={HILOS_MEMORIA}
+        onNavigate={(seccionDest, ramaFiltro) =>
+          onNavigateSection(seccionDest, ramaFiltro)
+        }
+        onSelectPersonaId={(pid) => {
+          const persona = PERSONAS.find((p) => p.id === pid);
+          if (persona) onSelectPersona(persona);
+        }}
+      />
 
       {/* ACCESOS EDITORIALES DESTACADOS */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">

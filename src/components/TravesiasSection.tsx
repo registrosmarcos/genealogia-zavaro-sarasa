@@ -1,11 +1,28 @@
 import { useState } from 'react';
-import { MapPin, Ship, Home, ZoomIn, Compass, ArrowDown } from 'lucide-react';
-import { HITOS_TRAVESIA, BARCOS_MIGRATORIOS, RAMAS } from '../data/genealogia';
-import type { RamaId } from '../data/genealogia';
+import {
+  MapPin,
+  Ship,
+  Home,
+  ZoomIn,
+  Compass,
+  ArrowDown,
+  ChevronLeft,
+  ChevronRight,
+  User,
+} from 'lucide-react';
+import {
+  HITOS_TRAVESIA,
+  BARCOS_MIGRATORIOS,
+  RAMAS,
+  PERSONAS,
+} from '../data/genealogia';
+import type { Persona, RamaId } from '../data/genealogia';
+import { TEXTOS_SECCIONES } from '../data/relatosArticulados';
 import type { LightboxItem } from './LightboxModal';
 
 interface TravesiasSectionProps {
   onOpenLightbox: (items: LightboxItem[], startIndex: number) => void;
+  onSelectPersona?: (persona: Persona) => void;
 }
 
 const NODOS_MAPA = [
@@ -66,7 +83,10 @@ const NODOS_MAPA = [
   },
 ];
 
-export function TravesiasSection({ onOpenLightbox }: TravesiasSectionProps) {
+export function TravesiasSection({
+  onOpenLightbox,
+  onSelectPersona,
+}: TravesiasSectionProps) {
   const [filtroRama, setFiltroRama] = useState<RamaId | 'todas'>('todas');
   const [nodoActivo, setNodoActivo] = useState<string>('mar-del-plata-convergencia');
 
@@ -75,7 +95,26 @@ export function TravesiasSection({ onOpenLightbox }: TravesiasSectionProps) {
       ? HITOS_TRAVESIA
       : HITOS_TRAVESIA.filter((h) => h.rama === filtroRama);
 
-  const hitoSeleccionado = HITOS_TRAVESIA.find((h) => h.id === nodoActivo);
+  const indiceHitoActual = Math.max(
+    0,
+    HITOS_TRAVESIA.findIndex((h) => h.id === nodoActivo)
+  );
+  const hitoSeleccionado = HITOS_TRAVESIA[indiceHitoActual] || HITOS_TRAVESIA[0];
+
+  const irAParada = (nuevoIndice: number) => {
+    const idx =
+      (nuevoIndice + HITOS_TRAVESIA.length) % HITOS_TRAVESIA.length;
+    setNodoActivo(HITOS_TRAVESIA[idx].id);
+  };
+
+  const buscarPersonaEnArchivo = (nombre: string): Persona | undefined => {
+    const q = nombre.toLowerCase().trim();
+    return PERSONAS.find(
+      (p) =>
+        p.nombreCorto.toLowerCase() === q ||
+        p.nombreCompleto.toLowerCase().includes(q)
+    );
+  };
 
   const saltarAHito = (id: string) => {
     setFiltroRama('todas');
@@ -91,29 +130,46 @@ export function TravesiasSection({ onOpenLightbox }: TravesiasSectionProps) {
       {/* Header */}
       <div className="border-b border-[#D8CFC2] pb-6">
         <span className="text-xs uppercase tracking-[0.22em] text-[#8C7355] font-semibold">
-          Cartografía y Memoria · 1627–2027
+          {TEXTOS_SECCIONES.travesias.eyebrow} · 1627–2027
         </span>
         <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl text-[#1F2421] mt-1.5">
-          Ruta de las travesías y casas solares
+          {TEXTOS_SECCIONES.travesias.titulo}
         </h1>
         <p className="text-base sm:text-lg text-[#1F2421]/80 mt-3 max-w-3xl leading-relaxed">
-          Desde Girona, Pedraza, Constantinopla y Galípoli hasta Remscheid, Hamburgo,
-          Ascara, Santa Cilia, Sant&apos;Angelo in Vado y Pontevedra: el itinerario
-          transatlántico hacia Mar del Plata (Saavedra 2337 y 3 de Febrero 4071) y el
-          retorno actual a Europa.
+          {TEXTOS_SECCIONES.travesias.entradilla}
         </p>
       </div>
 
       {/* Interactive Responsive SVG Convergence Map */}
       <div className="archivo-card rounded-xl p-4 sm:p-7 bg-[#FAF7F0] space-y-4">
-        <div className="flex items-center justify-between flex-wrap gap-2">
+        <div className="flex items-center justify-between flex-wrap gap-3">
           <div className="flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-[#8C7355] font-semibold">
             <Compass className="w-4 h-4 text-[#0F5F63]" />
-            Mapa interactivo de convergencia atlántica
+            Mapa interactivo y recorrido guiado
           </div>
-          <span className="text-xs text-[#1F2421]/65">
-            Pulsa cualquier ciudad para ver su resumen y saltar a su crónica
-          </span>
+          <div className="inline-flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => irAParada(indiceHitoActual - 1)}
+              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded border border-[#D8CFC2] bg-[#FCFBF8] text-xs font-semibold text-[#1F2421] hover:border-[#0F5F63] hover:text-[#0F5F63] cursor-pointer"
+              aria-label="Parada anterior del recorrido"
+            >
+              <ChevronLeft className="w-3.5 h-3.5" />
+              Anterior
+            </button>
+            <span className="font-mono text-[11px] font-semibold text-[#0F5F63]">
+              Parada {indiceHitoActual + 1} / {HITOS_TRAVESIA.length}
+            </span>
+            <button
+              type="button"
+              onClick={() => irAParada(indiceHitoActual + 1)}
+              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded border border-[#D8CFC2] bg-[#FCFBF8] text-xs font-semibold text-[#1F2421] hover:border-[#0F5F63] hover:text-[#0F5F63] cursor-pointer"
+              aria-label="Siguiente parada del recorrido"
+            >
+              Siguiente
+              <ChevronRight className="w-3.5 h-3.5" />
+            </button>
+          </div>
         </div>
 
         <div className="w-full">
@@ -184,8 +240,17 @@ export function TravesiasSection({ onOpenLightbox }: TravesiasSectionProps) {
               return (
                 <g
                   key={node.id}
+                  role="button"
+                  tabIndex={0}
+                  aria-label={`Seleccionar ${node.label} (${node.sub})`}
                   onClick={() => setNodoActivo(node.id)}
-                  className="cursor-pointer"
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      setNodoActivo(node.id);
+                    }
+                  }}
+                  className="cursor-pointer focus:outline-none"
                 >
                   {seleccionado && (
                     <circle
@@ -415,6 +480,38 @@ export function TravesiasSection({ onOpenLightbox }: TravesiasSectionProps) {
                         {hito.barcoVinculado}
                       </span>
                     )}
+                  </div>
+                )}
+
+                {onSelectPersona && hito.personasVinculadas.length > 0 && (
+                  <div className="flex flex-wrap items-center gap-2 pt-1">
+                    <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#8C7355] font-semibold">
+                      Protagonistas:
+                    </span>
+                    {hito.personasVinculadas.map((nombre) => {
+                      const persona = buscarPersonaEnArchivo(nombre);
+                      if (!persona) {
+                        return (
+                          <span
+                            key={nombre}
+                            className="px-2.5 py-0.5 rounded-full bg-[#F7F4EE] border border-[#E4DDD1] text-xs text-[#1F2421]/75"
+                          >
+                            {nombre}
+                          </span>
+                        );
+                      }
+                      return (
+                        <button
+                          key={nombre}
+                          type="button"
+                          onClick={() => onSelectPersona(persona)}
+                          className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#0F5F63]/10 text-[#0F5F63] hover:bg-[#0F5F63] hover:text-[#F7F4EE] transition-colors text-xs font-semibold cursor-pointer"
+                        >
+                          <User className="w-3 h-3" />
+                          {nombre}
+                        </button>
+                      );
+                    })}
                   </div>
                 )}
 

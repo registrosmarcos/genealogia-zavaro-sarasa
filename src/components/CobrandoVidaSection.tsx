@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { VIDEOS_COBRANDO_VIDA, PERSONAS, RAMAS } from '../data/genealogia';
 import type { Persona, VideoCobrandoVida } from '../data/genealogia';
+import { TEXTOS_SECCIONES } from '../data/relatosArticulados';
 
 interface CobrandoVidaSectionProps {
   onSelectPersona: (persona: Persona) => void;
@@ -75,20 +76,18 @@ export function CobrandoVidaSection({
       <div className="border-b border-[#D8CFC2] pb-6 space-y-3">
         <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.18em] text-[#8A6724] font-semibold">
           <Sparkles className="w-3.5 h-3.5 text-[#0F5F63]" />
-          MEMORIA EN MOVIMIENTO · COLECCIÓN AUDIOVISUAL DEL ÁLBUM
+          {TEXTOS_SECCIONES.vida.eyebrow} · COLECCIÓN AUDIOVISUAL DEL ÁLBUM
         </span>
         <div>
           <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl text-[#1F2421]">
-            Cobrando vida
+            {TEXTOS_SECCIONES.vida.titulo}
           </h1>
           <p className="font-display italic text-xl sm:text-2xl text-[#0F5F63] mt-1">
-            «Cuando la fotografía antigua vuelve a respirar»
+            {TEXTOS_SECCIONES.vida.subtitulo}
           </p>
         </div>
         <p className="text-base sm:text-lg text-[#1F2421]/80 max-w-3xl leading-relaxed">
-          Una sala íntima de proyección donde los retratos y escenas históricas del
-          álbum familiar adquieren movimiento y sonido ambiente, manteniendo intactos los
-          documentos estáticos originales en el árbol y la galería.
+          {TEXTOS_SECCIONES.vida.entradilla}
         </p>
       </div>
 

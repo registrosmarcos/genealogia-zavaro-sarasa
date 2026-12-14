@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { ZoomIn, MapPin, Palette, ArrowRight } from 'lucide-react';
 import { GALERIA, RAMAS, FOTOS_COLOR } from '../data/genealogia';
 import type { ElementoGaleria, RamaId } from '../data/genealogia';
+import { TEXTOS_SECCIONES } from '../data/relatosArticulados';
 import type { LightboxItem } from './LightboxModal';
 
 interface GaleriaSectionProps {
@@ -49,15 +50,13 @@ export function GaleriaSection({
       {/* Header */}
       <div className="border-b border-[#D8CFC2] pb-6">
         <span className="text-xs uppercase tracking-[0.22em] text-[#8C7355] font-semibold">
-          Archivo Fotográfico Auténtico · {GALERIA.length} piezas
+          {TEXTOS_SECCIONES.galeria.eyebrow} · {GALERIA.length} piezas
         </span>
         <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl text-[#1F2421] mt-1.5">
-          Galería de archivo familiar
+          {TEXTOS_SECCIONES.galeria.titulo}
         </h1>
         <p className="text-base sm:text-lg text-[#1F2421]/80 mt-3 max-w-3xl leading-relaxed">
-          Todas las fotografías pertenecen al archivo real de la familia Zavaro – Sarasa.
-          Pulsa cualquier imagen para abrirla en el visor a pantalla completa con su pie de
-          foto detallado.
+          {TEXTOS_SECCIONES.galeria.entradilla}
         </p>
         {onGoToColor && (
           <div className="mt-4 inline-flex flex-wrap items-center gap-3 px-4 py-2.5 rounded-lg bg-[#FAF7F0] border border-[#DFD7C8] text-sm">

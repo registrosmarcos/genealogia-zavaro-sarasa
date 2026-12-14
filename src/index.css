@@ -22,6 +22,8 @@
     background-color: #F7F4EE;
     color: #1F2421;
     font-size: 16px;
+    scrollbar-width: thin;
+    scrollbar-color: #C7BCB0 #EFEAE0;
   }
 
   html.lectura-grande {
@@ -31,12 +33,75 @@
   h1, h2, h3, h4 {
     font-family: var(--font-serif);
   }
+
+  :focus-visible {
+    outline: 2px solid #0F5F63;
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #EFEAE0;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #C7BCB0;
+    border-radius: 9999px;
+    border: 2px solid #EFEAE0;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #8C7355;
+  }
 }
 
 .archivo-card {
   background: #FCFBF8;
   border: 1px solid #E4DDD1;
-  box-shadow: 0 1px 3px rgba(31, 36, 33, 0.05);
+  box-shadow: 0 1px 3px rgba(31, 36, 33, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  transition: border-color 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease;
+}
+
+.archivo-card:hover {
+  border-color: #CFC5B5;
+  box-shadow: 0 4px 12px rgba(31, 36, 33, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.editorial-divider {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 1px;
+  border: 0;
+  margin: 2rem 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    #D8CFC2 18%,
+    #D8CFC2 45%,
+    transparent 47%,
+    transparent 53%,
+    #D8CFC2 55%,
+    #D8CFC2 82%,
+    transparent 100%
+  );
+}
+
+.editorial-divider::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  background-color: #F7F4EE;
+  border: 1px solid #8C7355;
+  transform: rotate(45deg);
+  flex-shrink: 0;
 }
 
 .editorial-fade {
@@ -49,5 +114,38 @@
   }
   to {
     opacity: 1;
+  }
+}
+
+@media print {
+  html,
+  body {
+    background: #FFFFFF !important;
+    color: #1F2421 !important;
+    font-size: 11pt;
+  }
+
+  header,
+  nav,
+  footer,
+  button,
+  [role="navigation"],
+  .no-print {
+    display: none !important;
+  }
+
+  .archivo-card {
+    background: #FFFFFF !important;
+    border-color: #D8CFC2 !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+
+  .editorial-divider::after {
+    background-color: #FFFFFF;
+  }
+
+  h1, h2, h3, h4 {
+    break-after: avoid;
   }
 }

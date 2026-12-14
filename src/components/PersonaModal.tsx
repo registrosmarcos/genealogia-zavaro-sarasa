@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import {
   X,
   Calendar,
@@ -10,27 +11,74 @@ import {
   ZoomIn,
   Share2,
   Check,
+  ArrowLeft,
+  ChevronLeft,
+  ChevronRight,
+  Palette,
+  Sparkles,
+  Compass,
 } from 'lucide-react';
 import type { Persona } from '../data/genealogia';
-import { RAMAS, PERSONAS } from '../data/genealogia';
+import {
+  RAMAS,
+  PERSONAS,
+  FOTOS_COLOR,
+  VIDEOS_COBRANDO_VIDA,
+  HITOS_TRAVESIA,
+} from '../data/genealogia';
+import { obtenerParentescoLegible } from '../data/relatosArticulados';
 import { MonogramaPersona } from './MonogramaPersona';
 import type { LightboxItem } from './LightboxModal';
 
 interface PersonaModalProps {
   persona: Persona;
+  personaAnterior?: Persona;
+  onVolverAnterior?: () => void;
   onClose: () => void;
   onSelectPersona: (persona: Persona) => void;
+  onSelectCorrelativa?: (persona: Persona) => void;
   onOpenLightbox: (item: LightboxItem) => void;
+  onGoToColor?: () => void;
+  onGoToVida?: () => void;
+  onGoToTravesias?: () => void;
 }
 
 export function PersonaModal({
   persona,
+  personaAnterior,
+  onVolverAnterior,
   onClose,
   onSelectPersona,
+  onSelectCorrelativa,
   onOpenLightbox,
+  onGoToColor,
+  onGoToVida,
+  onGoToTravesias,
 }: PersonaModalProps) {
   const [copiado, setCopiado] = useState(false);
   const ramaInfo = RAMAS.find((r) => r.id === persona.rama);
+  const parentescoInfo = obtenerParentescoLegible(persona.generacion);
+
+  const indiceActual = PERSONAS.findIndex((p) => p.id === persona.id);
+  const prevPersona = indiceActual > 0 ? PERSONAS[indiceActual - 1] : null;
+  const nextPersona =
+    indiceActual >= 0 && indiceActual < PERSONAS.length - 1
+      ? PERSONAS[indiceActual + 1]
+      : null;
+
+  const fotosColorPersona = FOTOS_COLOR.filter((f) =>
+    f.personasVinculadas?.some((pv) => pv.id === persona.id)
+  );
+  const videosPersona = VIDEOS_COBRANDO_VIDA.filter((v) =>
+    v.personasVinculadas?.some((pv) => pv.id === persona.id)
+  );
+  const hitosPersona = HITOS_TRAVESIA.filter((h) =>
+    h.personasVinculadas.some(
+      (n) =>
+        n.toLowerCase().includes(persona.nombreCorto.toLowerCase()) ||
+        persona.nombreCompleto.toLowerCase().includes(n.toLowerCase())
+    )
+  );
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -71,9 +119,9 @@ export function PersonaModal({
     .filter(Boolean)
     .join(' – ');
 
-  return (
+  return createPortal(
     <div
-      className="fixed inset-0 z-40 flex items-center justify-center bg-[#1F2421]/75 p-4 md:p-6 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#1F2421]/78 p-3 sm:p-6 backdrop-blur-xs"
       role="dialog"
       aria-modal="true"
       aria-label={persona.nombreCompleto}
@@ -83,6 +131,23 @@ export function PersonaModal({
         className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto bg-[#FCFBF8] border border-[#D8CFC2] rounded-lg shadow-2xl editorial-fade"
         onClick={(e) => e.stopPropagation()}
       >
+        {/* Top contextual back bar if navigating across relatives */}
+        {personaAnterior && onVolverAnterior && (
+          <div className="px-6 py-2 bg-[#EFEAE0] border-b border-[#D8CFC2] flex items-center justify-between text-xs">
+            <button
+              type="button"
+              onClick={onVolverAnterior}
+              className="inline-flex items-center gap-1.5 font-semibold text-[#0F5F63] hover:underline cursor-pointer"
+            >
+              <ArrowLeft className="w-3.5 h-3.5" />
+              Volver a {personaAnterior.nombreCorto}
+            </button>
+            <span className="font-mono text-[10px] text-[#8C7355]">
+              HISTORIAL FAMILIAR
+            </span>
+          </div>
+        )}
+
         {/* Header */}
         <div className="sticky top-0 z-10 flex items-start justify-between gap-4 px-6 py-4 bg-[#F7F4EE]/95 backdrop-blur-xs border-b border-[#E4DDD1]">
           <div>
@@ -90,7 +155,9 @@ export function PersonaModal({
               <span className="px-2.5 py-0.5 rounded-full bg-[#0F5F63]/10 text-[#0F5F63] border border-[#0F5F63]/20">
                 {ramaInfo?.nombre}
               </span>
-              <span className="text-[#8C7355]">{persona.etiquetaGeneracion}</span>
+              <span className="text-[#8A6724] font-semibold">
+                {parentescoInfo.romano} · {parentescoInfo.parentesco}
+              </span>
               {persona.notaNumero && (
                 <span className="text-[#1F2421]/55">· Nota ({persona.notaNumero})</span>
               )}
@@ -296,6 +363,49 @@ export function PersonaModal({
               </div>
             )}
 
+            {/* Presencia cruzada en el archivo (Fotos a Color, Cobrando vida, Travesías) */}
+            {(fotosColorPersona.length > 0 ||
+              videosPersona.length > 0 ||
+              hitosPersona.length > 0) && (
+              <div className="pt-3 border-t border-[#E4DDD1] space-y-2.5">
+                <span className="font-semibold text-[#8C7355] uppercase tracking-wider text-xs block">
+                  Presencia en el archivo y travesías
+                </span>
+                <div className="flex flex-wrap gap-2">
+                  {fotosColorPersona.length > 0 && onGoToColor && (
+                    <button
+                      type="button"
+                      onClick={onGoToColor}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-[#FAF7F0] border border-[#D8CFC2] text-xs font-semibold text-[#0F5F63] hover:border-[#0F5F63] hover:bg-[#0F5F63] hover:text-[#F7F4EE] transition-colors cursor-pointer"
+                    >
+                      <Palette className="w-3.5 h-3.5" />
+                      Ver en Fotos a Color ({fotosColorPersona.length})
+                    </button>
+                  )}
+                  {videosPersona.length > 0 && onGoToVida && (
+                    <button
+                      type="button"
+                      onClick={onGoToVida}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-[#1A1E1C] text-xs font-semibold text-[#F7F4EE] hover:bg-[#0F5F63] transition-colors cursor-pointer"
+                    >
+                      <Sparkles className="w-3.5 h-3.5 text-[#5BB8BD]" />
+                      Ver en Cobrando vida ({videosPersona.length})
+                    </button>
+                  )}
+                  {hitosPersona.length > 0 && onGoToTravesias && (
+                    <button
+                      type="button"
+                      onClick={onGoToTravesias}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-[#FAF7F0] border border-[#D8CFC2] text-xs font-semibold text-[#8A6724] hover:border-[#8A6724] transition-colors cursor-pointer"
+                    >
+                      <Compass className="w-3.5 h-3.5" />
+                      Ver en Ruta de travesías ({hitosPersona.length})
+                    </button>
+                  )}
+                </div>
+              </div>
+            )}
+
             {persona.lugaresClave && persona.lugaresClave.length > 0 && (
               <div className="pt-3 border-t border-[#E4DDD1]">
                 <span className="font-semibold text-[#8C7355] uppercase tracking-wider text-xs block mb-2">
@@ -316,7 +426,43 @@ export function PersonaModal({
             )}
           </div>
         </div>
+
+        {/* Footer correlation bar */}
+        {onSelectCorrelativa && (prevPersona || nextPersona) && (
+          <div className="px-6 py-3.5 bg-[#F7F4EE] border-t border-[#E4DDD1] flex items-center justify-between gap-4 text-xs sm:text-sm">
+            {prevPersona ? (
+              <button
+                type="button"
+                onClick={() => onSelectCorrelativa(prevPersona)}
+                className="inline-flex items-center gap-1.5 font-semibold text-[#0F5F63] hover:underline cursor-pointer truncate max-w-[45%]"
+              >
+                <ChevronLeft className="w-4 h-4 shrink-0" />
+                <span className="truncate">{prevPersona.nombreCorto}</span>
+              </button>
+            ) : (
+              <span />
+            )}
+
+            <span className="font-mono text-[11px] text-[#8C7355] hidden sm:inline">
+              {indiceActual + 1} / {PERSONAS.length}
+            </span>
+
+            {nextPersona ? (
+              <button
+                type="button"
+                onClick={() => onSelectCorrelativa(nextPersona)}
+                className="inline-flex items-center gap-1.5 font-semibold text-[#0F5F63] hover:underline cursor-pointer truncate max-w-[45%] ml-auto"
+              >
+                <span className="truncate">{nextPersona.nombreCorto}</span>
+                <ChevronRight className="w-4 h-4 shrink-0" />
+              </button>
+            ) : (
+              <span />
+            )}
+          </div>
+        )}
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }

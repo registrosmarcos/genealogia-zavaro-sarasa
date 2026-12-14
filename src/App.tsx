@@ -10,9 +10,11 @@ import {
   Type,
   Palette,
   Sparkles,
+  Search,
 } from 'lucide-react';
 import { METADATOS_PROYECTO, PERSONAS } from './data/genealogia';
 import type { Persona, RamaId } from './data/genealogia';
+import type { DestinoSeccion } from './data/relatosArticulados';
 import { PortadaSection } from './components/PortadaSection';
 import { ArbolSection } from './components/ArbolSection';
 import { TravesiasSection } from './components/TravesiasSection';
@@ -23,15 +25,10 @@ import { GaleriaSection } from './components/GaleriaSection';
 import { PersonaModal } from './components/PersonaModal';
 import { LightboxModal } from './components/LightboxModal';
 import type { LightboxItem } from './components/LightboxModal';
+import { EmblemaFamiliar } from './components/EmblemaFamiliar';
+import { BuscadorGlobalModal } from './components/BuscadorGlobalModal';
 
-type SectionId =
-  | 'portada'
-  | 'arbol'
-  | 'travesias'
-  | 'zabbar'
-  | 'color'
-  | 'vida'
-  | 'galeria';
+type SectionId = DestinoSeccion;
 
 const NAV_ITEMS: { id: SectionId; label: string; icon: typeof Home }[] = [
   { id: 'portada', label: 'Portada', icon: Home },
@@ -58,7 +55,9 @@ export default function App() {
   const [ramaArbol, setRamaArbol] = useState<RamaId | 'todas'>('todas');
   const [menuMovilAbierto, setMenuMovilAbierto] = useState(false);
   const [lecturaGrande, setLecturaGrande] = useState(false);
+  const [buscadorAbierto, setBuscadorAbierto] = useState(false);
   const [personaActiva, setPersonaActiva] = useState<Persona | null>(null);
+  const [historialPersonas, setHistorialPersonas] = useState<Persona[]>([]);
   const [lightbox, setLightbox] = useState<{
     items: LightboxItem[];
     index: number;
@@ -92,7 +91,22 @@ export default function App() {
     document.documentElement.classList.toggle('lectura-grande', lecturaGrande);
   }, [lecturaGrande]);
 
-  const irASeccion = (dest: SectionId) => {
+  // Global Ctrl+K / Cmd+K shortcut for BuscadorGlobalModal
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setBuscadorAbierto((prev) => !prev);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
+
+  const irASeccion = (dest: SectionId, ramaFiltro?: RamaId) => {
+    if (ramaFiltro) {
+      setRamaArbol(ramaFiltro);
+    }
     setSeccion(dest);
     setMenuMovilAbierto(false);
     if (window.location.hash !== `#${dest}`) {
@@ -106,13 +120,29 @@ export default function App() {
     irASeccion('arbol');
   };
 
-  const abrirPersona = (p: Persona) => {
+  const abrirPersona = (p: Persona, guardarEnHistorial = true) => {
+    if (guardarEnHistorial && personaActiva && personaActiva.id !== p.id) {
+      setHistorialPersonas((prev) => [...prev, personaActiva]);
+    } else if (!personaActiva) {
+      setHistorialPersonas([]);
+    }
     setPersonaActiva(p);
     window.history.replaceState(null, '', `#persona/${p.id}`);
   };
 
+  const volverPersonaAnterior = () => {
+    setHistorialPersonas((prev) => {
+      if (prev.length === 0) return prev;
+      const anterior = prev[prev.length - 1];
+      setPersonaActiva(anterior);
+      window.history.replaceState(null, '', `#persona/${anterior.id}`);
+      return prev.slice(0, -1);
+    });
+  };
+
   const cerrarPersona = () => {
     setPersonaActiva(null);
+    setHistorialPersonas([]);
     window.history.replaceState(null, '', `#${seccion}`);
   };
 
@@ -120,18 +150,21 @@ export default function App() {
     <div className="min-h-screen flex flex-col bg-[#F7F4EE] text-[#1F2421]">
       {/* Sticky Archival Header */}
       <header className="sticky top-0 z-30 bg-[#F7F4EE]/95 backdrop-blur-xs border-b border-[#D8CFC2]">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-18 flex items-center justify-between gap-3">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-18 flex items-center justify-between gap-2">
           <button
             type="button"
             onClick={() => irASeccion('portada')}
-            className="text-left group cursor-pointer shrink-0"
+            className="text-left group cursor-pointer shrink-0 flex items-center gap-2.5"
           >
-            <span className="font-serif text-lg sm:text-xl font-semibold text-[#1F2421] group-hover:text-[#0F5F63] transition-colors block leading-tight">
-              Zavaro – Sarasa
-            </span>
-            <span className="text-[11px] uppercase tracking-[0.2em] text-[#8C7355] block">
-              Archivo Familiar · {METADATOS_PROYECTO.periodo}
-            </span>
+            <EmblemaFamiliar className="w-8 h-8 sm:w-9 sm:h-9 shrink-0 transition-transform group-hover:scale-105" />
+            <div>
+              <span className="font-serif text-lg sm:text-xl font-semibold text-[#1F2421] group-hover:text-[#0F5F63] transition-colors block leading-tight">
+                Zavaro – Sarasa
+              </span>
+              <span className="text-[11px] uppercase tracking-[0.2em] text-[#8C7355] block">
+                Archivo Familiar · {METADATOS_PROYECTO.periodo}
+              </span>
+            </div>
           </button>
 
           {/* Desktop Navigation */}
@@ -157,8 +190,22 @@ export default function App() {
             })}
           </nav>
 
-          {/* Right Controls: Global Text Size + Mobile Drawer */}
-          <div className="flex items-center gap-2">
+          {/* Right Controls: Global Search + Font Size + Mobile Drawer */}
+          <div className="flex items-center gap-1.5 sm:gap-2">
+            <button
+              type="button"
+              onClick={() => setBuscadorAbierto(true)}
+              className="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-md border border-[#D8CFC2] bg-[#FCFBF8] text-xs font-semibold text-[#1F2421]/85 hover:border-[#0F5F63] hover:text-[#0F5F63] transition-colors cursor-pointer"
+              title="Buscar en todo el archivo (Ctrl + K)"
+              aria-label="Abrir buscador global"
+            >
+              <Search className="w-3.5 h-3.5 text-[#0F5F63]" />
+              <span className="hidden sm:inline">Buscar</span>
+              <kbd className="hidden lg:inline-block px-1.5 py-0.5 text-[10px] font-mono rounded bg-[#EFEAE0] text-[#8C7355] border border-[#D8CFC2]">
+                Ctrl K
+              </kbd>
+            </button>
+
             <button
               type="button"
               onClick={() => setLecturaGrande((v) => !v)}
@@ -218,8 +265,9 @@ export default function App() {
       <main className="flex-1">
         {seccion === 'portada' && (
           <PortadaSection
-            onNavigateSection={(dest) => irASeccion(dest)}
+            onNavigateSection={(dest, ramaFiltro) => irASeccion(dest, ramaFiltro)}
             onSelectRama={irARamaEnArbol}
+            onSelectPersona={(p) => abrirPersona(p)}
             onOpenLightbox={(items, idx) => setLightbox({ items, index: idx })}
           />
         )}
@@ -227,29 +275,30 @@ export default function App() {
           <ArbolSection
             ramaActiva={ramaArbol}
             onChangeRama={setRamaArbol}
-            onSelectPersona={abrirPersona}
+            onSelectPersona={(p) => abrirPersona(p)}
           />
         )}
         {seccion === 'travesias' && (
           <TravesiasSection
             onOpenLightbox={(items, idx) => setLightbox({ items, index: idx })}
+            onSelectPersona={(p) => abrirPersona(p)}
           />
         )}
         {seccion === 'zabbar' && (
           <ZabbarSection
             onOpenLightbox={(items, idx) => setLightbox({ items, index: idx })}
-            onSelectPersona={abrirPersona}
+            onSelectPersona={(p) => abrirPersona(p)}
           />
         )}
         {seccion === 'color' && (
           <MemoriaColorSection
             onOpenLightbox={(items, idx) => setLightbox({ items, index: idx })}
-            onSelectPersona={abrirPersona}
+            onSelectPersona={(p) => abrirPersona(p)}
             onGoToVida={() => irASeccion('vida')}
           />
         )}
         {seccion === 'vida' && (
-          <CobrandoVidaSection onSelectPersona={abrirPersona} />
+          <CobrandoVidaSection onSelectPersona={(p) => abrirPersona(p)} />
         )}
         {seccion === 'galeria' && (
           <GaleriaSection
@@ -262,14 +311,17 @@ export default function App() {
       {/* Editorial Footer */}
       <footer className="border-t border-[#D8CFC2] bg-[#EFEAE0]/70 mt-auto">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
-          <div>
-            <p className="font-display italic text-lg text-[#0F5F63]">
-              {METADATOS_PROYECTO.lema}
-            </p>
-            <p className="text-xs sm:text-sm text-[#1F2421]/70 mt-1">
-              Archivo genealógico {METADATOS_PROYECTO.titulo} ({METADATOS_PROYECTO.periodo}) ·
-              Elaborado por {METADATOS_PROYECTO.autorInvestigacion}
-            </p>
+          <div className="flex items-center gap-3.5">
+            <EmblemaFamiliar className="w-10 h-10 shrink-0 hidden sm:block" />
+            <div>
+              <p className="font-display italic text-lg text-[#0F5F63]">
+                {METADATOS_PROYECTO.lema}
+              </p>
+              <p className="text-xs sm:text-sm text-[#1F2421]/70 mt-1">
+                Archivo genealógico {METADATOS_PROYECTO.titulo} ({METADATOS_PROYECTO.periodo}) ·
+                Elaborado por {METADATOS_PROYECTO.autorInvestigacion}
+              </p>
+            </div>
           </div>
           <div className="flex flex-wrap justify-center gap-3 text-xs font-semibold text-[#8C7355]">
             <button
@@ -323,13 +375,41 @@ export default function App() {
         </div>
       </footer>
 
+      {/* Global Search Modal */}
+      <BuscadorGlobalModal
+        abierto={buscadorAbierto}
+        onClose={() => setBuscadorAbierto(false)}
+        onNavigateSection={(dest) => irASeccion(dest)}
+        onSelectPersona={(p) => abrirPersona(p)}
+        onOpenLightbox={(items, idx) => setLightbox({ items, index: idx })}
+      />
+
       {/* Person Dossier Modal */}
       {personaActiva && (
         <PersonaModal
           persona={personaActiva}
+          personaAnterior={
+            historialPersonas.length > 0
+              ? historialPersonas[historialPersonas.length - 1]
+              : undefined
+          }
+          onVolverAnterior={volverPersonaAnterior}
           onClose={cerrarPersona}
-          onSelectPersona={abrirPersona}
+          onSelectPersona={(p) => abrirPersona(p, true)}
+          onSelectCorrelativa={(p) => abrirPersona(p, false)}
           onOpenLightbox={(item) => setLightbox({ items: [item], index: 0 })}
+          onGoToColor={() => {
+            cerrarPersona();
+            irASeccion('color');
+          }}
+          onGoToVida={() => {
+            cerrarPersona();
+            irASeccion('vida');
+          }}
+          onGoToTravesias={() => {
+            cerrarPersona();
+            irASeccion('travesias');
+          }}
         />
       )}
 
