@@ -102,7 +102,7 @@ export function MemoriaColorSection({
               onClick={onGoToVida}
               className="inline-flex items-center gap-1 font-semibold text-[#0F5F63] hover:underline cursor-pointer"
             >
-              Entra en la sección Cobrando vida
+              Entra en la sección Memoria viva
               <ArrowRight className="w-4 h-4" />
             </button>
           </div>

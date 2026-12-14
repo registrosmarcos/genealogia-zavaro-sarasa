@@ -470,7 +470,7 @@ export function BuscadorGlobalModal({
       },
       {
         categoria: 'vida',
-        titulo: 'Cobrando vida (archivo animado)',
+        titulo: 'Memoria viva (archivo animado)',
         items: vidaHits.slice(0, LIMITE_POR_CATEGORIA),
       },
       {

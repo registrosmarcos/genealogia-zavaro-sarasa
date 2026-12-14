@@ -36,7 +36,7 @@ const NAV_ITEMS: { id: SectionId; label: string; icon: typeof Home }[] = [
   { id: 'travesias', label: 'Travesías', icon: Compass },
   { id: 'zabbar', label: 'Zabbar de Sefarad', icon: BookOpen },
   { id: 'color', label: 'Fotos a Color', icon: Palette },
-  { id: 'vida', label: 'Cobrando vida', icon: Sparkles },
+  { id: 'vida', label: 'Memoria viva', icon: Sparkles },
   { id: 'galeria', label: 'Galería', icon: Images },
 ];
 
@@ -361,7 +361,7 @@ export default function App() {
               onClick={() => irASeccion('vida')}
               className="hover:text-[#0F5F63] cursor-pointer"
             >
-              Cobrando vida
+              Memoria viva
             </button>
             <span>·</span>
             <button

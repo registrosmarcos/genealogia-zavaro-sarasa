@@ -37,11 +37,11 @@ export const TEXTOS_SECCIONES: Record<
   TextoCabeceraSeccion
 > = {
   portada: {
-    eyebrow: 'Archivo Genealógico y Documental · 1627–2027',
-    titulo: 'Familia Zavaro – Sarasa',
-    subtitulo: 'Cinco raíces, una sola mesa',
+    eyebrow: 'Historia Familiar',
+    titulo: 'Nuestras raíces entre cinco mundos',
+    subtitulo: 'Familia Zavaro – Sarasa · 1627–2027',
     entradilla:
-      'Desde la aljama medieval de Pedraza y las calles de Constantinopla hasta las fraguas de Remscheid, los solares del Pirineo aragonés, los talleres de Le Marche y la costa de Pontevedra: cuatro siglos de nombres, oficios y travesías que confluyeron en Mar del Plata y emprendieron el regreso.',
+      'Desde la aljama medieval de Pedraza y las calles de Constantinopla hasta las fraguas de Remscheid, los solares del Pirineo aragonés, los talleres de Le Marche y la costa de Pontevedra: cuatro siglos de la familia Zavaro – Sarasa que confluyeron en Mar del Plata y emprendieron el regreso.',
   },
   arbol: {
     eyebrow: 'Linajes y parentescos verificados',
@@ -66,7 +66,7 @@ export const TEXTOS_SECCIONES: Record<
   },
   vida: {
     eyebrow: 'Archivo en movimiento',
-    titulo: 'Cobrando vida',
+    titulo: 'Memoria viva',
     subtitulo: '«Cuando la fotografía antigua vuelve a respirar»',
     entradilla:
       'Catorce piezas audiovisuales animadas a partir de retratos y postales reales de todas las ramas: desde Constantinopla en 1905, la piedra de Casa Custodio (1881) en Ascara y la Alemania de posguerra antes del Yapeyú hasta la mirada compartida de abuelos y bisabuelos y el aserradero Tiribelli Hnos. en Mar del Plata.',

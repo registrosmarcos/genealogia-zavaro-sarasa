@@ -1,6 +1,4 @@
-import { useState } from 'react';
 import {
-  Film,
   ArrowRight,
   GitBranch,
   Compass,
@@ -38,8 +36,6 @@ export function PortadaSection({
   onSelectPersona,
   onOpenLightbox,
 }: PortadaSectionProps) {
-  const [videoError, setVideoError] = useState(false);
-
   const destacadas = GALERIA.filter((g) => g.destacada);
   const destacadasLightbox: LightboxItem[] = destacadas.map((d) => ({
     src: d.src,
@@ -170,61 +166,17 @@ export function PortadaSection({
         </div>
       </section>
 
-      {/* DOCUMENTAL FAMILIAR */}
-      <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="archivo-card rounded-xl overflow-hidden shadow-sm">
-          <div className="px-6 py-5 border-b border-[#E4DDD1] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 bg-[#F7F4EE]/70">
-            <div>
-              <span className="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.2em] text-[#8C7355] font-semibold">
-                <Film className="w-3.5 h-3.5 text-[#0F5F63]" />
-                Cortometraje Documental
-              </span>
-              <h2 className="font-serif text-2xl sm:text-3xl text-[#1F2421] mt-1">
-                Memoria viva de la familia Zavaro – Sarasa
-              </h2>
-            </div>
-            <span className="text-xs sm:text-sm text-[#1F2421]/65">
-              Archivo audiovisual familiar
-            </span>
-          </div>
-
-          <div className="p-4 sm:p-6 bg-[#181B19]">
-            {!videoError ? (
-              <video
-                controls
-                preload="metadata"
-                playsInline
-                poster={METADATOS_PROYECTO.fotoPortadaFamiliar}
-                onError={() => setVideoError(true)}
-                className="w-full aspect-video rounded-md bg-black shadow-lg"
-              >
-                <source src={METADATOS_PROYECTO.videoDocumental} type="video/mp4" />
-                Tu navegador no soporta la reproducción de vídeo HTML5.
-              </video>
-            ) : (
-              <div className="aspect-video rounded-md border border-[#8C7355]/40 bg-[#1F2421] flex flex-col items-center justify-center text-center p-8 text-[#F7F4EE]">
-                <Film className="w-12 h-12 text-[#8C7355] mb-3" />
-                <h3 className="font-serif text-2xl">Documental familiar listo para cargar</h3>
-                <p className="text-sm sm:text-base text-[#D8CFC2] max-w-md mt-2">
-                  Copia el archivo en <code className="text-[#F7F4EE]">public/video/documental-zavaro-sarasa.mp4</code> para reproducirlo aquí.
-                </p>
-              </div>
-            )}
-          </div>
-        </div>
-      </section>
-
-      {/* COBRANDO VIDA (RETRATOS Y ESCENAS EN MOVIMIENTO) */}
+      {/* MEMORIA VIVA (RETRATOS Y ESCENAS EN MOVIMIENTO) */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="rounded-xl p-6 sm:p-8 bg-[#1A1E1C] text-[#F7F4EE] border border-[#8C7355]/40 shadow-md space-y-6">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div>
               <span className="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.22em] text-[#D8CFC2] font-semibold">
                 <Sparkles className="w-3.5 h-3.5 text-[#5BB8BD]" />
-                Nueva sala · {VIDEOS_COBRANDO_VIDA.length} piezas audiovisuales
+                Archivo en movimiento · {VIDEOS_COBRANDO_VIDA.length} piezas audiovisuales
               </span>
               <h2 className="font-serif text-2xl sm:text-3xl text-[#F7F4EE] mt-1">
-                Cobrando vida · Retratos y escenas en movimiento
+                Memoria viva · Retratos y escenas en movimiento
               </h2>
               <p className="text-sm sm:text-base text-[#D8CFC2]/90 mt-2 max-w-2xl">
                 Cuando la fotografía antigua vuelve a respirar: proyecciones animadas con
@@ -236,7 +188,7 @@ export function PortadaSection({
               onClick={() => onNavigateSection('vida')}
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-[#0F5F63] text-[#F7F4EE] text-sm font-semibold hover:bg-[#0A4346] transition-colors cursor-pointer self-start md:self-auto shrink-0"
             >
-              Explorar las {VIDEOS_COBRANDO_VIDA.length} piezas en «Cobrando vida»
+              Explorar las {VIDEOS_COBRANDO_VIDA.length} piezas en «Memoria viva»
               <ArrowRight className="w-4 h-4" />
             </button>
           </div>

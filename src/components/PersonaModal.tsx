@@ -389,7 +389,7 @@ export function PersonaModal({
                       className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-[#1A1E1C] text-xs font-semibold text-[#F7F4EE] hover:bg-[#0F5F63] transition-colors cursor-pointer"
                     >
                       <Sparkles className="w-3.5 h-3.5 text-[#5BB8BD]" />
-                      Ver en Cobrando vida ({videosPersona.length})
+                      Ver en Memoria viva ({videosPersona.length})
                     </button>
                   )}
                   {hitosPersona.length > 0 && onGoToTravesias && (
