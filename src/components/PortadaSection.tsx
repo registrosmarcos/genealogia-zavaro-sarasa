@@ -243,12 +243,12 @@ export function PortadaSection({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {[
-              'vida-01',
+              'vida-12',
               'vida-04',
-              'vida-07',
+              'vida-13',
               'vida-08',
               'vida-09',
-              'vida-02',
+              'vida-14',
             ]
               .map((id) => VIDEOS_COBRANDO_VIDA.find((v) => v.id === id))
               .filter(

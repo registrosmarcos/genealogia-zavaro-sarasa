@@ -150,7 +150,7 @@ export default function App() {
     <div className="min-h-screen flex flex-col bg-[#F7F4EE] text-[#1F2421]">
       {/* Sticky Archival Header */}
       <header className="sticky top-0 z-30 bg-[#F7F4EE]/95 backdrop-blur-xs border-b border-[#D8CFC2]">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-18 flex items-center justify-between gap-2">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-18 flex items-center justify-between gap-2">
           <button
             type="button"
             onClick={() => irASeccion('portada')}
@@ -177,7 +177,7 @@ export default function App() {
                   key={item.id}
                   type="button"
                   onClick={() => irASeccion(item.id)}
-                  className={`inline-flex items-center gap-1.5 px-2.5 py-2 rounded-md text-sm font-semibold whitespace-nowrap transition-colors cursor-pointer ${
+                  className={`inline-flex items-center gap-1.5 px-2 2xl:px-2.5 py-1.5 rounded-md text-[13px] 2xl:text-sm font-semibold whitespace-nowrap transition-colors cursor-pointer ${
                     activo
                       ? 'bg-[#0F5F63] text-[#F7F4EE]'
                       : 'text-[#1F2421]/80 hover:text-[#0F5F63] hover:bg-[#EFEAE0]'
@@ -191,7 +191,7 @@ export default function App() {
           </nav>
 
           {/* Right Controls: Global Search + Font Size + Mobile Drawer */}
-          <div className="flex items-center gap-1.5 sm:gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <button
               type="button"
               onClick={() => setBuscadorAbierto(true)}
@@ -201,7 +201,7 @@ export default function App() {
             >
               <Search className="w-3.5 h-3.5 text-[#0F5F63]" />
               <span className="hidden sm:inline">Buscar</span>
-              <kbd className="hidden lg:inline-block px-1.5 py-0.5 text-[10px] font-mono rounded bg-[#EFEAE0] text-[#8C7355] border border-[#D8CFC2]">
+              <kbd className="hidden 2xl:inline-block px-1.5 py-0.5 text-[10px] font-mono rounded bg-[#EFEAE0] text-[#8C7355] border border-[#D8CFC2]">
                 Ctrl K
               </kbd>
             </button>
