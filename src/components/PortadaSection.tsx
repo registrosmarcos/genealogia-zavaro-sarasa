@@ -236,13 +236,26 @@ export function PortadaSection({
               onClick={() => onNavigateSection('vida')}
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-[#0F5F63] text-[#F7F4EE] text-sm font-semibold hover:bg-[#0A4346] transition-colors cursor-pointer self-start md:self-auto shrink-0"
             >
-              Entrar a la sala «Cobrando vida»
+              Explorar las {VIDEOS_COBRANDO_VIDA.length} piezas en «Cobrando vida»
               <ArrowRight className="w-4 h-4" />
             </button>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            {VIDEOS_COBRANDO_VIDA.map((item) => (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {[
+              'vida-01',
+              'vida-04',
+              'vida-07',
+              'vida-08',
+              'vida-09',
+              'vida-02',
+            ]
+              .map((id) => VIDEOS_COBRANDO_VIDA.find((v) => v.id === id))
+              .filter(
+                (item): item is (typeof VIDEOS_COBRANDO_VIDA)[number] =>
+                  Boolean(item)
+              )
+              .map((item) => (
               <button
                 key={item.id}
                 type="button"

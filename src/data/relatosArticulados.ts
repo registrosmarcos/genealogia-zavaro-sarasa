@@ -69,7 +69,7 @@ export const TEXTOS_SECCIONES: Record<
     titulo: 'Cobrando vida',
     subtitulo: '«Cuando la fotografía antigua vuelve a respirar»',
     entradilla:
-      'Tres piezas breves animadas a partir de documentos reales del álbum familiar: la mirada serena de Roberto Zavaro, el retrato ovalado de José «Pepe» Tiribelli y una mañana de carga en el aserradero Tiribelli Hnos.',
+      'Piezas audiovisuales animadas a partir de documentos y retratos reales de todas las ramas: desde Constantinopla en 1905 y la piedra de Casa Custodio (1881) en Ascara hasta los retratos de abuelos y bisabuelos y el aserradero Tiribelli Hnos. en Mar del Plata.',
   },
   galeria: {
     eyebrow: 'Fondo fotográfico y patrimonial',

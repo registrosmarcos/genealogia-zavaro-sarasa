@@ -8,9 +8,11 @@ import {
   Repeat,
   Maximize2,
   X,
+  ChevronLeft,
+  ChevronRight,
 } from 'lucide-react';
 import { VIDEOS_COBRANDO_VIDA, PERSONAS, RAMAS } from '../data/genealogia';
-import type { Persona, VideoCobrandoVida } from '../data/genealogia';
+import type { Persona, RamaId, VideoCobrandoVida } from '../data/genealogia';
 import { TEXTOS_SECCIONES } from '../data/relatosArticulados';
 
 interface CobrandoVidaSectionProps {
@@ -23,14 +25,44 @@ export function CobrandoVidaSection({
   const [filtroTipo, setFiltroTipo] = useState<'todas' | 'retrato' | 'escena'>(
     'todas'
   );
+  const [filtroRama, setFiltroRama] = useState<'todas' | RamaId>('todas');
   const [enBucle, setEnBucle] = useState(true);
   const [videoModal, setVideoModal] = useState<VideoCobrandoVida | null>(null);
   const videoRefs = useRef<Record<string, HTMLVideoElement | null>>({});
 
+  const conteoPorRama = useMemo(() => {
+    const mapa: Partial<Record<RamaId, number>> = {};
+    for (const v of VIDEOS_COBRANDO_VIDA) {
+      mapa[v.rama] = (mapa[v.rama] ?? 0) + 1;
+    }
+    return mapa;
+  }, []);
+
+  const ramasConVideos = useMemo(
+    () => RAMAS.filter((r) => (conteoPorRama[r.id] ?? 0) > 0),
+    [conteoPorRama]
+  );
+
   const videosFiltrados = useMemo(() => {
-    if (filtroTipo === 'todas') return VIDEOS_COBRANDO_VIDA;
-    return VIDEOS_COBRANDO_VIDA.filter((v) => v.tipo === filtroTipo);
-  }, [filtroTipo]);
+    return VIDEOS_COBRANDO_VIDA.filter((v) => {
+      const okTipo = filtroTipo === 'todas' || v.tipo === filtroTipo;
+      const okRama = filtroRama === 'todas' || v.rama === filtroRama;
+      return okTipo && okRama;
+    });
+  }, [filtroTipo, filtroRama]);
+
+  const indiceModalActual = useMemo(() => {
+    if (!videoModal) return -1;
+    return videosFiltrados.findIndex((v) => v.id === videoModal.id);
+  }, [videoModal, videosFiltrados]);
+
+  const navegarModal = (delta: -1 | 1) => {
+    if (videosFiltrados.length <= 1 || indiceModalActual === -1) return;
+    const siguiente =
+      (indiceModalActual + delta + videosFiltrados.length) %
+      videosFiltrados.length;
+    setVideoModal(videosFiltrados[siguiente]);
+  };
 
   const pausarOtros = (activeId: string) => {
     Object.entries(videoRefs.current).forEach(([id, el]) => {
@@ -48,7 +80,24 @@ export function CobrandoVidaSection({
   useEffect(() => {
     if (!videoModal) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setVideoModal(null);
+      if (e.key === 'Escape') {
+        setVideoModal(null);
+      } else if (e.key === 'ArrowLeft' && videosFiltrados.length > 1) {
+        e.preventDefault();
+        const idx = videosFiltrados.findIndex((v) => v.id === videoModal.id);
+        if (idx !== -1) {
+          const prev =
+            (idx - 1 + videosFiltrados.length) % videosFiltrados.length;
+          setVideoModal(videosFiltrados[prev]);
+        }
+      } else if (e.key === 'ArrowRight' && videosFiltrados.length > 1) {
+        e.preventDefault();
+        const idx = videosFiltrados.findIndex((v) => v.id === videoModal.id);
+        if (idx !== -1) {
+          const next = (idx + 1) % videosFiltrados.length;
+          setVideoModal(videosFiltrados[next]);
+        }
+      }
     };
     window.addEventListener('keydown', onKey);
     document.body.style.overflow = 'hidden';
@@ -56,7 +105,7 @@ export function CobrandoVidaSection({
       window.removeEventListener('keydown', onKey);
       document.body.style.overflow = '';
     };
-  }, [videoModal]);
+  }, [videoModal, videosFiltrados]);
 
   const abrirPersona = (id: string) => {
     const found = PERSONAS.find((p) => p.id === id);
@@ -92,152 +141,206 @@ export function CobrandoVidaSection({
       </div>
 
       {/* Controls Bar */}
-      <div className="archivo-card rounded-xl p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div className="flex flex-wrap gap-2">
-          {[
-            {
-              id: 'todas' as const,
-              label: `Todas las piezas (${VIDEOS_COBRANDO_VIDA.length})`,
-            },
-            {
-              id: 'retrato' as const,
-              label: `Retratos en movimiento (${totalRetratos})`,
-            },
-            {
-              id: 'escena' as const,
-              label: `Escenas y oficios (${totalEscenas})`,
-            },
-          ].map((tab) => (
+      <div className="archivo-card rounded-xl p-4 sm:p-5 space-y-4">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div className="flex flex-wrap gap-2">
+            {[
+              {
+                id: 'todas' as const,
+                label: `Todas las piezas (${VIDEOS_COBRANDO_VIDA.length})`,
+              },
+              {
+                id: 'retrato' as const,
+                label: `Retratos en movimiento (${totalRetratos})`,
+              },
+              {
+                id: 'escena' as const,
+                label: `Escenas y lugares (${totalEscenas})`,
+              },
+            ].map((tab) => (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setFiltroTipo(tab.id)}
+                className={`px-4 py-2 rounded-md text-sm font-semibold border transition-colors cursor-pointer ${
+                  filtroTipo === tab.id
+                    ? 'bg-[#0F5F63] text-[#F7F4EE] border-[#0F5F63]'
+                    : 'bg-[#FCFBF8] text-[#1F2421]/80 border-[#D8CFC2] hover:border-[#0F5F63]'
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setEnBucle((v) => !v)}
+            className={`inline-flex items-center gap-2 px-4 py-2 rounded-md text-sm font-semibold border transition-colors cursor-pointer self-start md:self-auto ${
+              enBucle
+                ? 'bg-[#0F5F63]/10 text-[#0F5F63] border-[#0F5F63]/40'
+                : 'bg-[#FCFBF8] text-[#1F2421]/75 border-[#D8CFC2] hover:border-[#0F5F63]'
+            }`}
+          >
+            <Repeat className="w-4 h-4" />
+            <span>{enBucle ? 'Repetir en bucle: Sí' : 'Repetir en bucle: No'}</span>
+          </button>
+        </div>
+
+        {/* Secondary branch filter */}
+        <div className="pt-3 border-t border-[#E4DDD1] flex flex-wrap items-center gap-2">
+          <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#8C7355] mr-1">
+            Rama familiar:
+          </span>
+          <button
+            type="button"
+            onClick={() => setFiltroRama('todas')}
+            className={`px-3 py-1 rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
+              filtroRama === 'todas'
+                ? 'bg-[#1F2421] text-[#F7F4EE] border-[#1F2421]'
+                : 'bg-[#FCFBF8] text-[#1F2421]/75 border-[#D8CFC2] hover:border-[#0F5F63]'
+            }`}
+          >
+            Todas ({VIDEOS_COBRANDO_VIDA.length})
+          </button>
+          {ramasConVideos.map((rama) => (
             <button
-              key={tab.id}
+              key={rama.id}
               type="button"
-              onClick={() => setFiltroTipo(tab.id)}
-              className={`px-4 py-2 rounded-md text-sm font-semibold border transition-colors cursor-pointer ${
-                filtroTipo === tab.id
+              onClick={() => setFiltroRama(rama.id)}
+              className={`px-3 py-1 rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
+                filtroRama === rama.id
                   ? 'bg-[#0F5F63] text-[#F7F4EE] border-[#0F5F63]'
                   : 'bg-[#FCFBF8] text-[#1F2421]/80 border-[#D8CFC2] hover:border-[#0F5F63]'
               }`}
             >
-              {tab.label}
+              {rama.nombre} ({conteoPorRama[rama.id]})
             </button>
           ))}
         </div>
-
-        <button
-          type="button"
-          onClick={() => setEnBucle((v) => !v)}
-          className={`inline-flex items-center gap-2 px-4 py-2 rounded-md text-sm font-semibold border transition-colors cursor-pointer self-start md:self-auto ${
-            enBucle
-              ? 'bg-[#0F5F63]/10 text-[#0F5F63] border-[#0F5F63]/40'
-              : 'bg-[#FCFBF8] text-[#1F2421]/75 border-[#D8CFC2] hover:border-[#0F5F63]'
-          }`}
-        >
-          <Repeat className="w-4 h-4" />
-          <span>{enBucle ? 'Repetir en bucle: Sí' : 'Repetir en bucle: No'}</span>
-        </button>
       </div>
 
       {/* Video Projection Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {videosFiltrados.map((item) => {
-          const ramaInfo = RAMAS.find((r) => r.id === item.rama);
-          const esHorizontal = item.orientacion === 'horizontal';
+      {videosFiltrados.length === 0 ? (
+        <div className="archivo-card rounded-xl p-8 text-center space-y-3">
+          <p className="font-serif text-xl text-[#1F2421]">
+            No hay piezas en esta combinación de tipo y rama.
+          </p>
+          <button
+            type="button"
+            onClick={() => {
+              setFiltroTipo('todas');
+              setFiltroRama('todas');
+            }}
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-[#0F5F63] text-[#F7F4EE] text-sm font-semibold hover:bg-[#0A4346] cursor-pointer"
+          >
+            Mostrar las {VIDEOS_COBRANDO_VIDA.length} piezas
+          </button>
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 grid-flow-dense gap-6">
+          {videosFiltrados.map((item) => {
+            const ramaInfo = RAMAS.find((r) => r.id === item.rama);
+            const esHorizontal = item.orientacion === 'horizontal';
 
-          return (
-            <article
-              key={item.id}
-              className={`archivo-card rounded-xl overflow-hidden flex flex-col hover:border-[#0F5F63] hover:shadow-md transition-all ${
-                esHorizontal ? 'md:col-span-2' : ''
-              }`}
-            >
-              {/* Dark Projection Frame */}
-              <div
-                className={`relative bg-[#141715] flex items-center justify-center overflow-hidden ${
-                  esHorizontal ? 'aspect-video' : 'aspect-[9/14]'
+            return (
+              <article
+                key={item.id}
+                className={`archivo-card rounded-xl overflow-hidden flex flex-col hover:border-[#0F5F63] hover:shadow-md transition-all ${
+                  esHorizontal ? 'md:col-span-2' : ''
                 }`}
               >
-                <video
-                  ref={(el) => {
-                    videoRefs.current[item.id] = el;
-                  }}
-                  controls
-                  playsInline
-                  preload="metadata"
-                  loop={enBucle}
-                  poster={item.poster}
-                  onPlay={() => pausarOtros(item.id)}
-                  className="w-full h-full object-contain bg-[#141715]"
+                {/* Dark Projection Frame */}
+                <div
+                  className={`relative bg-[#141715] flex items-center justify-center overflow-hidden ${
+                    esHorizontal
+                      ? 'aspect-video lg:aspect-auto lg:h-[405px]'
+                      : 'aspect-[9/14] md:aspect-auto md:h-[420px] lg:h-[405px]'
+                  }`}
                 >
-                  <source src={item.src} type="video/mp4" />
-                  Tu navegador no soporta la reproducción de vídeo HTML5.
-                </video>
+                  <video
+                    ref={(el) => {
+                      videoRefs.current[item.id] = el;
+                    }}
+                    controls
+                    playsInline
+                    preload="metadata"
+                    loop={enBucle}
+                    poster={item.poster}
+                    onPlay={() => pausarOtros(item.id)}
+                    className="w-full h-full object-contain bg-[#141715]"
+                  >
+                    <source src={item.src} type="video/mp4" />
+                    Tu navegador no soporta la reproducción de vídeo HTML5.
+                  </video>
 
-                {/* Top-left type badge */}
-                <span className="absolute top-3 left-3 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-sm bg-[#1F2421]/85 text-[#F7F4EE] text-xs font-medium pointer-events-none border border-white/10">
-                  <Film className="w-3 h-3 text-[#D8CFC2]" />
-                  {item.tipo === 'retrato' ? 'Retrato vivo' : 'Escena viva'}
-                </span>
+                  {/* Top-left type badge */}
+                  <span className="absolute top-3 left-3 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-sm bg-[#1F2421]/85 text-[#F7F4EE] text-xs font-medium pointer-events-none border border-white/10">
+                    <Film className="w-3 h-3 text-[#D8CFC2]" />
+                    {item.tipo === 'retrato' ? 'Retrato vivo' : 'Escena viva'}
+                  </span>
 
-                {/* Top-right Darkroom / Theater button */}
-                <button
-                  type="button"
-                  onClick={() => abrirModalSalaOscura(item)}
-                  className="absolute top-3 right-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-[#1F2421]/85 text-[#F7F4EE] border border-white/15 text-xs font-semibold hover:bg-[#0F5F63] transition-colors cursor-pointer"
-                  title="Abrir en sala oscura"
-                >
-                  <Maximize2 className="w-3.5 h-3.5" />
-                  <span>Sala oscura</span>
-                </button>
-              </div>
-
-              {/* Card Body */}
-              <div className="p-5 flex-1 flex flex-col justify-between gap-4">
-                <div>
-                  <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.12em]">
-                    <span className="text-[#0F5F63] font-semibold">
-                      {ramaInfo?.nombre}
-                    </span>
-                    <span className="text-[#8A6724]">{item.epoca}</span>
-                  </div>
-
-                  <h2 className="font-serif text-xl sm:text-2xl text-[#1F2421] mt-1.5 leading-snug">
-                    {item.titulo}
-                  </h2>
-
-                  <p className="text-xs font-semibold text-[#8A6724] mt-0.5">
-                    {item.subtitulo}
-                  </p>
-
-                  <p className="text-xs font-medium text-[#8C7355] mt-1.5 inline-flex items-center gap-1">
-                    <MapPin className="w-3.5 h-3.5" />
-                    {item.lugar}
-                  </p>
-
-                  <p className="text-sm text-[#1F2421]/80 mt-2.5 leading-relaxed">
-                    {item.descripcion}
-                  </p>
+                  {/* Top-right Darkroom / Theater button */}
+                  <button
+                    type="button"
+                    onClick={() => abrirModalSalaOscura(item)}
+                    className="absolute top-3 right-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-[#1F2421]/85 text-[#F7F4EE] border border-white/15 text-xs font-semibold hover:bg-[#0F5F63] transition-colors cursor-pointer"
+                    title="Abrir en sala oscura"
+                  >
+                    <Maximize2 className="w-3.5 h-3.5" />
+                    <span>Sala oscura</span>
+                  </button>
                 </div>
 
-                {item.personasVinculadas && item.personasVinculadas.length > 0 && (
-                  <div className="pt-3 border-t border-[#E4DDD1] flex flex-wrap gap-1.5">
-                    {item.personasVinculadas.map((pv) => (
-                      <button
-                        key={pv.id}
-                        type="button"
-                        onClick={() => abrirPersona(pv.id)}
-                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#0F5F63]/10 text-[#0F5F63] hover:bg-[#0F5F63] hover:text-[#F7F4EE] transition-colors text-xs font-semibold cursor-pointer"
-                      >
-                        <User className="w-3 h-3" />
-                        {pv.nombre}
-                      </button>
-                    ))}
+                {/* Card Body */}
+                <div className="p-5 flex-1 flex flex-col justify-between gap-4">
+                  <div>
+                    <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.12em]">
+                      <span className="text-[#0F5F63] font-semibold">
+                        {ramaInfo?.nombre}
+                      </span>
+                      <span className="text-[#8A6724]">{item.epoca}</span>
+                    </div>
+
+                    <h2 className="font-serif text-xl sm:text-2xl text-[#1F2421] mt-1.5 leading-snug">
+                      {item.titulo}
+                    </h2>
+
+                    <p className="text-xs font-semibold text-[#8A6724] mt-0.5">
+                      {item.subtitulo}
+                    </p>
+
+                    <p className="text-xs font-medium text-[#8C7355] mt-1.5 inline-flex items-center gap-1">
+                      <MapPin className="w-3.5 h-3.5" />
+                      {item.lugar}
+                    </p>
+
+                    <p className="text-sm text-[#1F2421]/80 mt-2.5 leading-relaxed">
+                      {item.descripcion}
+                    </p>
                   </div>
-                )}
-              </div>
-            </article>
-          );
-        })}
-      </div>
+
+                  {item.personasVinculadas && item.personasVinculadas.length > 0 && (
+                    <div className="pt-3 border-t border-[#E4DDD1] flex flex-wrap gap-1.5">
+                      {item.personasVinculadas.map((pv) => (
+                        <button
+                          key={pv.id}
+                          type="button"
+                          onClick={() => abrirPersona(pv.id)}
+                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#0F5F63]/10 text-[#0F5F63] hover:bg-[#0F5F63] hover:text-[#F7F4EE] transition-colors text-xs font-semibold cursor-pointer"
+                        >
+                          <User className="w-3 h-3" />
+                          {pv.nombre}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      )}
 
       {/* Open Collection Note */}
       <div className="rounded-xl border border-dashed border-[#D8CFC2] bg-[#FAF7F0] px-6 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -266,7 +369,11 @@ export function CobrandoVidaSection({
             onClick={() => setVideoModal(null)}
           >
             <div
-              className="relative w-full max-w-4xl max-h-[88vh] overflow-y-auto bg-[#1A1D1B] border border-[#8C7355]/40 rounded-xl shadow-2xl grid grid-cols-1 md:grid-cols-[1.15fr_0.85fr]"
+              className={`relative w-full ${
+                videoModal.orientacion === 'horizontal'
+                  ? 'max-w-5xl md:grid-cols-[1.45fr_0.85fr]'
+                  : 'max-w-4xl md:grid-cols-[1.15fr_0.85fr]'
+              } max-h-[88vh] overflow-y-auto bg-[#1A1D1B] border border-[#8C7355]/40 rounded-xl shadow-2xl grid grid-cols-1`}
               onClick={(e) => e.stopPropagation()}
             >
               <div className="bg-black flex items-center justify-center p-3 max-h-[55vh] md:max-h-[84vh]">
@@ -317,30 +424,56 @@ export function CobrandoVidaSection({
                   </p>
                 </div>
 
-                {videoModal.personasVinculadas &&
-                  videoModal.personasVinculadas.length > 0 && (
-                    <div className="pt-3 border-t border-white/10 space-y-2">
-                      <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#D8CFC2]/70 block">
-                        FICHAS VINCULADAS EN EL ÁRBOL
-                      </span>
-                      <div className="flex flex-wrap gap-2">
-                        {videoModal.personasVinculadas.map((pv) => (
-                          <button
-                            key={pv.id}
-                            type="button"
-                            onClick={() => {
-                              setVideoModal(null);
-                              abrirPersona(pv.id);
-                            }}
-                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#0F5F63] text-[#F7F4EE] hover:bg-[#0A4346] transition-colors text-xs font-semibold cursor-pointer"
-                          >
-                            <User className="w-3.5 h-3.5" />
-                            {pv.nombre}
-                          </button>
-                        ))}
+                <div className="space-y-4">
+                  {videoModal.personasVinculadas &&
+                    videoModal.personasVinculadas.length > 0 && (
+                      <div className="pt-3 border-t border-white/10 space-y-2">
+                        <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#D8CFC2]/70 block">
+                          FICHAS VINCULADAS EN EL ÁRBOL
+                        </span>
+                        <div className="flex flex-wrap gap-2">
+                          {videoModal.personasVinculadas.map((pv) => (
+                            <button
+                              key={pv.id}
+                              type="button"
+                              onClick={() => {
+                                setVideoModal(null);
+                                abrirPersona(pv.id);
+                              }}
+                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#0F5F63] text-[#F7F4EE] hover:bg-[#0A4346] transition-colors text-xs font-semibold cursor-pointer"
+                            >
+                              <User className="w-3.5 h-3.5" />
+                              {pv.nombre}
+                            </button>
+                          ))}
+                        </div>
                       </div>
+                    )}
+
+                  {videosFiltrados.length > 1 && (
+                    <div className="pt-3 border-t border-white/10 flex items-center justify-between gap-2">
+                      <button
+                        type="button"
+                        onClick={() => navegarModal(-1)}
+                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-md bg-white/10 hover:bg-white/20 text-xs font-semibold text-[#F7F4EE] transition-colors cursor-pointer"
+                      >
+                        <ChevronLeft className="w-4 h-4" />
+                        Anterior
+                      </button>
+                      <span className="font-mono text-[11px] text-[#D8CFC2]/80">
+                        {indiceModalActual + 1} / {videosFiltrados.length}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => navegarModal(1)}
+                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-md bg-white/10 hover:bg-white/20 text-xs font-semibold text-[#F7F4EE] transition-colors cursor-pointer"
+                      >
+                        Siguiente
+                        <ChevronRight className="w-4 h-4" />
+                      </button>
                     </div>
                   )}
+                </div>
               </div>
             </div>
           </div>,
