@@ -115,9 +115,9 @@ export function PortadaSection({
                         {
                           src: METADATOS_PROYECTO.fotoPortadaFamiliar,
                           titulo: 'Carlos David Zavaro, María Teresa Sarasa y sus cinco hijos',
-                          pie: 'Arriba izquierda: Rafael; arriba derecha: Alejo; abajo izquierda: Ana; abajo derecha: Eva y Marcos, junto a sus padres Carlos David y María Teresa.',
-                          anio: 'Archivo familiar',
-                          lugar: 'Mar del Plata, Argentina',
+                          pie: 'Retrato familiar actual de Carlos David Zavaro (Böcker) y María Teresa Sarasa (Tiribelli) reunidos junto a sus cinco hijos: Eva, Marcos, Rafael, Alejo y Ana.',
+                          anio: 'Presente familiar',
+                          lugar: 'Reencuentro familiar',
                         },
                       ],
                       0
