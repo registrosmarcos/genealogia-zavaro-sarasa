@@ -128,7 +128,6 @@ export const METADATOS_PROYECTO = {
   aniosHistoria: '400 años de memoria documentada',
   lema: '«Se olvida a una persona recién cuando se olvida su nombre…»',
   autorInvestigacion: 'Rafael Zavaro Böcker (1998–2025)',
-  videoDocumental: './video/documental-zavaro-sarasa.mp4',
   fotoPortadaFamiliar: './images/familia/familia_zavaro_sarasa_actual.jpg',
   estadisticasApellidos: [
     { apellido: 'Zavaro', personasEnElMundo: 188 },
