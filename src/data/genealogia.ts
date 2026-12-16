@@ -1062,8 +1062,8 @@ export const PERSONAS: Persona[] = [
     notaNumero: 38,
     biografia:
       'Arquitecto y autor del poema «Bella eres Granada» (1992). Casado con María Teresa Sarasa el 17/12/1970, criaron a sus cinco hijos en la casa de Saavedra 2337 (Mar del Plata) hasta 2022. En la década de 1990 obtuvo la nacionalidad alemana con el apellido Böcker y el 12 de octubre de 2022 emigró a España junto a Teresa.',
-    foto: './images/familia/familia_zavaro_sarasa_actual.jpg',
-    esRetratoVertical: false,
+    foto: './images/familia/carlos_david_zavaro.jpg',
+    esRetratoVertical: true,
     padres: ['Roberto Zavaro', 'Johanna Herta Böcker'],
     conyuges: ['María Teresa Sarasa (Tiribelli)'],
     hijos: ['Eva Böcker', 'Marcos Böcker', 'Rafael Zavaro Böcker', 'Alejo Zavaro', 'Ana Zavaro'],
@@ -1083,8 +1083,8 @@ export const PERSONAS: Persona[] = [
     notaNumero: 39,
     biografia:
       'Arquitecta. Nació y se crió junto a su hermana Susana en la casa de calle 3 de Febrero 4071 en Mar del Plata. Casada con Carlos David Zavaro en 1970. Obtuvo la nacionalidad española en 2011 con los apellidos Sarasa Tiribelli y emigró a España en 2022.',
-    foto: './images/familia/familia_zavaro_sarasa_actual.jpg',
-    esRetratoVertical: false,
+    foto: './images/familia/maria_teresa_sarasa.jpg',
+    esRetratoVertical: true,
     padres: ['Antonio Sarasa', 'Mirta Esther Tiribelli'],
     conyuges: ['Carlos David Zavaro (Böcker)'],
     hijos: ['Eva Böcker', 'Marcos Böcker', 'Rafael Zavaro Böcker', 'Alejo Zavaro', 'Ana Zavaro'],
@@ -1434,6 +1434,10 @@ export const HITOS_TRAVESIA: HitoTravesia[] = [
       {
         src: './images/familia/familia_zavaro_sarasa_actual.jpg',
         pie: 'Carlos David Zavaro, María Teresa Sarasa y sus cinco hijos reunidos en el presente familiar.',
+      },
+      {
+        src: './images/familia/carlos_y_teresa_juntos.jpg',
+        pie: 'Carlos David Zavaro y María Teresa Sarasa, protagonistas del retorno a España en octubre de 2022.',
       },
       {
         src: './images/familia/abuelos_y_nietos_actual.jpg',
@@ -1900,7 +1904,7 @@ export const GALERIA: ElementoGaleria[] = [
     rama: 'convergencia',
   },
 
-  // ---- PRESENTE Y REUNIONES FAMILIARES (10 archivos) ----
+  // ---- PRESENTE Y REUNIONES FAMILIARES (13 archivos) ----
   {
     id: 'gal-familia-actual-nueva',
     src: './images/familia/familia_zavaro_sarasa_actual.jpg',
@@ -1911,6 +1915,38 @@ export const GALERIA: ElementoGaleria[] = [
     categoria: 'presente',
     rama: 'convergencia',
     destacada: true,
+  },
+  {
+    id: 'gal-carlos-teresa-juntos',
+    src: './images/familia/carlos_y_teresa_juntos.jpg',
+    titulo: 'Carlos David Zavaro y María Teresa Sarasa',
+    pie: 'Retrato actual de María Teresa Sarasa (Tiribelli) y Carlos David Zavaro (Böcker), unidos desde 1970 y residentes en España desde 2022.',
+    anio: 'Presente familiar',
+    lugar: 'España',
+    categoria: 'presente',
+    rama: 'convergencia',
+  },
+  {
+    id: 'gal-carlos-david',
+    src: './images/familia/carlos_david_zavaro.jpg',
+    titulo: 'Carlos David Zavaro (Böcker)',
+    pie: 'Retrato actual de Carlos David Zavaro (Tandil, 1941), arquitecto, hijo de Roberto Zavaro y Johanna Herta Böcker.',
+    anio: 'Presente familiar',
+    lugar: 'España',
+    categoria: 'presente',
+    rama: 'convergencia',
+    esRetratoVertical: true,
+  },
+  {
+    id: 'gal-maria-teresa',
+    src: './images/familia/maria_teresa_sarasa.jpg',
+    titulo: 'María Teresa Sarasa (Tiribelli)',
+    pie: 'Retrato actual de María Teresa Sarasa (Mar del Plata, 1944), arquitecta, hija de Antonio Sarasa y Mirta Esther Tiribelli.',
+    anio: 'Presente familiar',
+    lugar: 'España',
+    categoria: 'presente',
+    rama: 'convergencia',
+    esRetratoVertical: true,
   },
   {
     id: 'gal-abuelos-y-nietos',
