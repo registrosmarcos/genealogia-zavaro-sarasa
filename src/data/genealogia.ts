@@ -128,7 +128,7 @@ export const METADATOS_PROYECTO = {
   aniosHistoria: '400 años de memoria documentada',
   lema: '«Se olvida a una persona recién cuando se olvida su nombre…»',
   autorInvestigacion: 'Rafael Zavaro Böcker (1998–2025)',
-  fotoPortadaFamiliar: './images/familia/familia_zavaro_sarasa_actual.jpg',
+  fotoPortadaFamiliar: './images/familia/familia_zavaro_sarasa_portada.jpg',
   estadisticasApellidos: [
     { apellido: 'Zavaro', personasEnElMundo: 188 },
     { apellido: 'Tiribelli', personasEnElMundo: 212 },
@@ -214,7 +214,7 @@ export const RAMAS: Rama[] = [
     resumen:
       'Las cinco tradiciones confluyen en Mar del Plata con el matrimonio de Carlos David Zavaro (Böcker) y María Teresa Sarasa (Tiribelli) en 1970, sus cinco hijos (Eva, Marcos, Rafael, Alejo y Ana) y el retorno a España cinco siglos después.',
     colorAcento: '#0F5F63',
-    imagenPortada: './images/familia/familia_zavaro_sarasa_actual.jpg',
+    imagenPortada: './images/familia/familia_zavaro_sarasa_portada.jpg',
     altPortada: 'Carlos David Zavaro, María Teresa Sarasa y sus cinco hijos',
   },
 ];
@@ -1904,7 +1904,18 @@ export const GALERIA: ElementoGaleria[] = [
     rama: 'convergencia',
   },
 
-  // ---- PRESENTE Y REUNIONES FAMILIARES (13 archivos) ----
+  // ---- PRESENTE Y REUNIONES FAMILIARES (15 archivos) ----
+  {
+    id: 'gal-familia-portada',
+    src: './images/familia/familia_zavaro_sarasa_portada.jpg',
+    titulo: 'Carlos David Zavaro, María Teresa Sarasa y sus cinco hijos (Portada)',
+    pie: 'Retrato familiar de portada de Carlos David Zavaro (Böcker) y María Teresa Sarasa (Tiribelli) reunidos junto a sus cinco hijos: Eva, Marcos, Rafael, Alejo y Ana.',
+    anio: 'Presente familiar',
+    lugar: 'Reencuentro familiar',
+    categoria: 'presente',
+    rama: 'convergencia',
+    destacada: true,
+  },
   {
     id: 'gal-familia-actual-nueva',
     src: './images/familia/familia_zavaro_sarasa_actual.jpg',
@@ -1914,7 +1925,6 @@ export const GALERIA: ElementoGaleria[] = [
     lugar: 'Reencuentro familiar',
     categoria: 'presente',
     rama: 'convergencia',
-    destacada: true,
   },
   {
     id: 'gal-carlos-teresa-juntos',
