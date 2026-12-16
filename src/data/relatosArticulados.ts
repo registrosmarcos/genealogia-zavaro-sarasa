@@ -69,7 +69,7 @@ export const TEXTOS_SECCIONES: Record<
     titulo: 'Memoria viva',
     subtitulo: '«Cuando la fotografía antigua vuelve a respirar»',
     entradilla:
-      'Catorce piezas audiovisuales animadas a partir de retratos y postales reales de todas las ramas: desde Constantinopla en 1905, la piedra de Casa Custodio (1881) en Ascara y la Alemania de posguerra antes del Yapeyú hasta la mirada compartida de abuelos y bisabuelos y el aserradero Tiribelli Hnos. en Mar del Plata.',
+      'Piezas audiovisuales animadas a partir de retratos y postales reales de todas las ramas: desde Constantinopla en 1905, la piedra de Casa Custodio (1881) en Ascara y la Alemania de posguerra antes del Yapeyú hasta la mirada compartida de abuelos y bisabuelos y el aserradero Tiribelli Hnos. en Mar del Plata.',
   },
   galeria: {
     eyebrow: 'Fondo fotográfico y patrimonial',

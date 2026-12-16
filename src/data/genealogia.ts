@@ -2222,6 +2222,24 @@ export const VIDEOS_COBRANDO_VIDA: VideoCobrandoVida[] = [
     ],
   },
   {
+    id: 'vida-15',
+    src: './video/cobrando-vida/15_antonio_sarasa_vivo.mp4',
+    poster: './images/color/02_antonio_sarasa_color.jpg',
+    titulo: 'Antonio Sarasa',
+    subtitulo: 'La mirada del abuelo materno en color y movimiento',
+    descripcion:
+      'Animación realizada sobre el retrato restaurado a color de Antonio Sarasa (Mar del Plata, 1916–1960), hijo de Antonio Gregorio Sarasa y Valentina Garós, comerciante de bebidas gaseosas y fundador junto a Mirta Esther Tiribelli del hogar de calle 3 de Febrero 4071.',
+    epoca: 'Mar del Plata (1916–1960)',
+    lugar: 'Mar del Plata (3 de Febrero 4071)',
+    tipo: 'retrato',
+    orientacion: 'vertical',
+    rama: 'aragon',
+    personasVinculadas: [
+      { id: 'antonio-sarasa', nombre: 'Antonio Sarasa' },
+      { id: 'mirta-esther-tiribelli', nombre: 'Mirta Esther Tiribelli' },
+    ],
+  },
+  {
     id: 'vida-10',
     src: './video/cobrando-vida/10_mirta_esther_tiribelli_vivo.mp4',
     poster: './images/color/03_mirta_tiribelli_color.jpg',
