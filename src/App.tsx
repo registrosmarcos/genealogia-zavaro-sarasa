@@ -377,8 +377,8 @@ export default function App() {
                 {METADATOS_PROYECTO.lema}
               </p>
               <p className="text-xs sm:text-sm text-[#1F2421]/70 mt-1">
-                Archivo genealógico {METADATOS_PROYECTO.titulo} ({METADATOS_PROYECTO.periodo}) ·
-                Elaborado por {METADATOS_PROYECTO.autorInvestigacion}
+                Archivo genealógico {METADATOS_PROYECTO.titulo} ({METADATOS_PROYECTO.periodo}) ·{' '}
+                {METADATOS_PROYECTO.creditosWeb}
               </p>
             </div>
           </div>

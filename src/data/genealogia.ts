@@ -127,7 +127,10 @@ export const METADATOS_PROYECTO = {
   periodo: '1627–2027',
   aniosHistoria: '400 años de memoria documentada',
   lema: '«Se olvida a una persona recién cuando se olvida su nombre…»',
-  autorInvestigacion: 'Rafael Zavaro Böcker (1998–2025)',
+  iniciativaWeb: 'Marcos Böcker Zavaro',
+  autorInvestigacion: 'Rafael Böcker Zavaro (1998–2025)',
+  creditosWeb:
+    'Iniciativa de Marcos Böcker Zavaro en base a la investigación histórica de Rafael Böcker Zavaro (1998–2025)',
   fotoPortadaFamiliar: './images/familia/familia_zavaro_sarasa_portada.jpg',
   estadisticasApellidos: [
     { apellido: 'Zavaro', personasEnElMundo: 188 },

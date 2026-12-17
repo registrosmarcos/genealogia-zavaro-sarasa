@@ -98,8 +98,16 @@ export function PortadaSection({
               <p className="mt-5 text-base sm:text-lg text-[#1F2421]/80 leading-relaxed max-w-2xl mx-auto lg:mx-0">
                 {TEXTOS_SECCIONES.portada.entradilla}
               </p>
-              <p className="mt-3 text-sm text-[#8C7355]">
-                Investigación genealógica de {METADATOS_PROYECTO.autorInvestigacion}
+              <p className="mt-3 text-sm text-[#8C7355] leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                Esta web es una iniciativa de{' '}
+                <span className="font-semibold text-[#1F2421]/85">
+                  {METADATOS_PROYECTO.iniciativaWeb}
+                </span>{' '}
+                en base a la investigación histórica de{' '}
+                <span className="font-semibold text-[#1F2421]/85">
+                  {METADATOS_PROYECTO.autorInvestigacion}
+                </span>
+                .
               </p>
 
               {/* Quick actions */}
