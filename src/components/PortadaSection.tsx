@@ -31,6 +31,7 @@ import type { EpisodioAudio } from '../data/audioteca';
 import { HILOS_MEMORIA, TEXTOS_SECCIONES } from '../data/relatosArticulados';
 import type { DestinoSeccion } from '../data/relatosArticulados';
 import { HilosMemoriaBlock } from './HilosMemoriaBlock';
+import { ComicViewerBlock } from './ComicViewerBlock';
 import type { LightboxItem } from './LightboxModal';
 
 interface PortadaSectionProps {
@@ -253,6 +254,9 @@ export function PortadaSection({
           </div>
         </div>
       </section>
+
+      {/* CÓMIC INTRODUCTORIO: LA CASA DE LOS CUATRO MUNDOS */}
+      <ComicViewerBlock onOpenLightbox={onOpenLightbox} />
 
       {/* MEMORIA VIVA (RETRATOS Y ESCENAS EN MOVIMIENTO) */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">

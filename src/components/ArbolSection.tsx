@@ -11,21 +11,28 @@ import {
   Play,
   Pause,
   Volume2,
+  ZoomIn,
+  ChevronDown,
+  ChevronUp,
+  Image as ImageIcon,
 } from 'lucide-react';
 import { PERSONAS, RAMAS } from '../data/genealogia';
 import type { Persona, RamaId } from '../data/genealogia';
 import { obtenerAudioDeRama } from '../data/audioteca';
 import type { EpisodioAudio } from '../data/audioteca';
+import { INFOGRAFIA_GENEALOGIA } from '../data/notebooklmMedia';
 import {
   TEXTOS_SECCIONES,
   obtenerParentescoLegible,
 } from '../data/relatosArticulados';
 import { MonogramaPersona } from './MonogramaPersona';
+import type { LightboxItem } from './LightboxModal';
 
 interface ArbolSectionProps {
   ramaActiva: RamaId | 'todas';
   onChangeRama: (rama: RamaId | 'todas') => void;
   onSelectPersona: (persona: Persona) => void;
+  onOpenLightbox: (items: LightboxItem[], startIndex: number) => void;
   audioActivo: EpisodioAudio | null;
   reproduciendoAudio: boolean;
   onPlayAudio: (audio: EpisodioAudio) => void;
@@ -88,6 +95,7 @@ export function ArbolSection({
   ramaActiva,
   onChangeRama,
   onSelectPersona,
+  onOpenLightbox,
   audioActivo,
   reproduciendoAudio,
   onPlayAudio,
@@ -95,6 +103,7 @@ export function ArbolSection({
 }: ArbolSectionProps) {
   const [busqueda, setBusqueda] = useState('');
   const [vista, setVista] = useState<'generacion' | 'rama' | 'linaje'>('generacion');
+  const [infografiaAbierta, setInfografiaAbierta] = useState(true);
 
   const audioDeEstaRama = obtenerAudioDeRama(ramaActiva);
   const audioRamaSonando =
@@ -189,6 +198,71 @@ export function ArbolSection({
         <p className="text-base sm:text-lg text-[#1F2421]/80 mt-3 max-w-3xl leading-relaxed">
           {TEXTOS_SECCIONES.arbol.entradilla}
         </p>
+      </div>
+
+      {/* Infografía panorámica de la genealogía familiar */}
+      <div className="archivo-card rounded-xl overflow-hidden bg-[#FCFBF8] border border-[#D8CFC2]">
+        <div className="px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 border-b border-[#E4DDD1] bg-[#FAF7F0]">
+          <div className="flex items-center gap-2.5">
+            <ImageIcon className="w-4 h-4 text-[#0F5F63] shrink-0" />
+            <div>
+              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#8A6724] font-semibold">
+                Lámina panorámica · Cinco ramas y buques migratorios
+              </p>
+              <h2 className="font-serif text-lg sm:text-xl text-[#1F2421]">
+                {INFOGRAFIA_GENEALOGIA.titulo}
+              </h2>
+            </div>
+          </div>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => onOpenLightbox([INFOGRAFIA_GENEALOGIA], 0)}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-[#0F5F63] hover:bg-[#0A4346] text-[#F7F4EE] text-xs font-semibold transition-colors cursor-pointer"
+            >
+              <ZoomIn className="w-3.5 h-3.5" />
+              Ampliar lámina
+            </button>
+            <button
+              type="button"
+              onClick={() => setInfografiaAbierta((v) => !v)}
+              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md border border-[#D8CFC2] bg-[#FCFBF8] text-xs font-semibold text-[#1F2421]/80 hover:border-[#0F5F63] hover:text-[#0F5F63] transition-colors cursor-pointer"
+            >
+              {infografiaAbierta ? (
+                <>
+                  Ocultar <ChevronUp className="w-3.5 h-3.5" />
+                </>
+              ) : (
+                <>
+                  Ver lámina <ChevronDown className="w-3.5 h-3.5" />
+                </>
+              )}
+            </button>
+          </div>
+        </div>
+        {infografiaAbierta && (
+          <div className="p-3 sm:p-4">
+            <button
+              type="button"
+              onClick={() => onOpenLightbox([INFOGRAFIA_GENEALOGIA], 0)}
+              className="group relative block w-full overflow-hidden rounded-lg border border-[#E4DDD1] cursor-pointer"
+            >
+              <img
+                src={INFOGRAFIA_GENEALOGIA.src}
+                alt={INFOGRAFIA_GENEALOGIA.titulo}
+                loading="lazy"
+                className="w-full h-auto object-contain bg-[#F7F4EE] group-hover:scale-[1.01] transition-transform duration-300"
+              />
+              <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm bg-[#1F2421]/80 text-[#F7F4EE] text-xs font-semibold">
+                <ZoomIn className="w-3.5 h-3.5" />
+                Ver en alta resolución
+              </span>
+            </button>
+            <p className="mt-2.5 text-xs sm:text-sm text-[#8C7355] leading-relaxed">
+              {INFOGRAFIA_GENEALOGIA.pie}
+            </p>
+          </div>
+        )}
       </div>
 
       {/* Controls: Search + View Mode */}

@@ -312,6 +312,7 @@ export default function App() {
             ramaActiva={ramaArbol}
             onChangeRama={setRamaArbol}
             onSelectPersona={(p) => abrirPersona(p)}
+            onOpenLightbox={(items, idx) => setLightbox({ items, index: idx })}
             audioActivo={audioActivo}
             reproduciendoAudio={reproduciendoAudio}
             onPlayAudio={activarAudio}

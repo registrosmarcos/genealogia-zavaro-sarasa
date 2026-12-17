@@ -16,9 +16,15 @@ import {
   Feather,
   ArrowRight,
   ScrollText,
+  Film,
+  Compass,
 } from 'lucide-react';
 import { ARTICULO_ZABBAR, PERSONAS } from '../data/genealogia';
 import type { Persona } from '../data/genealogia';
+import {
+  INFOGRAFIA_LINEA_TIEMPO_ZAVARO,
+  VIDEO_APELLIDO_ZAVARO,
+} from '../data/notebooklmMedia';
 import {
   SUMARIO_CAPITULOS,
   VARIANTES_ONOMASTICAS,
@@ -334,6 +340,81 @@ export function ZabbarSection({
             </div>
           </div>
         </header>
+
+        {/* SÍNTESIS AUDIOVISUAL Y LÍNEA DE TIEMPO DEL APELLIDO ZAVARO */}
+        <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          {/* Vídeo: El viaje de 500 años del apellido Zavaro */}
+          <div className="lg:col-span-6 rounded-xl border border-[#D8CFC2] bg-[#1A1E1C] text-[#F7F4EE] overflow-hidden shadow-sm flex flex-col">
+            <div className="px-5 py-3.5 border-b border-white/10 flex items-center justify-between gap-2">
+              <div className="min-w-0">
+                <p className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-[#D4B483] font-semibold">
+                  <Film className="w-3.5 h-3.5" />
+                  {VIDEO_APELLIDO_ZAVARO.subtitulo}
+                </p>
+                <h2 className="font-serif text-xl sm:text-2xl text-[#F7F4EE] mt-0.5">
+                  {VIDEO_APELLIDO_ZAVARO.titulo}
+                </h2>
+              </div>
+            </div>
+            <div className="bg-black flex-1 flex items-center justify-center">
+              <video
+                src={VIDEO_APELLIDO_ZAVARO.src}
+                controls
+                preload="metadata"
+                playsInline
+                className="w-full aspect-video object-contain bg-black"
+              >
+                Tu navegador no soporta la reproducción de vídeo HTML5.
+              </video>
+            </div>
+            <div className="px-5 py-3.5 bg-[#232825] text-xs sm:text-sm text-[#F7F4EE]/80 leading-relaxed">
+              {VIDEO_APELLIDO_ZAVARO.descripcion}
+            </div>
+          </div>
+
+          {/* Infografía: Línea de tiempo Zavaro */}
+          <div className="lg:col-span-6 rounded-xl border border-[#D8CFC2] bg-[#FCFBF8] overflow-hidden shadow-sm flex flex-col">
+            <div className="px-5 py-3.5 border-b border-[#E4DDD1] bg-[#FAF7F0] flex items-center justify-between gap-3">
+              <div className="min-w-0">
+                <p className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-[#8A6724] font-semibold">
+                  <Compass className="w-3.5 h-3.5 text-[#0F5F63]" />
+                  Infografía cronológica · Siglos X–XXI
+                </p>
+                <h2 className="font-serif text-xl sm:text-2xl text-[#1F2421] mt-0.5">
+                  {INFOGRAFIA_LINEA_TIEMPO_ZAVARO.titulo}
+                </h2>
+              </div>
+              <button
+                type="button"
+                onClick={() => onOpenLightbox([INFOGRAFIA_LINEA_TIEMPO_ZAVARO], 0)}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-[#0F5F63] hover:bg-[#0A4346] text-[#F7F4EE] text-xs font-semibold shrink-0 transition-colors cursor-pointer"
+              >
+                <ZoomIn className="w-3.5 h-3.5" />
+                Ampliar
+              </button>
+            </div>
+            <div className="p-3.5 flex-1 flex flex-col justify-center bg-[#F7F4EE]/60">
+              <button
+                type="button"
+                onClick={() => onOpenLightbox([INFOGRAFIA_LINEA_TIEMPO_ZAVARO], 0)}
+                className="group relative block w-full overflow-hidden rounded-lg border border-[#E4DDD1] cursor-pointer"
+              >
+                <img
+                  src={INFOGRAFIA_LINEA_TIEMPO_ZAVARO.src}
+                  alt={INFOGRAFIA_LINEA_TIEMPO_ZAVARO.titulo}
+                  loading="lazy"
+                  className="w-full aspect-video object-contain bg-[#F7F4EE] group-hover:scale-[1.01] transition-transform duration-300"
+                />
+                <span className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-sm bg-[#1F2421]/80 text-[#F7F4EE] text-xs font-medium">
+                  <ZoomIn className="w-3.5 h-3.5" /> Ver en alta resolución
+                </span>
+              </button>
+            </div>
+            <div className="px-5 py-3.5 border-t border-[#E4DDD1] text-xs sm:text-sm text-[#1F2421]/78 leading-relaxed">
+              {INFOGRAFIA_LINEA_TIEMPO_ZAVARO.pie}
+            </div>
+          </div>
+        </section>
 
         {/* CUERPO MONOGRÁFICO EN 12 COLUMNAS */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
