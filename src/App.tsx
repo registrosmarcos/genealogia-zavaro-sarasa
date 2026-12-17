@@ -5,6 +5,7 @@ import {
   Home,
   GitBranch,
   Compass,
+  Landmark,
   BookOpen,
   Images,
   Type,
@@ -18,6 +19,7 @@ import type { DestinoSeccion } from './data/relatosArticulados';
 import { PortadaSection } from './components/PortadaSection';
 import { ArbolSection } from './components/ArbolSection';
 import { TravesiasSection } from './components/TravesiasSection';
+import { ContextoHistoricoSection } from './components/ContextoHistoricoSection';
 import { ZabbarSection } from './components/ZabbarSection';
 import { MemoriaColorSection } from './components/MemoriaColorSection';
 import { CobrandoVidaSection } from './components/CobrandoVidaSection';
@@ -30,10 +32,11 @@ import { BuscadorGlobalModal } from './components/BuscadorGlobalModal';
 
 type SectionId = DestinoSeccion;
 
-const NAV_ITEMS: { id: SectionId; label: string; icon: typeof Home }[] = [
+const NAV_ITEMS: { id: SectionId; label: string; shortLabel?: string; icon: typeof Home }[] = [
   { id: 'portada', label: 'Portada', icon: Home },
   { id: 'arbol', label: 'Árbol', icon: GitBranch },
   { id: 'travesias', label: 'Travesías', icon: Compass },
+  { id: 'contexto', label: 'Contexto histórico', shortLabel: 'Contexto', icon: Landmark },
   { id: 'zabbar', label: 'Zabbar de Sefarad', icon: BookOpen },
   { id: 'color', label: 'Fotos a Color', icon: Palette },
   { id: 'vida', label: 'Memoria viva', icon: Sparkles },
@@ -44,6 +47,7 @@ const VALID_SECTIONS: SectionId[] = [
   'portada',
   'arbol',
   'travesias',
+  'contexto',
   'zabbar',
   'color',
   'vida',
@@ -177,6 +181,7 @@ export default function App() {
                   key={item.id}
                   type="button"
                   onClick={() => irASeccion(item.id)}
+                  title={item.label}
                   className={`inline-flex items-center gap-1.5 px-2 2xl:px-2.5 py-1.5 rounded-md text-[13px] 2xl:text-sm font-semibold whitespace-nowrap transition-colors cursor-pointer ${
                     activo
                       ? 'bg-[#0F5F63] text-[#F7F4EE]'
@@ -184,7 +189,14 @@ export default function App() {
                   }`}
                 >
                   <Icon className="w-4 h-4 shrink-0" />
-                  {item.label}
+                  {item.shortLabel ? (
+                    <>
+                      <span className="2xl:hidden">{item.shortLabel}</span>
+                      <span className="hidden 2xl:inline">{item.label}</span>
+                    </>
+                  ) : (
+                    item.label
+                  )}
                 </button>
               );
             })}
@@ -284,6 +296,13 @@ export default function App() {
             onSelectPersona={(p) => abrirPersona(p)}
           />
         )}
+        {seccion === 'contexto' && (
+          <ContextoHistoricoSection
+            onSelectPersona={(p) => abrirPersona(p)}
+            onNavigateSection={(dest, ramaFiltro) => irASeccion(dest, ramaFiltro)}
+            onOpenLightbox={(items, idx) => setLightbox({ items, index: idx })}
+          />
+        )}
         {seccion === 'zabbar' && (
           <ZabbarSection
             onOpenLightbox={(items, idx) => setLightbox({ items, index: idx })}
@@ -338,6 +357,14 @@ export default function App() {
               className="hover:text-[#0F5F63] cursor-pointer"
             >
               Travesías
+            </button>
+            <span>·</span>
+            <button
+              type="button"
+              onClick={() => irASeccion('contexto')}
+              className="hover:text-[#0F5F63] cursor-pointer"
+            >
+              Contexto histórico
             </button>
             <span>·</span>
             <button

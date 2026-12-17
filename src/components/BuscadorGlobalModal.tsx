@@ -7,6 +7,7 @@ import {
   Compass,
   CornerDownLeft,
   Images,
+  Landmark,
   Palette,
   Search,
   Ship,
@@ -27,6 +28,7 @@ import type { Persona } from '../data/genealogia';
 import { obtenerParentescoLegible } from '../data/relatosArticulados';
 import type { DestinoSeccion } from '../data/relatosArticulados';
 import { INDICE_PROSOPOGRAFICO } from '../data/zabbarEstudio';
+import { CAPITULOS_CONTEXTO } from '../data/contextoHistorico';
 import type { LightboxItem } from './LightboxModal';
 
 export interface BuscadorGlobalModalProps {
@@ -40,6 +42,7 @@ export interface BuscadorGlobalModalProps {
 type CategoriaResultado =
   | 'personas'
   | 'travesias'
+  | 'contexto'
   | 'zabbar'
   | 'color'
   | 'vida'
@@ -114,6 +117,8 @@ function IconoCategoria({ categoria }: { categoria: CategoriaResultado }) {
       return <User className="w-4 h-4 text-[#0F5F63]" />;
     case 'travesias':
       return <Compass className="w-4 h-4 text-[#8A6724]" />;
+    case 'contexto':
+      return <Landmark className="w-4 h-4 text-[#0F5F63]" />;
     case 'zabbar':
       return <BookOpen className="w-4 h-4 text-[#0F5F63]" />;
     case 'color':
@@ -447,6 +452,49 @@ export function BuscadorGlobalModal({
     });
     galeriaHits.sort((a, b) => b.puntuacion - a.puntuacion);
 
+    // 7. CAPITULOS_CONTEXTO
+    const contextoHits: ResultadoItem[] = [];
+    for (const cap of CAPITULOS_CONTEXTO) {
+      const tituloNorm = construirTextoBuscable([cap.titulo, cap.etiquetaRama]);
+      const textoNorm = construirTextoBuscable([
+        cap.titulo,
+        cap.etiquetaRama,
+        cap.periodo,
+        ...cap.parrafosIniciales,
+        ...(cap.parrafosCierre ?? []),
+        ...cap.subbloques.flatMap((s) => [
+          s.titulo,
+          s.etiqueta,
+          ...(s.parrafos ?? []),
+          ...(s.puntos?.flatMap((pt) => [pt.titulo, pt.texto]) ?? []),
+        ]),
+      ]);
+      const score = calcularPuntuacion(tituloNorm, textoNorm, tokens);
+      if (score > 0) {
+        contextoHits.push({
+          id: `contexto-${cap.id}`,
+          categoria: 'contexto',
+          etiquetaCategoria: `Capítulo ${cap.numero}`,
+          titulo: cap.titulo,
+          subtitulo: cap.etiquetaRama,
+          meta: cap.periodo,
+          miniatura: cap.imagenes[0]?.src,
+          esRetratoVertical: cap.imagenes[0]?.esRetratoVertical,
+          puntuacion: score,
+          ejecutar: () => {
+            onNavigateSection('contexto');
+            onClose();
+            requestAnimationFrame(() => {
+              document
+                .getElementById(cap.id)
+                ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+          },
+        });
+      }
+    }
+    contextoHits.sort((a, b) => b.puntuacion - a.puntuacion);
+
     const candidatosGrupos: GrupoResultados[] = [
       {
         categoria: 'personas',
@@ -457,6 +505,11 @@ export function BuscadorGlobalModal({
         categoria: 'travesias',
         titulo: 'Travesías, casas y buques migratorios',
         items: travesiasHits.slice(0, LIMITE_POR_CATEGORIA),
+      },
+      {
+        categoria: 'contexto',
+        titulo: 'Contexto histórico (procesos migratorios)',
+        items: contextoHits.slice(0, LIMITE_POR_CATEGORIA),
       },
       {
         categoria: 'zabbar',

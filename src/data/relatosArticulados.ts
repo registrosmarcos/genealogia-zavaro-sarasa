@@ -4,6 +4,7 @@ export type DestinoSeccion =
   | 'portada'
   | 'arbol'
   | 'travesias'
+  | 'contexto'
   | 'zabbar'
   | 'color'
   | 'vida'
@@ -33,7 +34,7 @@ export interface TextoCabeceraSeccion {
 }
 
 export const TEXTOS_SECCIONES: Record<
-  'portada' | 'arbol' | 'travesias' | 'color' | 'vida' | 'galeria',
+  'portada' | 'arbol' | 'travesias' | 'contexto' | 'color' | 'vida' | 'galeria',
   TextoCabeceraSeccion
 > = {
   portada: {
@@ -56,6 +57,13 @@ export const TEXTOS_SECCIONES: Record<
     subtitulo: 'Nueve hitos y cuatro buques entre el Mediterráneo, el Atlántico Sur y Europa',
     entradilla:
       'Las rutas de esta familia unen puertos de partida, barrios de acogida y hogares construidos a ambos lados del océano: de Girona, Pedraza, Estambul, Remscheid, Ascara, Sant’Angelo in Vado y Pontevedra a Tandil, Mar del Plata y el regreso a España.',
+  },
+  contexto: {
+    eyebrow: 'Historia social y migratoria · Siglos XIX–XXI',
+    titulo: 'Contexto histórico',
+    subtitulo: 'Cinco procesos estructurales, Mar del Plata y el ciclo del retorno',
+    entradilla:
+      'Análisis histórico y socioeconómico de las cinco regiones de partida —Galicia, Italia, Aragón, Sefarad/Imperio otomano y Alemania—, su convergencia en el despegue marplatense y el retorno a España.',
   },
   color: {
     eyebrow: 'Laboratorio de restauración cromática',

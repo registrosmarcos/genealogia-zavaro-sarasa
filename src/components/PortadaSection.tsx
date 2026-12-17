@@ -2,6 +2,7 @@ import {
   ArrowRight,
   GitBranch,
   Compass,
+  Landmark,
   BookOpen,
   Images,
   Sparkles,
@@ -100,6 +101,14 @@ export function PortadaSection({
                 >
                   <Compass className="w-4 h-4" />
                   Ruta de las travesías
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onNavigateSection('contexto')}
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-md bg-[#FCFBF8] text-[#1F2421] border border-[#D8CFC2] font-semibold text-base hover:border-[#0F5F63] hover:text-[#0F5F63] transition-colors cursor-pointer"
+                >
+                  <Landmark className="w-4 h-4" />
+                  Contexto histórico
                 </button>
               </div>
             </div>
