@@ -1,7 +1,21 @@
 import { useMemo, useState } from 'react';
-import { Search, X, MapPin, Briefcase, Ship, Layers, Network } from 'lucide-react';
+import {
+  Search,
+  X,
+  MapPin,
+  Briefcase,
+  Ship,
+  Layers,
+  Network,
+  Headphones,
+  Play,
+  Pause,
+  Volume2,
+} from 'lucide-react';
 import { PERSONAS, RAMAS } from '../data/genealogia';
 import type { Persona, RamaId } from '../data/genealogia';
+import { obtenerAudioDeRama } from '../data/audioteca';
+import type { EpisodioAudio } from '../data/audioteca';
 import {
   TEXTOS_SECCIONES,
   obtenerParentescoLegible,
@@ -12,6 +26,10 @@ interface ArbolSectionProps {
   ramaActiva: RamaId | 'todas';
   onChangeRama: (rama: RamaId | 'todas') => void;
   onSelectPersona: (persona: Persona) => void;
+  audioActivo: EpisodioAudio | null;
+  reproduciendoAudio: boolean;
+  onPlayAudio: (audio: EpisodioAudio) => void;
+  onIrAAudioteca: () => void;
 }
 
 function NodoLinaje({
@@ -70,9 +88,17 @@ export function ArbolSection({
   ramaActiva,
   onChangeRama,
   onSelectPersona,
+  audioActivo,
+  reproduciendoAudio,
+  onPlayAudio,
+  onIrAAudioteca,
 }: ArbolSectionProps) {
   const [busqueda, setBusqueda] = useState('');
   const [vista, setVista] = useState<'generacion' | 'rama' | 'linaje'>('generacion');
+
+  const audioDeEstaRama = obtenerAudioDeRama(ramaActiva);
+  const audioRamaSonando =
+    audioActivo?.id === audioDeEstaRama.id && reproduciendoAudio;
 
   const personasFiltradas = useMemo(() => {
     const q = busqueda.trim().toLowerCase();
@@ -264,6 +290,55 @@ export function ArbolSection({
             })}
           </div>
         )}
+        {/* Contextual Audio Bar for the active branch */}
+        <div className="pt-3 border-t border-[#E4DDD1] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="flex items-center gap-3 min-w-0">
+            <span className="w-9 h-9 rounded-full bg-[#0F5F63]/10 text-[#0F5F63] flex items-center justify-center shrink-0">
+              <Headphones className="w-4 h-4" />
+            </span>
+            <div className="min-w-0">
+              <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#8A6724] font-semibold block">
+                {ramaActiva === 'todas' || ramaActiva === 'convergencia'
+                  ? 'Audio introductorio general'
+                  : `Audio de la rama · ${audioDeEstaRama.etiquetaRama}`}
+              </span>
+              <p className="text-sm font-serif font-semibold text-[#1F2421] truncate">
+                {audioDeEstaRama.titulo}{' '}
+                <span className="font-mono text-xs font-normal text-[#8C7355]">
+                  ({audioDeEstaRama.duracion})
+                </span>
+              </p>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={() => onPlayAudio(audioDeEstaRama)}
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md bg-[#0F5F63] hover:bg-[#0A4346] text-[#F7F4EE] text-xs font-semibold transition-colors cursor-pointer"
+            >
+              {audioRamaSonando ? (
+                <>
+                  <Pause className="w-3.5 h-3.5 fill-current" />
+                  Pausar relato
+                </>
+              ) : (
+                <>
+                  <Play className="w-3.5 h-3.5 fill-current" />
+                  Escuchar relato
+                </>
+              )}
+            </button>
+            <button
+              type="button"
+              onClick={onIrAAudioteca}
+              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-md border border-[#D8CFC2] bg-[#FAF7F0] text-xs font-semibold text-[#1F2421]/80 hover:border-[#0F5F63] hover:text-[#0F5F63] transition-colors cursor-pointer"
+            >
+              <Volume2 className="w-3.5 h-3.5" />
+              Audioteca
+            </button>
+          </div>
+        </div>
       </div>
 
       {/* VISTA DIAGRAMA DE LINAJE INTERACTIVO */}

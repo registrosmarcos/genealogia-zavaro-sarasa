@@ -9,6 +9,9 @@ import {
   ZoomIn,
   Palette,
   Play,
+  Pause,
+  Headphones,
+  Volume2,
 } from 'lucide-react';
 import {
   METADATOS_PROYECTO,
@@ -19,6 +22,12 @@ import {
   VIDEOS_COBRANDO_VIDA,
 } from '../data/genealogia';
 import type { Persona, RamaId } from '../data/genealogia';
+import {
+  AUDIOS_FAMILIA,
+  AUDIO_INTRODUCCION,
+  obtenerAudioDeRama,
+} from '../data/audioteca';
+import type { EpisodioAudio } from '../data/audioteca';
 import { HILOS_MEMORIA, TEXTOS_SECCIONES } from '../data/relatosArticulados';
 import type { DestinoSeccion } from '../data/relatosArticulados';
 import { HilosMemoriaBlock } from './HilosMemoriaBlock';
@@ -29,6 +38,9 @@ interface PortadaSectionProps {
   onSelectRama: (rama: RamaId) => void;
   onSelectPersona: (persona: Persona) => void;
   onOpenLightbox: (items: LightboxItem[], startIndex: number) => void;
+  audioActivo: EpisodioAudio | null;
+  reproduciendoAudio: boolean;
+  onPlayAudio: (audio: EpisodioAudio) => void;
 }
 
 export function PortadaSection({
@@ -36,7 +48,12 @@ export function PortadaSection({
   onSelectRama,
   onSelectPersona,
   onOpenLightbox,
+  audioActivo,
+  reproduciendoAudio,
+  onPlayAudio,
 }: PortadaSectionProps) {
+  const introSonando =
+    audioActivo?.id === AUDIO_INTRODUCCION.id && reproduciendoAudio;
   const destacadas = GALERIA.filter((g) => g.destacada);
   const destacadasLightbox: LightboxItem[] = destacadas.map((d) => ({
     src: d.src,
@@ -171,6 +188,68 @@ export function PortadaSection({
                 </div>
               </div>
             ))}
+          </div>
+
+          {/* Introductory Audio Strip */}
+          <div className="mt-6 rounded-xl border border-[#D8CFC2] bg-[#FCFBF8] px-5 py-4 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-xs">
+            <div className="flex items-start sm:items-center gap-3.5">
+              <button
+                type="button"
+                onClick={() => onPlayAudio(AUDIO_INTRODUCCION)}
+                className="w-11 h-11 rounded-full bg-[#0F5F63] hover:bg-[#0A4346] text-[#F7F4EE] flex items-center justify-center shrink-0 shadow-sm transition-transform hover:scale-105 cursor-pointer"
+                aria-label={
+                  introSonando
+                    ? 'Pausar audio introductorio'
+                    : 'Escuchar audio introductorio'
+                }
+              >
+                {introSonando ? (
+                  <Pause className="w-5 h-5 fill-current" />
+                ) : (
+                  <Play className="w-5 h-5 fill-current ml-0.5" />
+                )}
+              </button>
+              <div>
+                <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-[#8A6724] font-semibold">
+                  <Headphones className="w-3.5 h-3.5 text-[#0F5F63]" />
+                  Audio introductorio · {AUDIO_INTRODUCCION.duracion}
+                </span>
+                <p className="font-serif text-lg sm:text-xl text-[#1F2421] leading-snug">
+                  {AUDIO_INTRODUCCION.titulo}
+                </p>
+                <p className="text-xs sm:text-sm text-[#1F2421]/75">
+                  Escucha la presentación general mientras recorres la historia de las cinco ramas.
+                </p>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+              <button
+                type="button"
+                onClick={() => onPlayAudio(AUDIO_INTRODUCCION)}
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-[#0F5F63] hover:bg-[#0A4346] text-[#F7F4EE] text-sm font-semibold transition-colors cursor-pointer"
+              >
+                {introSonando ? (
+                  <>
+                    <Volume2 className="w-4 h-4" />
+                    Pausar audio
+                  </>
+                ) : (
+                  <>
+                    <Play className="w-4 h-4 fill-current" />
+                    Escuchar introducción
+                  </>
+                )}
+              </button>
+              <button
+                type="button"
+                onClick={() => onNavigateSection('audioteca')}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md border border-[#D8CFC2] bg-[#FAF7F0] text-sm font-semibold text-[#1F2421]/85 hover:border-[#0F5F63] hover:text-[#0F5F63] transition-colors cursor-pointer"
+              >
+                Ver los {AUDIOS_FAMILIA.length} audios
+                <ArrowRight className="w-3.5 h-3.5" />
+              </button>
+            </div>
           </div>
         </div>
       </section>
@@ -382,51 +461,93 @@ export function PortadaSection({
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {RAMAS.map((rama) => (
-            <button
-              key={rama.id}
-              type="button"
-              onClick={() => onSelectRama(rama.id)}
-              className="group text-left archivo-card rounded-lg overflow-hidden hover:border-[#0F5F63] hover:shadow-md transition-all flex flex-col cursor-pointer"
-            >
+          {RAMAS.map((rama) => {
+            const audioRama = obtenerAudioDeRama(rama.id);
+            const ramaSonando =
+              audioActivo?.id === audioRama.id && reproduciendoAudio;
+
+            return (
               <div
-                className="h-1 w-full shrink-0"
-                style={{ backgroundColor: rama.colorAcento }}
-                aria-hidden="true"
-              />
-              <div className="aspect-[16/10] w-full bg-[#EFEAE0] overflow-hidden relative">
-                <img
-                  src={rama.imagenPortada}
-                  alt={rama.altPortada}
-                  loading="lazy"
-                  className={`w-full h-full object-cover ${
-                    rama.id === 'galicia' ? 'object-top' : 'object-center'
-                  } group-hover:scale-[1.03] transition-transform duration-500`}
+                key={rama.id}
+                className="group text-left archivo-card rounded-lg overflow-hidden hover:border-[#0F5F63] hover:shadow-md transition-all flex flex-col"
+              >
+                <div
+                  className="h-1 w-full shrink-0"
+                  style={{ backgroundColor: rama.colorAcento }}
+                  aria-hidden="true"
                 />
-                <span className="absolute top-3 left-3 px-2.5 py-1 rounded-sm bg-[#1F2421]/80 text-[#F7F4EE] text-xs font-medium tracking-wide">
-                  {rama.periodo}
-                </span>
-              </div>
-              <div className="p-5 flex-1 flex flex-col">
-                <p className="text-xs uppercase tracking-wider text-[#8C7355] font-semibold">
-                  {rama.subtitulo}
-                </p>
-                <h3 className="font-serif text-2xl text-[#1F2421] mt-1 group-hover:text-[#0F5F63] transition-colors">
-                  {rama.nombre}
-                </h3>
-                <p className="text-xs text-[#0F5F63] font-medium mt-1.5">
-                  {rama.origenes}
-                </p>
-                <p className="text-sm sm:text-base text-[#1F2421]/80 mt-3 leading-relaxed flex-1">
-                  {rama.resumen}
-                </p>
-                <div className="mt-4 pt-3 border-t border-[#E4DDD1] flex items-center justify-between text-sm font-semibold text-[#0F5F63]">
-                  <span>Ver rama en el árbol</span>
-                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                <button
+                  type="button"
+                  onClick={() => onSelectRama(rama.id)}
+                  className="aspect-[16/10] w-full bg-[#EFEAE0] overflow-hidden relative cursor-pointer block text-left"
+                >
+                  <img
+                    src={rama.imagenPortada}
+                    alt={rama.altPortada}
+                    loading="lazy"
+                    className={`w-full h-full object-cover ${
+                      rama.id === 'galicia' ? 'object-top' : 'object-center'
+                    } group-hover:scale-[1.03] transition-transform duration-500`}
+                  />
+                  <span className="absolute top-3 left-3 px-2.5 py-1 rounded-sm bg-[#1F2421]/80 text-[#F7F4EE] text-xs font-medium tracking-wide">
+                    {rama.periodo}
+                  </span>
+                </button>
+                <div className="p-5 flex-1 flex flex-col">
+                  <p className="text-xs uppercase tracking-wider text-[#8C7355] font-semibold">
+                    {rama.subtitulo}
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => onSelectRama(rama.id)}
+                    className="text-left cursor-pointer"
+                  >
+                    <h3 className="font-serif text-2xl text-[#1F2421] mt-1 group-hover:text-[#0F5F63] transition-colors">
+                      {rama.nombre}
+                    </h3>
+                  </button>
+                  <p className="text-xs text-[#0F5F63] font-medium mt-1.5">
+                    {rama.origenes}
+                  </p>
+                  <p className="text-sm sm:text-base text-[#1F2421]/80 mt-3 leading-relaxed flex-1">
+                    {rama.resumen}
+                  </p>
+                  <div className="mt-4 pt-3 border-t border-[#E4DDD1] flex items-center justify-between gap-2">
+                    <button
+                      type="button"
+                      onClick={() => onSelectRama(rama.id)}
+                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0F5F63] hover:underline cursor-pointer"
+                    >
+                      <span>Ver rama en el árbol</span>
+                      <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => onPlayAudio(audioRama)}
+                      className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold border transition-colors cursor-pointer shrink-0 ${
+                        ramaSonando
+                          ? 'bg-[#0F5F63] text-[#F7F4EE] border-[#0F5F63]'
+                          : 'bg-[#FAF7F0] text-[#0F5F63] border-[#D8CFC2] hover:border-[#0F5F63]'
+                      }`}
+                      title={`Escuchar: ${audioRama.titulo}`}
+                    >
+                      {ramaSonando ? (
+                        <>
+                          <Pause className="w-3 h-3 fill-current" />
+                          Pausar
+                        </>
+                      ) : (
+                        <>
+                          <Headphones className="w-3 h-3" />
+                          Audio ({audioRama.duracion})
+                        </>
+                      )}
+                    </button>
+                  </div>
                 </div>
               </div>
-            </button>
-          ))}
+            );
+          })}
         </div>
       </section>
 

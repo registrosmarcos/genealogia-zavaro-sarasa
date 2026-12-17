@@ -7,7 +7,7 @@ export default defineConfig({
   base: './',
   server: {
     watch: {
-      ignored: ['**/recursos-origen/**'],
+      ignored: ['**/recursos-origen/**', '**/public/audio/**', '**/public/video/**'],
     },
   },
 });

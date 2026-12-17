@@ -8,6 +8,7 @@ export type DestinoSeccion =
   | 'zabbar'
   | 'color'
   | 'vida'
+  | 'audioteca'
   | 'galeria';
 
 export interface HiloMemoria {
@@ -34,7 +35,14 @@ export interface TextoCabeceraSeccion {
 }
 
 export const TEXTOS_SECCIONES: Record<
-  'portada' | 'arbol' | 'travesias' | 'contexto' | 'color' | 'vida' | 'galeria',
+  | 'portada'
+  | 'arbol'
+  | 'travesias'
+  | 'contexto'
+  | 'color'
+  | 'vida'
+  | 'audioteca'
+  | 'galeria',
   TextoCabeceraSeccion
 > = {
   portada: {
@@ -78,6 +86,13 @@ export const TEXTOS_SECCIONES: Record<
     subtitulo: '«Cuando la fotografía antigua vuelve a respirar»',
     entradilla:
       'Piezas audiovisuales animadas a partir de retratos y postales reales de todas las ramas: desde Constantinopla en 1905, la piedra de Casa Custodio (1881) en Ascara y la Alemania de posguerra antes del Yapeyú hasta la mirada compartida de abuelos y bisabuelos y el aserradero Tiribelli Hnos. en Mar del Plata.',
+  },
+  audioteca: {
+    eyebrow: 'Relatos sonoros · NotebookLM',
+    titulo: 'Audioteca',
+    subtitulo: 'Seis episodios para escuchar la historia de cada rama',
+    entradilla:
+      'Una introducción general y un relato dedicado a cada una de las cinco ramas familiares. Puedes reproducirlos aquí o activarlos mientras navegas por el Árbol, la Portada o el Contexto histórico.',
   },
   galeria: {
     eyebrow: 'Fondo fotográfico y patrimonial',

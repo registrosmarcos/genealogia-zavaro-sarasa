@@ -11,10 +11,12 @@ import {
   Type,
   Palette,
   Sparkles,
+  Headphones,
   Search,
 } from 'lucide-react';
 import { METADATOS_PROYECTO, PERSONAS } from './data/genealogia';
 import type { Persona, RamaId } from './data/genealogia';
+import type { EpisodioAudio } from './data/audioteca';
 import type { DestinoSeccion } from './data/relatosArticulados';
 import { PortadaSection } from './components/PortadaSection';
 import { ArbolSection } from './components/ArbolSection';
@@ -23,12 +25,14 @@ import { ContextoHistoricoSection } from './components/ContextoHistoricoSection'
 import { ZabbarSection } from './components/ZabbarSection';
 import { MemoriaColorSection } from './components/MemoriaColorSection';
 import { CobrandoVidaSection } from './components/CobrandoVidaSection';
+import { AudiotecaSection } from './components/AudiotecaSection';
 import { GaleriaSection } from './components/GaleriaSection';
 import { PersonaModal } from './components/PersonaModal';
 import { LightboxModal } from './components/LightboxModal';
 import type { LightboxItem } from './components/LightboxModal';
 import { EmblemaFamiliar } from './components/EmblemaFamiliar';
 import { BuscadorGlobalModal } from './components/BuscadorGlobalModal';
+import { ReproductorAudioGlobal } from './components/ReproductorAudioGlobal';
 
 type SectionId = DestinoSeccion;
 
@@ -37,9 +41,10 @@ const NAV_ITEMS: { id: SectionId; label: string; shortLabel?: string; icon: type
   { id: 'arbol', label: 'Árbol', icon: GitBranch },
   { id: 'travesias', label: 'Travesías', icon: Compass },
   { id: 'contexto', label: 'Contexto histórico', shortLabel: 'Contexto', icon: Landmark },
-  { id: 'zabbar', label: 'Zabbar de Sefarad', icon: BookOpen },
-  { id: 'color', label: 'Fotos a Color', icon: Palette },
+  { id: 'zabbar', label: 'Zabbar de Sefarad', shortLabel: 'Zabbar', icon: BookOpen },
+  { id: 'color', label: 'Fotos a Color', shortLabel: 'Color', icon: Palette },
   { id: 'vida', label: 'Memoria viva', icon: Sparkles },
+  { id: 'audioteca', label: 'Audioteca', icon: Headphones },
   { id: 'galeria', label: 'Galería', icon: Images },
 ];
 
@@ -51,6 +56,7 @@ const VALID_SECTIONS: SectionId[] = [
   'zabbar',
   'color',
   'vida',
+  'audioteca',
   'galeria',
 ];
 
@@ -62,10 +68,21 @@ export default function App() {
   const [buscadorAbierto, setBuscadorAbierto] = useState(false);
   const [personaActiva, setPersonaActiva] = useState<Persona | null>(null);
   const [historialPersonas, setHistorialPersonas] = useState<Persona[]>([]);
+  const [audioActivo, setAudioActivo] = useState<EpisodioAudio | null>(null);
+  const [reproduciendoAudio, setReproduciendoAudio] = useState(false);
   const [lightbox, setLightbox] = useState<{
     items: LightboxItem[];
     index: number;
   } | null>(null);
+
+  const activarAudio = (audio: EpisodioAudio) => {
+    if (audioActivo?.id === audio.id) {
+      setReproduciendoAudio((prev) => !prev);
+    } else {
+      setAudioActivo(audio);
+      setReproduciendoAudio(true);
+    }
+  };
 
   // Sync URL hash for shareable links (#arbol, #persona/roberto-zavaro, etc.)
   useEffect(() => {
@@ -151,7 +168,11 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F7F4EE] text-[#1F2421]">
+    <div
+      className={`min-h-screen flex flex-col bg-[#F7F4EE] text-[#1F2421] ${
+        audioActivo ? 'pb-20' : ''
+      }`}
+    >
       {/* Sticky Archival Header */}
       <header className="sticky top-0 z-30 bg-[#F7F4EE]/95 backdrop-blur-xs border-b border-[#D8CFC2]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-18 flex items-center justify-between gap-2">
@@ -281,6 +302,9 @@ export default function App() {
             onSelectRama={irARamaEnArbol}
             onSelectPersona={(p) => abrirPersona(p)}
             onOpenLightbox={(items, idx) => setLightbox({ items, index: idx })}
+            audioActivo={audioActivo}
+            reproduciendoAudio={reproduciendoAudio}
+            onPlayAudio={activarAudio}
           />
         )}
         {seccion === 'arbol' && (
@@ -288,6 +312,10 @@ export default function App() {
             ramaActiva={ramaArbol}
             onChangeRama={setRamaArbol}
             onSelectPersona={(p) => abrirPersona(p)}
+            audioActivo={audioActivo}
+            reproduciendoAudio={reproduciendoAudio}
+            onPlayAudio={activarAudio}
+            onIrAAudioteca={() => irASeccion('audioteca')}
           />
         )}
         {seccion === 'travesias' && (
@@ -301,6 +329,9 @@ export default function App() {
             onSelectPersona={(p) => abrirPersona(p)}
             onNavigateSection={(dest, ramaFiltro) => irASeccion(dest, ramaFiltro)}
             onOpenLightbox={(items, idx) => setLightbox({ items, index: idx })}
+            audioActivo={audioActivo}
+            reproduciendoAudio={reproduciendoAudio}
+            onPlayAudio={activarAudio}
           />
         )}
         {seccion === 'zabbar' && (
@@ -318,6 +349,14 @@ export default function App() {
         )}
         {seccion === 'vida' && (
           <CobrandoVidaSection onSelectPersona={(p) => abrirPersona(p)} />
+        )}
+        {seccion === 'audioteca' && (
+          <AudiotecaSection
+            audioActivo={audioActivo}
+            reproduciendo={reproduciendoAudio}
+            onPlayAudio={activarAudio}
+            onNavigateSection={(dest, ramaFiltro) => irASeccion(dest, ramaFiltro)}
+          />
         )}
         {seccion === 'galeria' && (
           <GaleriaSection
@@ -393,6 +432,14 @@ export default function App() {
             <span>·</span>
             <button
               type="button"
+              onClick={() => irASeccion('audioteca')}
+              className="hover:text-[#0F5F63] cursor-pointer"
+            >
+              Audioteca
+            </button>
+            <span>·</span>
+            <button
+              type="button"
               onClick={() => irASeccion('galeria')}
               className="hover:text-[#0F5F63] cursor-pointer"
             >
@@ -409,6 +456,24 @@ export default function App() {
         onNavigateSection={(dest) => irASeccion(dest)}
         onSelectPersona={(p) => abrirPersona(p)}
         onOpenLightbox={(items, idx) => setLightbox({ items, index: idx })}
+        onPlayAudio={activarAudio}
+      />
+
+      {/* Global Persistent Audio Player */}
+      <ReproductorAudioGlobal
+        audioActivo={audioActivo}
+        reproduciendo={reproduciendoAudio}
+        onTogglePlay={() => setReproduciendoAudio((v) => !v)}
+        onSetReproduciendo={setReproduciendoAudio}
+        onSelectAudio={(audio) => {
+          setAudioActivo(audio);
+          setReproduciendoAudio(true);
+        }}
+        onClose={() => {
+          setReproduciendoAudio(false);
+          setAudioActivo(null);
+        }}
+        onIrAAudioteca={() => irASeccion('audioteca')}
       />
 
       {/* Person Dossier Modal */}

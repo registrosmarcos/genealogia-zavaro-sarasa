@@ -6,6 +6,7 @@ import {
   BookOpen,
   Compass,
   CornerDownLeft,
+  Headphones,
   Images,
   Landmark,
   Palette,
@@ -29,6 +30,8 @@ import { obtenerParentescoLegible } from '../data/relatosArticulados';
 import type { DestinoSeccion } from '../data/relatosArticulados';
 import { INDICE_PROSOPOGRAFICO } from '../data/zabbarEstudio';
 import { CAPITULOS_CONTEXTO } from '../data/contextoHistorico';
+import { AUDIOS_FAMILIA } from '../data/audioteca';
+import type { EpisodioAudio } from '../data/audioteca';
 import type { LightboxItem } from './LightboxModal';
 
 export interface BuscadorGlobalModalProps {
@@ -37,6 +40,7 @@ export interface BuscadorGlobalModalProps {
   onNavigateSection: (seccion: DestinoSeccion) => void;
   onSelectPersona: (persona: Persona) => void;
   onOpenLightbox: (items: LightboxItem[], startIndex: number) => void;
+  onPlayAudio?: (audio: EpisodioAudio) => void;
 }
 
 type CategoriaResultado =
@@ -46,6 +50,7 @@ type CategoriaResultado =
   | 'zabbar'
   | 'color'
   | 'vida'
+  | 'audioteca'
   | 'galeria';
 
 interface ResultadoItem {
@@ -125,6 +130,8 @@ function IconoCategoria({ categoria }: { categoria: CategoriaResultado }) {
       return <Palette className="w-4 h-4 text-[#8A6724]" />;
     case 'vida':
       return <Sparkles className="w-4 h-4 text-[#0F5F63]" />;
+    case 'audioteca':
+      return <Headphones className="w-4 h-4 text-[#0F5F63]" />;
     case 'galeria':
       return <Images className="w-4 h-4 text-[#8C7355]" />;
   }
@@ -136,6 +143,7 @@ export function BuscadorGlobalModal({
   onNavigateSection,
   onSelectPersona,
   onOpenLightbox,
+  onPlayAudio,
 }: BuscadorGlobalModalProps) {
   const [consulta, setConsulta] = useState('');
   const [indiceActivo, setIndiceActivo] = useState(0);
@@ -495,6 +503,43 @@ export function BuscadorGlobalModal({
     }
     contextoHits.sort((a, b) => b.puntuacion - a.puntuacion);
 
+    // 8. AUDIOS_FAMILIA
+    const audiotecaHits: ResultadoItem[] = [];
+    for (const ep of AUDIOS_FAMILIA) {
+      const tituloNorm = construirTextoBuscable([ep.titulo, ep.subtitulo]);
+      const textoNorm = construirTextoBuscable([
+        ep.titulo,
+        ep.subtitulo,
+        ep.descripcion,
+        ep.etiquetaRama,
+        ep.periodo,
+        'audio podcast audioteca escuchar relato',
+      ]);
+      const score = calcularPuntuacion(tituloNorm, textoNorm, tokens);
+      if (score > 0) {
+        audiotecaHits.push({
+          id: `audio-${ep.id}`,
+          categoria: 'audioteca',
+          etiquetaCategoria: `Audio ${ep.duracion}`,
+          titulo: ep.titulo,
+          subtitulo: `${ep.etiquetaRama} · ${ep.subtitulo}`,
+          meta: ep.duracion,
+          miniatura: ep.portada,
+          esRetratoVertical: ep.esRetratoVertical,
+          puntuacion: score,
+          ejecutar: () => {
+            if (onPlayAudio) {
+              onPlayAudio(ep);
+            } else {
+              onNavigateSection('audioteca');
+            }
+            onClose();
+          },
+        });
+      }
+    }
+    audiotecaHits.sort((a, b) => b.puntuacion - a.puntuacion);
+
     const candidatosGrupos: GrupoResultados[] = [
       {
         categoria: 'personas',
@@ -527,6 +572,11 @@ export function BuscadorGlobalModal({
         items: vidaHits.slice(0, LIMITE_POR_CATEGORIA),
       },
       {
+        categoria: 'audioteca',
+        titulo: 'Audioteca familiar (relatos sonoros)',
+        items: audiotecaHits.slice(0, LIMITE_POR_CATEGORIA),
+      },
+      {
         categoria: 'galeria',
         titulo: 'Galería documental',
         items: galeriaHits.slice(0, LIMITE_POR_CATEGORIA),
@@ -545,6 +595,7 @@ export function BuscadorGlobalModal({
     onClose,
     onNavigateSection,
     onOpenLightbox,
+    onPlayAudio,
     onSelectPersona,
   ]);
 

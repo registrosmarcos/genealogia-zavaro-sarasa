@@ -7,9 +7,14 @@ import {
   Anchor,
   Compass,
   Layers,
+  Headphones,
+  Play,
+  Pause,
 } from 'lucide-react';
 import { PERSONAS } from '../data/genealogia';
 import type { Persona, RamaId } from '../data/genealogia';
+import { obtenerAudioDeRama } from '../data/audioteca';
+import type { EpisodioAudio } from '../data/audioteca';
 import {
   INTRO_CONTEXTO,
   TABLA_COMPARATIVA_MIGRACIONES,
@@ -23,6 +28,9 @@ interface ContextoHistoricoSectionProps {
   onSelectPersona: (persona: Persona) => void;
   onNavigateSection: (seccion: DestinoSeccion, ramaFiltro?: RamaId) => void;
   onOpenLightbox: (items: LightboxItem[], startIndex: number) => void;
+  audioActivo: EpisodioAudio | null;
+  reproduciendoAudio: boolean;
+  onPlayAudio: (audio: EpisodioAudio) => void;
 }
 
 const FILTROS_RAMA: { id: 'todas' | RamaId; label: string }[] = [
@@ -39,6 +47,9 @@ export function ContextoHistoricoSection({
   onSelectPersona,
   onNavigateSection,
   onOpenLightbox,
+  audioActivo,
+  reproduciendoAudio,
+  onPlayAudio,
 }: ContextoHistoricoSectionProps) {
   const [ramaActiva, setRamaActiva] = useState<'todas' | RamaId>('todas');
 
@@ -269,6 +280,9 @@ export function ContextoHistoricoSection({
             anio: img.anio,
             lugar: img.lugar,
           }));
+          const audioCap = obtenerAudioDeRama(cap.rama);
+          const capSonando =
+            audioActivo?.id === audioCap.id && reproduciendoAudio;
 
           return (
             <article
@@ -291,10 +305,35 @@ export function ContextoHistoricoSection({
                     {cap.titulo}
                   </h2>
                 </div>
-                <span className="inline-flex items-center gap-1.5 font-mono text-xs text-[#0F5F63] bg-[#0F5F63]/10 border border-[#0F5F63]/25 px-3 py-1 rounded-full self-start sm:self-center shrink-0">
-                  <Anchor className="w-3.5 h-3.5" />
-                  {cap.periodo}
-                </span>
+                <div className="flex flex-wrap items-center gap-2 self-start sm:self-center shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => onPlayAudio(audioCap)}
+                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
+                      capSonando
+                        ? 'bg-[#0F5F63] text-[#F7F4EE] border-[#0F5F63]'
+                        : 'bg-[#FCFBF8] text-[#0F5F63] border-[#0F5F63]/35 hover:bg-[#0F5F63] hover:text-[#F7F4EE]'
+                    }`}
+                    title={`Escuchar: ${audioCap.titulo}`}
+                  >
+                    {capSonando ? (
+                      <>
+                        <Pause className="w-3.5 h-3.5 fill-current" />
+                        Pausar audio
+                      </>
+                    ) : (
+                      <>
+                        <Headphones className="w-3.5 h-3.5" />
+                        <Play className="w-3 h-3 fill-current" />
+                        Audio ({audioCap.duracion})
+                      </>
+                    )}
+                  </button>
+                  <span className="inline-flex items-center gap-1.5 font-mono text-xs text-[#0F5F63] bg-[#0F5F63]/10 border border-[#0F5F63]/25 px-3 py-1 rounded-full">
+                    <Anchor className="w-3.5 h-3.5" />
+                    {cap.periodo}
+                  </span>
+                </div>
               </div>
 
               {/* Chapter Content + Side Archival Imagery */}
