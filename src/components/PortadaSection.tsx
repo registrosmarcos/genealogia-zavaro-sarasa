@@ -136,6 +136,17 @@ export function PortadaSection({
                   <Landmark className="w-4 h-4" />
                   Contexto histórico
                 </button>
+                <a
+                  href="#zabbar"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigateSection('zabbar');
+                  }}
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-md bg-[#FCFBF8] text-[#1F2421] border border-[#D8CFC2] font-semibold text-base hover:border-[#0F5F63] hover:text-[#0F5F63] transition-colors cursor-pointer"
+                >
+                  <BookOpen className="w-4 h-4 text-[#0F5F63]" />
+                  Zabbar de Sefarad. Historia de un apellido
+                </a>
               </div>
             </div>
 
