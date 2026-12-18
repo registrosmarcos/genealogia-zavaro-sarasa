@@ -26,6 +26,7 @@ import { ARTICULO_ZABBAR, PERSONAS } from '../data/genealogia';
 import type { Persona } from '../data/genealogia';
 import { obtenerAudioDeRama } from '../data/audioteca';
 import type { EpisodioAudio } from '../data/audioteca';
+import { TextoEnlazado } from './TextoEnlazado';
 import {
   INFOGRAFIA_LINEA_TIEMPO_ZAVARO,
   VIDEO_APELLIDO_ZAVARO,
@@ -153,7 +154,9 @@ function ManuscritoDesplegable({
                 }`}
               >
                 {sec.parrafos.map((p, i) => (
-                  <p key={i}>{p}</p>
+                  <p key={i}>
+                    <TextoEnlazado texto={p} excluirSeccion="zabbar" />
+                  </p>
                 ))}
               </div>
             </div>

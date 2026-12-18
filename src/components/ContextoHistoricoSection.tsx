@@ -22,6 +22,7 @@ import {
 } from '../data/contextoHistorico';
 import { TEXTOS_SECCIONES } from '../data/relatosArticulados';
 import type { DestinoSeccion } from '../data/relatosArticulados';
+import { TextoEnlazado } from './TextoEnlazado';
 import type { LightboxItem } from './LightboxModal';
 
 interface ContextoHistoricoSectionProps {
@@ -340,7 +341,9 @@ export function ContextoHistoricoSection({
               <div className="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-[1.45fr_0.75fr] gap-8 items-start">
                 <div className="space-y-5 text-base sm:text-[17px] text-[#1F2421]/85 leading-relaxed">
                   {cap.parrafosIniciales.map((p, idx) => (
-                    <p key={idx}>{p}</p>
+                    <p key={idx}>
+                      <TextoEnlazado texto={p} excluirSeccion="contexto" />
+                    </p>
                   ))}
 
                   {cap.subbloques.map((sub, sIdx) => (
@@ -365,7 +368,7 @@ export function ContextoHistoricoSection({
 
                       {sub.parrafos?.map((sp, pIdx) => (
                         <p key={pIdx} className="text-sm sm:text-base leading-relaxed">
-                          {sp}
+                          <TextoEnlazado texto={sp} excluirSeccion="contexto" />
                         </p>
                       ))}
 
@@ -381,7 +384,9 @@ export function ContextoHistoricoSection({
                                   {pt.titulo}:{' '}
                                 </strong>
                               )}
-                              <span>{pt.texto}</span>
+                              <span>
+                                <TextoEnlazado texto={pt.texto} excluirSeccion="contexto" />
+                              </span>
                             </li>
                           ))}
                         </ul>
@@ -390,7 +395,9 @@ export function ContextoHistoricoSection({
                   ))}
 
                   {cap.parrafosCierre?.map((pc, idx) => (
-                    <p key={idx}>{pc}</p>
+                    <p key={idx}>
+                      <TextoEnlazado texto={pc} excluirSeccion="contexto" />
+                    </p>
                   ))}
 
                   {/* Linked People & Cross-section CTA */}

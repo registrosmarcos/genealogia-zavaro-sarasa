@@ -32,6 +32,7 @@ import { obtenerAudioDeRama } from '../data/audioteca';
 import type { EpisodioAudio } from '../data/audioteca';
 import { obtenerParentescoLegible } from '../data/relatosArticulados';
 import { MonogramaPersona } from './MonogramaPersona';
+import { TextoEnlazado } from './TextoEnlazado';
 import type { LightboxItem } from './LightboxModal';
 
 interface PersonaModalProps {
@@ -337,7 +338,9 @@ export function PersonaModal({
                   <Ship className="w-4 h-4 text-[#0F5F63] mt-1 shrink-0" />
                   <p>
                     <span className="font-semibold text-[#1F2421]">Travesía: </span>
-                    <span className="text-[#0F5F63] font-medium">{persona.barco}</span>
+                    <span className="text-[#0F5F63] font-medium">
+                      <TextoEnlazado texto={persona.barco} excluirPersonaId={persona.id} />
+                    </span>
                   </p>
                 </div>
               )}
@@ -348,7 +351,7 @@ export function PersonaModal({
                 Nota biográfica e histórica
               </h3>
               <p className="text-base leading-relaxed text-[#1F2421]/90">
-                {persona.biografia}
+                <TextoEnlazado texto={persona.biografia} excluirPersonaId={persona.id} />
               </p>
             </div>
 

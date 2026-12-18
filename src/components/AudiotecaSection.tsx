@@ -13,6 +13,7 @@ import type { EpisodioAudio } from '../data/audioteca';
 import type { RamaId } from '../data/genealogia';
 import { TEXTOS_SECCIONES } from '../data/relatosArticulados';
 import type { DestinoSeccion } from '../data/relatosArticulados';
+import { TextoEnlazado } from './TextoEnlazado';
 
 interface AudiotecaSectionProps {
   audioActivo: EpisodioAudio | null;
@@ -192,7 +193,7 @@ export function AudiotecaSection({
                       {ep.subtitulo}
                     </p>
                     <p className="text-sm text-[#1F2421]/80 mt-2.5 leading-relaxed">
-                      {ep.descripcion}
+                      <TextoEnlazado texto={ep.descripcion} excluirSeccion="audioteca" />
                     </p>
                   </div>
 

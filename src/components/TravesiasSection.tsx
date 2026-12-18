@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   MapPin,
   Ship,
@@ -23,6 +23,7 @@ import type { Persona, RamaId } from '../data/genealogia';
 import { AUDIOS_FAMILIA, obtenerAudioDeRama } from '../data/audioteca';
 import type { EpisodioAudio } from '../data/audioteca';
 import { TEXTOS_SECCIONES } from '../data/relatosArticulados';
+import { TextoEnlazado } from './TextoEnlazado';
 import type { LightboxItem } from './LightboxModal';
 
 interface TravesiasSectionProps {
@@ -31,6 +32,8 @@ interface TravesiasSectionProps {
   audioActivo?: EpisodioAudio | null;
   reproduciendoAudio?: boolean;
   onPlayAudio?: (audio: EpisodioAudio) => void;
+  hitoObjetivo?: string | null;
+  onConsumedHitoObjetivo?: () => void;
 }
 
 const NODOS_MAPA = [
@@ -97,9 +100,23 @@ export function TravesiasSection({
   audioActivo,
   reproduciendoAudio,
   onPlayAudio,
+  hitoObjetivo,
+  onConsumedHitoObjetivo,
 }: TravesiasSectionProps) {
   const [filtroRama, setFiltroRama] = useState<RamaId | 'todas'>('todas');
   const [nodoActivo, setNodoActivo] = useState<string>('mar-del-plata-convergencia');
+
+  useEffect(() => {
+    if (!hitoObjetivo) return;
+    setFiltroRama('todas');
+    setNodoActivo(hitoObjetivo);
+    const timer = setTimeout(() => {
+      const el = document.getElementById(`hito-${hitoObjetivo}`);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      onConsumedHitoObjetivo?.();
+    }, 80);
+    return () => clearTimeout(timer);
+  }, [hitoObjetivo, onConsumedHitoObjetivo]);
 
   const hitosFiltrados =
     filtroRama === 'todas'
@@ -534,7 +551,7 @@ export function TravesiasSection({
                 </div>
 
                 <p className="text-base text-[#1F2421]/85 leading-relaxed">
-                  {hito.descripcion}
+                  <TextoEnlazado texto={hito.descripcion} excluirSeccion="travesias" />
                 </p>
 
                 {(hito.casaSolar || hito.barcoVinculado) && (

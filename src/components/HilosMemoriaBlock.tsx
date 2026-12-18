@@ -2,6 +2,7 @@ import { ArrowRight, Compass, User } from 'lucide-react';
 import { RAMAS } from '../data/genealogia';
 import type { RamaId } from '../data/genealogia';
 import type { DestinoSeccion, HiloMemoria } from '../data/relatosArticulados';
+import { TextoEnlazado } from './TextoEnlazado';
 
 export interface HilosMemoriaBlockProps {
   hilos: HiloMemoria[];
@@ -98,7 +99,7 @@ export function HilosMemoriaBlock({
 
                   {/* Relato principal */}
                   <p className="text-sm sm:text-base text-[#1F2421]/85 leading-relaxed">
-                    {hilo.relato}
+                    <TextoEnlazado texto={hilo.relato} />
                   </p>
 
                   {/* Chips de ramas vinculadas */}
@@ -108,9 +109,12 @@ export function HilosMemoriaBlock({
                         const rama = RAMAS.find((r) => r.id === ramaId);
                         if (!rama) return null;
                         return (
-                          <span
+                          <button
                             key={ramaId}
-                            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-[#EFEAE0]/80 border border-[#D8CFC2] text-[#1F2421]/85"
+                            type="button"
+                            onClick={() => onNavigate('arbol', ramaId)}
+                            title={`Explorar la rama ${rama.nombre} en el árbol genealógico`}
+                            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-[#EFEAE0]/80 border border-[#D8CFC2] text-[#1F2421]/85 hover:border-[#0F5F63] hover:text-[#0F5F63] hover:bg-[#FCFBF8] transition-colors cursor-pointer"
                           >
                             <span
                               className="w-1.5 h-1.5 rounded-full shrink-0"
@@ -118,7 +122,7 @@ export function HilosMemoriaBlock({
                               aria-hidden="true"
                             />
                             {rama.nombre}
-                          </span>
+                          </button>
                         );
                       })}
                     </div>

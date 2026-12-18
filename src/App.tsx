@@ -17,7 +17,9 @@ import {
 import { METADATOS_PROYECTO, PERSONAS } from './data/genealogia';
 import type { Persona, RamaId } from './data/genealogia';
 import type { EpisodioAudio } from './data/audioteca';
+import { obtenerAudioDeRama } from './data/audioteca';
 import type { DestinoSeccion } from './data/relatosArticulados';
+import { NavegacionContext } from './context/NavegacionContext';
 import { PortadaSection } from './components/PortadaSection';
 import { ArbolSection } from './components/ArbolSection';
 import { TravesiasSection } from './components/TravesiasSection';
@@ -63,6 +65,7 @@ const VALID_SECTIONS: SectionId[] = [
 export default function App() {
   const [seccion, setSeccion] = useState<SectionId>('portada');
   const [ramaArbol, setRamaArbol] = useState<RamaId | 'todas'>('todas');
+  const [hitoTravesiaObjetivo, setHitoTravesiaObjetivo] = useState<string | null>(null);
   const [menuMovilAbierto, setMenuMovilAbierto] = useState(false);
   const [lecturaGrande, setLecturaGrande] = useState(false);
   const [buscadorAbierto, setBuscadorAbierto] = useState(false);
@@ -167,7 +170,56 @@ export default function App() {
     window.history.replaceState(null, '', `#${seccion}`);
   };
 
+  const irATravesia = (hitoId: string) => {
+    setPersonaActiva(null);
+    setHistorialPersonas([]);
+    setHitoTravesiaObjetivo(hitoId);
+    setSeccion('travesias');
+    setMenuMovilAbierto(false);
+    window.history.replaceState(null, '', '#travesias');
+  };
+
+  const irAPersonaPorId = (personaId: string) => {
+    const found = PERSONAS.find((p) => p.id === personaId);
+    if (found) {
+      abrirPersona(found, true);
+    }
+  };
+
+  const irACapituloZabbar = (capituloId?: string) => {
+    setPersonaActiva(null);
+    setHistorialPersonas([]);
+    setSeccion('zabbar');
+    setMenuMovilAbierto(false);
+    window.history.replaceState(null, '', '#zabbar');
+    if (capituloId) {
+      setTimeout(() => {
+        const el = document.getElementById(capituloId);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 120);
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
+  const reproducirAudioDeRama = (rama: RamaId | 'todas') => {
+    activarAudio(obtenerAudioDeRama(rama));
+  };
+
   return (
+    <NavegacionContext.Provider
+      value={{
+        irASeccion: (dest, ramaFiltro) => {
+          setPersonaActiva(null);
+          setHistorialPersonas([]);
+          irASeccion(dest, ramaFiltro);
+        },
+        irATravesia,
+        irAPersonaPorId,
+        irACapituloZabbar,
+        reproducirAudioDeRama,
+      }}
+    >
     <div
       className={`min-h-screen flex flex-col bg-[#F7F4EE] text-[#1F2421] ${
         audioActivo ? 'pb-20' : ''
@@ -326,6 +378,8 @@ export default function App() {
             audioActivo={audioActivo}
             reproduciendoAudio={reproduciendoAudio}
             onPlayAudio={activarAudio}
+            hitoObjetivo={hitoTravesiaObjetivo}
+            onConsumedHitoObjetivo={() => setHitoTravesiaObjetivo(null)}
           />
         )}
         {seccion === 'contexto' && (
@@ -527,5 +581,6 @@ export default function App() {
         />
       )}
     </div>
+    </NavegacionContext.Provider>
   );
 }
