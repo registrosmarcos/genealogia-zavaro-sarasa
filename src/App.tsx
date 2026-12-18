@@ -206,6 +206,31 @@ export default function App() {
     activarAudio(obtenerAudioDeRama(rama));
   };
 
+  const irAContextoCapitulo = (contextoId?: string) => {
+    const mapaCapitulos: Record<string, string> = {
+      'ctx-galicia': 'cap-galicia',
+      'ctx-italia': 'cap-italia',
+      'ctx-aragon': 'cap-aragon',
+      'ctx-sefarad': 'cap-sefarad',
+      'ctx-alemania': 'cap-alemania',
+      'ctx-convergencia-retorno': 'cap-convergencia',
+    };
+    setPersonaActiva(null);
+    setHistorialPersonas([]);
+    setSeccion('contexto');
+    setMenuMovilAbierto(false);
+    window.history.replaceState(null, '', '#contexto');
+    const targetId = contextoId ? mapaCapitulos[contextoId] || contextoId : undefined;
+    if (targetId) {
+      setTimeout(() => {
+        const el = document.getElementById(targetId);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 120);
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
   return (
     <NavegacionContext.Provider
       value={{
@@ -227,18 +252,18 @@ export default function App() {
     >
       {/* Sticky Archival Header */}
       <header className="sticky top-0 z-30 bg-[#F7F4EE]/95 backdrop-blur-xs border-b border-[#D8CFC2]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-18 flex items-center justify-between gap-2">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-18 flex items-center justify-between gap-2">
           <button
             type="button"
             onClick={() => irASeccion('portada')}
-            className="text-left group cursor-pointer shrink-0 flex items-center gap-2.5"
+            className="text-left group cursor-pointer min-w-0 flex items-center gap-2 sm:gap-2.5"
           >
-            <EmblemaFamiliar className="w-8 h-8 sm:w-9 sm:h-9 shrink-0 transition-transform group-hover:scale-105" />
-            <div>
-              <span className="font-serif text-lg sm:text-xl font-semibold text-[#1F2421] group-hover:text-[#0F5F63] transition-colors block leading-tight">
+            <EmblemaFamiliar className="w-7 h-7 sm:w-9 sm:h-9 shrink-0 transition-transform group-hover:scale-105" />
+            <div className="min-w-0">
+              <span className="font-serif text-base sm:text-xl font-semibold text-[#1F2421] group-hover:text-[#0F5F63] transition-colors block leading-tight truncate">
                 Zavaro – Sarasa
               </span>
-              <span className="text-[11px] uppercase tracking-[0.2em] text-[#8C7355] block">
+              <span className="text-[10px] sm:text-[11px] uppercase tracking-[0.1em] sm:tracking-[0.2em] text-[#8C7355] block truncate">
                 Archivo Familiar · {METADATOS_PROYECTO.periodo}
               </span>
             </div>
@@ -380,6 +405,7 @@ export default function App() {
             onPlayAudio={activarAudio}
             hitoObjetivo={hitoTravesiaObjetivo}
             onConsumedHitoObjetivo={() => setHitoTravesiaObjetivo(null)}
+            onIrAContexto={irAContextoCapitulo}
           />
         )}
         {seccion === 'contexto' && (

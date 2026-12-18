@@ -24,6 +24,7 @@ import { AUDIOS_FAMILIA, obtenerAudioDeRama } from '../data/audioteca';
 import type { EpisodioAudio } from '../data/audioteca';
 import { TEXTOS_SECCIONES } from '../data/relatosArticulados';
 import { TextoEnlazado } from './TextoEnlazado';
+import { MapaRutasMaritimas } from './MapaRutasMaritimas';
 import type { LightboxItem } from './LightboxModal';
 
 interface TravesiasSectionProps {
@@ -34,6 +35,7 @@ interface TravesiasSectionProps {
   onPlayAudio?: (audio: EpisodioAudio) => void;
   hitoObjetivo?: string | null;
   onConsumedHitoObjetivo?: () => void;
+  onIrAContexto?: (contextoId?: string) => void;
 }
 
 const NODOS_MAPA = [
@@ -102,6 +104,7 @@ export function TravesiasSection({
   onPlayAudio,
   hitoObjetivo,
   onConsumedHitoObjetivo,
+  onIrAContexto,
 }: TravesiasSectionProps) {
   const [filtroRama, setFiltroRama] = useState<RamaId | 'todas'>('todas');
   const [nodoActivo, setNodoActivo] = useState<string>('mar-del-plata-convergencia');
@@ -167,6 +170,13 @@ export function TravesiasSection({
           {TEXTOS_SECCIONES.travesias.entradilla}
         </p>
       </div>
+
+      {/* Interactive Vintage Nautical Cartographic Map */}
+      <MapaRutasMaritimas
+        onSelectPersona={onSelectPersona}
+        onOpenLightbox={onOpenLightbox}
+        onIrAContexto={onIrAContexto}
+      />
 
       {/* Interactive Responsive SVG Convergence Map */}
       <div className="archivo-card rounded-xl p-4 sm:p-7 bg-[#FAF7F0] space-y-4">
