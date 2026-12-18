@@ -13,6 +13,7 @@ import {
   Sparkles,
   Headphones,
   Search,
+  Clock,
 } from 'lucide-react';
 import { METADATOS_PROYECTO, PERSONAS } from './data/genealogia';
 import type { Persona, RamaId } from './data/genealogia';
@@ -24,6 +25,7 @@ import { PortadaSection } from './components/PortadaSection';
 import { ArbolSection } from './components/ArbolSection';
 import { TravesiasSection } from './components/TravesiasSection';
 import { ContextoHistoricoSection } from './components/ContextoHistoricoSection';
+import { LineaTiempoParalela } from './components/LineaTiempoParalela';
 import { ZabbarSection } from './components/ZabbarSection';
 import { MemoriaColorSection } from './components/MemoriaColorSection';
 import { CobrandoVidaSection } from './components/CobrandoVidaSection';
@@ -43,6 +45,7 @@ const NAV_ITEMS: { id: SectionId; label: string; shortLabel?: string; icon: type
   { id: 'arbol', label: 'Árbol', icon: GitBranch },
   { id: 'travesias', label: 'Travesías', icon: Compass },
   { id: 'contexto', label: 'Contexto histórico', shortLabel: 'Contexto', icon: Landmark },
+  { id: 'linea-tiempo', label: 'Línea de tiempo', shortLabel: 'Línea', icon: Clock },
   { id: 'zabbar', label: 'Zabbar de Sefarad', shortLabel: 'Zabbar', icon: BookOpen },
   { id: 'color', label: 'Fotos a Color', shortLabel: 'Color', icon: Palette },
   { id: 'vida', label: 'Memoria viva', icon: Sparkles },
@@ -55,6 +58,7 @@ const VALID_SECTIONS: SectionId[] = [
   'arbol',
   'travesias',
   'contexto',
+  'linea-tiempo',
   'zabbar',
   'color',
   'vida',
@@ -66,6 +70,7 @@ export default function App() {
   const [seccion, setSeccion] = useState<SectionId>('portada');
   const [ramaArbol, setRamaArbol] = useState<RamaId | 'todas'>('todas');
   const [hitoTravesiaObjetivo, setHitoTravesiaObjetivo] = useState<string | null>(null);
+  const [rutaMapaObjetivo, setRutaMapaObjetivo] = useState<string | null>(null);
   const [menuMovilAbierto, setMenuMovilAbierto] = useState(false);
   const [lecturaGrande, setLecturaGrande] = useState(false);
   const [buscadorAbierto, setBuscadorAbierto] = useState(false);
@@ -229,6 +234,17 @@ export default function App() {
     } else {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
+  };
+
+  const irAMapaConRuta = (rutaId?: string) => {
+    setPersonaActiva(null);
+    setHistorialPersonas([]);
+    setHitoTravesiaObjetivo(null);
+    setRutaMapaObjetivo(rutaId || null);
+    setSeccion('travesias');
+    setMenuMovilAbierto(false);
+    window.history.replaceState(null, '', '#travesias');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
@@ -405,6 +421,8 @@ export default function App() {
             onPlayAudio={activarAudio}
             hitoObjetivo={hitoTravesiaObjetivo}
             onConsumedHitoObjetivo={() => setHitoTravesiaObjetivo(null)}
+            rutaObjetivo={rutaMapaObjetivo}
+            onConsumedRutaObjetivo={() => setRutaMapaObjetivo(null)}
             onIrAContexto={irAContextoCapitulo}
           />
         )}
@@ -416,6 +434,14 @@ export default function App() {
             audioActivo={audioActivo}
             reproduciendoAudio={reproduciendoAudio}
             onPlayAudio={activarAudio}
+          />
+        )}
+        {seccion === 'linea-tiempo' && (
+          <LineaTiempoParalela
+            onSelectPersona={(p) => abrirPersona(p)}
+            onOpenLightbox={(items, idx) => setLightbox({ items, index: idx })}
+            onIrAContexto={irAContextoCapitulo}
+            onIrAMapaRuta={irAMapaConRuta}
           />
         )}
         {seccion === 'zabbar' && (
@@ -491,6 +517,14 @@ export default function App() {
               className="hover:text-[#0F5F63] cursor-pointer"
             >
               Contexto histórico
+            </button>
+            <span>·</span>
+            <button
+              type="button"
+              onClick={() => irASeccion('linea-tiempo')}
+              className="hover:text-[#0F5F63] cursor-pointer"
+            >
+              Línea de tiempo
             </button>
             <span>·</span>
             <button

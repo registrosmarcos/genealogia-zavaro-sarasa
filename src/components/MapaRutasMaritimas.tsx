@@ -32,6 +32,8 @@ interface MapaRutasMaritimasProps {
   onSelectPersona?: (persona: Persona) => void;
   onOpenLightbox: (items: LightboxItem[], startIndex: number) => void;
   onIrAContexto?: (contextoId?: string) => void;
+  rutaObjetivo?: string | null;
+  onConsumedRutaObjetivo?: () => void;
 }
 
 type ModoFiltro = 'vapores' | 'todas' | string; // string = ruta.id
@@ -185,6 +187,8 @@ export function MapaRutasMaritimas({
   onSelectPersona,
   onOpenLightbox,
   onIrAContexto,
+  rutaObjetivo,
+  onConsumedRutaObjetivo,
 }: MapaRutasMaritimasProps) {
   const mapContainerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<L.Map | null>(null);
@@ -368,6 +372,23 @@ export function MapaRutasMaritimas({
       puertosLayerRef.current = null;
     };
   }, []);
+
+  // Activate a specific route when navigated from Timeline or another section
+  useEffect(() => {
+    if (!rutaObjetivo) return;
+    const encontrada = RUTAS_CARTOGRAFICAS.find((r) => r.id === rutaObjetivo);
+    if (!encontrada) {
+      onConsumedRutaObjetivo?.();
+      return;
+    }
+    setModoFiltro(encontrada.id);
+    const timer = setTimeout(() => {
+      reproducirTravesia(encontrada);
+      onConsumedRutaObjetivo?.();
+    }, 180);
+    return () => clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [rutaObjetivo]);
 
   // Redraw polylines and port markers when visible routes or selection change
   useEffect(() => {

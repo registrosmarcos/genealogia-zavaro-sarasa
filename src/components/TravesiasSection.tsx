@@ -35,6 +35,8 @@ interface TravesiasSectionProps {
   onPlayAudio?: (audio: EpisodioAudio) => void;
   hitoObjetivo?: string | null;
   onConsumedHitoObjetivo?: () => void;
+  rutaObjetivo?: string | null;
+  onConsumedRutaObjetivo?: () => void;
   onIrAContexto?: (contextoId?: string) => void;
 }
 
@@ -104,6 +106,8 @@ export function TravesiasSection({
   onPlayAudio,
   hitoObjetivo,
   onConsumedHitoObjetivo,
+  rutaObjetivo,
+  onConsumedRutaObjetivo,
   onIrAContexto,
 }: TravesiasSectionProps) {
   const [filtroRama, setFiltroRama] = useState<RamaId | 'todas'>('todas');
@@ -176,6 +180,8 @@ export function TravesiasSection({
         onSelectPersona={onSelectPersona}
         onOpenLightbox={onOpenLightbox}
         onIrAContexto={onIrAContexto}
+        rutaObjetivo={rutaObjetivo}
+        onConsumedRutaObjetivo={onConsumedRutaObjetivo}
       />
 
       {/* Interactive Responsive SVG Convergence Map */}

@@ -5,6 +5,7 @@ export type DestinoSeccion =
   | 'arbol'
   | 'travesias'
   | 'contexto'
+  | 'linea-tiempo'
   | 'zabbar'
   | 'color'
   | 'vida'
