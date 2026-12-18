@@ -10,6 +10,7 @@ import {
   X,
   ChevronLeft,
   ChevronRight,
+  Play,
 } from 'lucide-react';
 import { VIDEOS_COBRANDO_VIDA, PERSONAS, RAMAS } from '../data/genealogia';
 import type { Persona, RamaId, VideoCobrandoVida } from '../data/genealogia';
@@ -27,6 +28,7 @@ export function CobrandoVidaSection({
   );
   const [filtroRama, setFiltroRama] = useState<'todas' | RamaId>('todas');
   const [enBucle, setEnBucle] = useState(true);
+  const [videoActivoId, setVideoActivoId] = useState<string | null>(null);
   const [videoModal, setVideoModal] = useState<VideoCobrandoVida | null>(null);
   const videoRefs = useRef<Record<string, HTMLVideoElement | null>>({});
 
@@ -74,6 +76,7 @@ export function CobrandoVidaSection({
 
   const abrirModalSalaOscura = (item: VideoCobrandoVida) => {
     pausarOtros('__modal__');
+    setVideoActivoId(null);
     setVideoModal(item);
   };
 
@@ -258,21 +261,52 @@ export function CobrandoVidaSection({
                       : 'aspect-[9/14] md:aspect-auto md:h-[420px] lg:h-[405px]'
                   }`}
                 >
-                  <video
-                    ref={(el) => {
-                      videoRefs.current[item.id] = el;
-                    }}
-                    controls
-                    playsInline
-                    preload="metadata"
-                    loop={enBucle}
-                    poster={item.poster}
-                    onPlay={() => pausarOtros(item.id)}
-                    className="w-full h-full object-contain bg-[#141715]"
-                  >
-                    <source src={item.src} type="video/mp4" />
-                    Tu navegador no soporta la reproducción de vídeo HTML5.
-                  </video>
+                  {videoActivoId === item.id ? (
+                    <video
+                      ref={(el) => {
+                        videoRefs.current[item.id] = el;
+                      }}
+                      controls
+                      autoPlay
+                      playsInline
+                      preload="auto"
+                      loop={enBucle}
+                      poster={item.poster}
+                      onPlay={() => pausarOtros(item.id)}
+                      className="w-full h-full object-contain bg-[#141715]"
+                    >
+                      <source src={item.src} type="video/mp4" />
+                      Tu navegador no soporta la reproducción de vídeo HTML5.
+                    </video>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        pausarOtros(item.id);
+                        setVideoActivoId(item.id);
+                      }}
+                      className="group relative w-full h-full flex items-center justify-center cursor-pointer"
+                      aria-label={`Reproducir ${item.titulo}`}
+                    >
+                      <img
+                        src={item.poster}
+                        alt={item.titulo}
+                        loading="lazy"
+                        decoding="async"
+                        className={`w-full h-full object-contain bg-[#141715] transition-transform duration-300 group-hover:scale-[1.02] ${
+                          item.tipo === 'retrato' ? 'object-top' : 'object-center'
+                        }`}
+                      />
+                      <span className="absolute inset-0 bg-[#141715]/25 group-hover:bg-[#141715]/10 transition-colors flex flex-col items-center justify-center gap-2">
+                        <span className="w-14 h-14 rounded-full bg-[#0F5F63]/95 group-hover:bg-[#0A4346] text-[#F7F4EE] flex items-center justify-center shadow-xl transition-transform group-hover:scale-105 border border-white/25">
+                          <Play className="w-6 h-6 fill-current ml-0.5" />
+                        </span>
+                        <span className="px-2.5 py-0.5 rounded-full bg-[#1F2421]/80 text-[#F7F4EE] text-[11px] font-semibold">
+                          Pulsa para reproducir
+                        </span>
+                      </span>
+                    </button>
+                  )}
 
                   {/* Top-left type badge */}
                   <span className="absolute top-3 left-3 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-sm bg-[#1F2421]/85 text-[#F7F4EE] text-xs font-medium pointer-events-none border border-white/10">

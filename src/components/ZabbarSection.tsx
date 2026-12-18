@@ -401,8 +401,9 @@ export function ZabbarSection({
             <div className="bg-black flex-1 flex items-center justify-center">
               <video
                 src={VIDEO_APELLIDO_ZAVARO.src}
+                poster="./images/familia/07_constantinopla_1905.png"
                 controls
-                preload="metadata"
+                preload="none"
                 playsInline
                 className="w-full aspect-video object-contain bg-black"
               >

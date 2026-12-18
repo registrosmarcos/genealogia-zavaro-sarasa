@@ -1334,7 +1334,7 @@ export const HITOS_TRAVESIA: HitoTravesia[] = [
         pie: 'Familia Sarasa en el balcón de Casa Custodio, Ascara.',
       },
       {
-        src: './images/familia/06_casa_escartin_santa_cilia_calle_mayor_12.png',
+        src: './images/familia/06_casa_escartin_santa_cilia_calle_mayor_12.jpg',
         pie: 'Casa Escartín en Calle Mayor 12, Santa Cilia de Jaca (Huesca).',
       },
     ],
@@ -1725,7 +1725,7 @@ export const GALERIA: ElementoGaleria[] = [
   },
   {
     id: 'gal-06',
-    src: './images/familia/06_casa_escartin_santa_cilia_calle_mayor_12.png',
+    src: './images/familia/06_casa_escartin_santa_cilia_calle_mayor_12.jpg',
     titulo: 'Casa Escartín — Calle Mayor 12, Santa Cilia',
     pie: 'Casa solar amarilla en la esquina de Calle Mayor y Calle del Viento, transmitida desde el siglo XVIII entre Pueyo, Ascaso, Garós y Bandrés.',
     anio: 'Actualidad',

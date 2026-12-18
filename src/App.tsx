@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { Suspense, lazy, useEffect, useState } from 'react';
 import {
   Menu,
   X,
@@ -22,21 +22,48 @@ import { obtenerAudioDeRama } from './data/audioteca';
 import type { DestinoSeccion } from './data/relatosArticulados';
 import { NavegacionContext } from './context/NavegacionContext';
 import { PortadaSection } from './components/PortadaSection';
-import { ArbolSection } from './components/ArbolSection';
-import { TravesiasSection } from './components/TravesiasSection';
-import { ContextoHistoricoSection } from './components/ContextoHistoricoSection';
-import { LineaTiempoParalela } from './components/LineaTiempoParalela';
-import { ZabbarSection } from './components/ZabbarSection';
-import { MemoriaColorSection } from './components/MemoriaColorSection';
-import { CobrandoVidaSection } from './components/CobrandoVidaSection';
-import { AudiotecaSection } from './components/AudiotecaSection';
-import { GaleriaSection } from './components/GaleriaSection';
 import { PersonaModal } from './components/PersonaModal';
 import { LightboxModal } from './components/LightboxModal';
 import type { LightboxItem } from './components/LightboxModal';
 import { EmblemaFamiliar } from './components/EmblemaFamiliar';
 import { BuscadorGlobalModal } from './components/BuscadorGlobalModal';
 import { ReproductorAudioGlobal } from './components/ReproductorAudioGlobal';
+
+const ArbolSection = lazy(() =>
+  import('./components/ArbolSection').then((m) => ({ default: m.ArbolSection }))
+);
+const TravesiasSection = lazy(() =>
+  import('./components/TravesiasSection').then((m) => ({ default: m.TravesiasSection }))
+);
+const ContextoHistoricoSection = lazy(() =>
+  import('./components/ContextoHistoricoSection').then((m) => ({
+    default: m.ContextoHistoricoSection,
+  }))
+);
+const LineaTiempoParalela = lazy(() =>
+  import('./components/LineaTiempoParalela').then((m) => ({
+    default: m.LineaTiempoParalela,
+  }))
+);
+const ZabbarSection = lazy(() =>
+  import('./components/ZabbarSection').then((m) => ({ default: m.ZabbarSection }))
+);
+const MemoriaColorSection = lazy(() =>
+  import('./components/MemoriaColorSection').then((m) => ({
+    default: m.MemoriaColorSection,
+  }))
+);
+const CobrandoVidaSection = lazy(() =>
+  import('./components/CobrandoVidaSection').then((m) => ({
+    default: m.CobrandoVidaSection,
+  }))
+);
+const AudiotecaSection = lazy(() =>
+  import('./components/AudiotecaSection').then((m) => ({ default: m.AudiotecaSection }))
+);
+const GaleriaSection = lazy(() =>
+  import('./components/GaleriaSection').then((m) => ({ default: m.GaleriaSection }))
+);
 
 type SectionId = DestinoSeccion;
 
@@ -389,6 +416,13 @@ export default function App() {
 
       {/* Main Content */}
       <main className="flex-1">
+        <Suspense
+          fallback={
+            <div className="max-w-6xl mx-auto px-4 py-20 text-center text-sm font-mono uppercase tracking-[0.18em] text-[#8C7355]">
+              Cargando sección del archivo…
+            </div>
+          }
+        >
         {seccion === 'portada' && (
           <PortadaSection
             onNavigateSection={(dest, ramaFiltro) => irASeccion(dest, ramaFiltro)}
@@ -477,6 +511,7 @@ export default function App() {
             onGoToColor={() => irASeccion('color')}
           />
         )}
+        </Suspense>
       </main>
 
       {/* Editorial Footer */}

@@ -282,7 +282,7 @@ export const CAPITULOS_CONTEXTO: CapituloContextoHistorico[] = [
         lugar: 'Ascara, Huesca, Aragón',
       },
       {
-        src: './images/familia/06_casa_escartin_santa_cilia_calle_mayor_12.png',
+        src: './images/familia/06_casa_escartin_santa_cilia_calle_mayor_12.jpg',
         titulo: 'Casa Escartín en Santa Cilia de Jaca',
         pie: 'Casa solar de los Pueyo, Ascaso y Garós en Calle Mayor 12, Santa Cilia de Jaca.',
         lugar: 'Santa Cilia de Jaca, Aragón',

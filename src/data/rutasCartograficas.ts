@@ -306,7 +306,7 @@ export const PUERTOS_CARTOGRAFICOS: PuertoCartografico[] = [
         pie: 'Dintel de piedra fechado en 1881 en Casa Custodio.',
       },
       {
-        src: './images/familia/06_casa_escartin_santa_cilia_calle_mayor_12.png',
+        src: './images/familia/06_casa_escartin_santa_cilia_calle_mayor_12.jpg',
         pie: 'Casa Escartín en Calle Mayor 12, Santa Cilia de Jaca.',
       },
     ],
