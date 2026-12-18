@@ -9,6 +9,9 @@ import {
   ChevronLeft,
   ChevronRight,
   User,
+  Headphones,
+  Play,
+  Pause,
 } from 'lucide-react';
 import {
   HITOS_TRAVESIA,
@@ -17,12 +20,17 @@ import {
   PERSONAS,
 } from '../data/genealogia';
 import type { Persona, RamaId } from '../data/genealogia';
+import { AUDIOS_FAMILIA, obtenerAudioDeRama } from '../data/audioteca';
+import type { EpisodioAudio } from '../data/audioteca';
 import { TEXTOS_SECCIONES } from '../data/relatosArticulados';
 import type { LightboxItem } from './LightboxModal';
 
 interface TravesiasSectionProps {
   onOpenLightbox: (items: LightboxItem[], startIndex: number) => void;
   onSelectPersona?: (persona: Persona) => void;
+  audioActivo?: EpisodioAudio | null;
+  reproduciendoAudio?: boolean;
+  onPlayAudio?: (audio: EpisodioAudio) => void;
 }
 
 const NODOS_MAPA = [
@@ -86,6 +94,9 @@ const NODOS_MAPA = [
 export function TravesiasSection({
   onOpenLightbox,
   onSelectPersona,
+  audioActivo,
+  reproduciendoAudio,
+  onPlayAudio,
 }: TravesiasSectionProps) {
   const [filtroRama, setFiltroRama] = useState<RamaId | 'todas'>('todas');
   const [nodoActivo, setNodoActivo] = useState<string>('mar-del-plata-convergencia');
@@ -417,6 +428,43 @@ export function TravesiasSection({
         ))}
       </div>
 
+      {/* Contextual branch audio bar */}
+      {onPlayAudio && (
+        <div className="archivo-card rounded-lg px-4 py-3 bg-[#FCFBF8] flex flex-wrap items-center gap-2">
+          <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[#8A6724] font-semibold mr-1">
+            <Headphones className="w-3.5 h-3.5 text-[#0F5F63]" />
+            Audios por rama:
+          </span>
+          {AUDIOS_FAMILIA.filter((a) => a.rama !== 'general').map((ep) => {
+            const sonando = audioActivo?.id === ep.id && reproduciendoAudio;
+            const resaltado = filtroRama === ep.rama;
+            return (
+              <button
+                key={ep.id}
+                type="button"
+                onClick={() => onPlayAudio(ep)}
+                className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
+                  sonando
+                    ? 'bg-[#0F5F63] text-[#F7F4EE] border-[#0F5F63]'
+                    : resaltado
+                      ? 'bg-[#0F5F63]/12 text-[#0F5F63] border-[#0F5F63]'
+                      : 'bg-[#FAF7F0] text-[#1F2421]/85 border-[#D8CFC2] hover:border-[#0F5F63] hover:text-[#0F5F63]'
+                }`}
+                title={`${ep.titulo} (${ep.duracion})`}
+              >
+                {sonando ? (
+                  <Pause className="w-3 h-3 fill-current" />
+                ) : (
+                  <Play className="w-3 h-3 fill-current" />
+                )}
+                <span>{ep.etiquetaRama}</span>
+                <span className="font-mono text-[10px] opacity-75">{ep.duracion}</span>
+              </button>
+            );
+          })}
+        </div>
+      )}
+
       {/* Chronological Timeline of Places & Ancestral Houses */}
       <div className="relative space-y-8 before:hidden md:before:block before:absolute before:left-5 before:top-4 before:bottom-4 before:w-px before:bg-[#D8CFC2]">
         {hitosFiltrados.map((hito) => {
@@ -448,6 +496,31 @@ export function TravesiasSection({
                     <span className="text-[#8C7355]">{hito.periodo}</span>
                     <span className="text-[#1F2421]/50">· {hito.coordenadasTexto}</span>
                   </div>
+                  {onPlayAudio &&
+                    hito.rama !== 'convergencia' &&
+                    (() => {
+                      const ep = obtenerAudioDeRama(hito.rama);
+                      const on = audioActivo?.id === ep.id && reproduciendoAudio;
+                      return (
+                        <button
+                          type="button"
+                          onClick={() => onPlayAudio(ep)}
+                          className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
+                            on
+                              ? 'bg-[#0F5F63] text-[#F7F4EE] border-[#0F5F63]'
+                              : 'bg-[#FAF7F0] text-[#0F5F63] border-[#0F5F63]/30 hover:bg-[#0F5F63] hover:text-[#F7F4EE]'
+                          }`}
+                          title={`Escuchar ${ep.titulo} (${ep.duracion})`}
+                        >
+                          {on ? (
+                            <Pause className="w-3 h-3 fill-current" />
+                          ) : (
+                            <Play className="w-3 h-3 fill-current" />
+                          )}
+                          <span>{on ? 'Pausar audio' : `Audio · ${ep.etiquetaRama}`}</span>
+                        </button>
+                      );
+                    })()}
                 </div>
 
                 <div>

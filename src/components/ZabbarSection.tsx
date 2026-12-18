@@ -18,9 +18,14 @@ import {
   ScrollText,
   Film,
   Compass,
+  Headphones,
+  Play,
+  Pause,
 } from 'lucide-react';
 import { ARTICULO_ZABBAR, PERSONAS } from '../data/genealogia';
 import type { Persona } from '../data/genealogia';
+import { obtenerAudioDeRama } from '../data/audioteca';
+import type { EpisodioAudio } from '../data/audioteca';
 import {
   INFOGRAFIA_LINEA_TIEMPO_ZAVARO,
   VIDEO_APELLIDO_ZAVARO,
@@ -43,6 +48,9 @@ import type { LightboxItem } from './LightboxModal';
 interface ZabbarSectionProps {
   onOpenLightbox: (items: LightboxItem[], startIndex: number) => void;
   onSelectPersona: (persona: Persona) => void;
+  audioActivo?: EpisodioAudio | null;
+  reproduciendoAudio?: boolean;
+  onPlayAudio?: (audio: EpisodioAudio) => void;
 }
 
 const FIGURA_KENNICOTT: LightboxItem = {
@@ -159,7 +167,13 @@ function ManuscritoDesplegable({
 export function ZabbarSection({
   onOpenLightbox,
   onSelectPersona,
+  audioActivo,
+  reproduciendoAudio,
+  onPlayAudio,
 }: ZabbarSectionProps) {
+  const audioSefarad = obtenerAudioDeRama('sefarad');
+  const audioSefaradSonando =
+    audioActivo?.id === audioSefarad.id && Boolean(reproduciendoAudio);
   const [textoGrande, setTextoGrande] = useState(false);
   const [copiado, setCopiado] = useState(false);
   const [progreso, setProgreso] = useState(0);
@@ -286,7 +300,32 @@ export function ZabbarSection({
                   #{kw}
                 </span>
               ))}
-              <div className="flex items-center gap-2 sm:ml-auto pt-2 sm:pt-0">
+              <div className="flex flex-wrap items-center gap-2 sm:ml-auto pt-2 sm:pt-0">
+                {onPlayAudio && (
+                  <button
+                    type="button"
+                    onClick={() => onPlayAudio(audioSefarad)}
+                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border text-xs font-semibold transition-colors cursor-pointer ${
+                      audioSefaradSonando
+                        ? 'bg-[#0F5F63] text-[#F7F4EE] border-[#0F5F63]'
+                        : 'bg-[#FCFBF8] text-[#0F5F63] border-[#0F5F63]/40 hover:bg-[#0F5F63] hover:text-[#F7F4EE]'
+                    }`}
+                    title={`${audioSefarad.titulo} (${audioSefarad.duracion})`}
+                  >
+                    {audioSefaradSonando ? (
+                      <>
+                        <Pause className="w-3.5 h-3.5 fill-current" />
+                        <span>Pausar audio Sefarad</span>
+                      </>
+                    ) : (
+                      <>
+                        <Headphones className="w-3.5 h-3.5" />
+                        <Play className="w-3 h-3 fill-current" />
+                        <span>Audio rama Sefarad ({audioSefarad.duracion})</span>
+                      </>
+                    )}
+                  </button>
+                )}
                 <button
                   type="button"
                   onClick={() => setTextoGrande((v) => !v)}

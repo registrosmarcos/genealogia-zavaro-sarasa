@@ -17,6 +17,8 @@ import {
   Palette,
   Sparkles,
   Compass,
+  Play,
+  Pause,
 } from 'lucide-react';
 import type { Persona } from '../data/genealogia';
 import {
@@ -26,6 +28,8 @@ import {
   VIDEOS_COBRANDO_VIDA,
   HITOS_TRAVESIA,
 } from '../data/genealogia';
+import { obtenerAudioDeRama } from '../data/audioteca';
+import type { EpisodioAudio } from '../data/audioteca';
 import { obtenerParentescoLegible } from '../data/relatosArticulados';
 import { MonogramaPersona } from './MonogramaPersona';
 import type { LightboxItem } from './LightboxModal';
@@ -41,6 +45,9 @@ interface PersonaModalProps {
   onGoToColor?: () => void;
   onGoToVida?: () => void;
   onGoToTravesias?: () => void;
+  audioActivo?: EpisodioAudio | null;
+  reproduciendoAudio?: boolean;
+  onPlayAudio?: (audio: EpisodioAudio) => void;
 }
 
 export function PersonaModal({
@@ -54,9 +61,15 @@ export function PersonaModal({
   onGoToColor,
   onGoToVida,
   onGoToTravesias,
+  audioActivo,
+  reproduciendoAudio,
+  onPlayAudio,
 }: PersonaModalProps) {
   const [copiado, setCopiado] = useState(false);
   const ramaInfo = RAMAS.find((r) => r.id === persona.rama);
+  const audioRama = obtenerAudioDeRama(persona.rama);
+  const audioRamaSonando =
+    audioActivo?.id === audioRama.id && Boolean(reproduciendoAudio);
   const parentescoInfo = obtenerParentescoLegible(persona.generacion);
 
   const indiceActual = PERSONAS.findIndex((p) => p.id === persona.id);
@@ -155,6 +168,29 @@ export function PersonaModal({
               <span className="px-2.5 py-0.5 rounded-full bg-[#0F5F63]/10 text-[#0F5F63] border border-[#0F5F63]/20">
                 {ramaInfo?.nombre}
               </span>
+              {onPlayAudio && (
+                <button
+                  type="button"
+                  onClick={() => onPlayAudio(audioRama)}
+                  className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full border text-[11px] font-semibold transition-colors cursor-pointer ${
+                    audioRamaSonando
+                      ? 'bg-[#0F5F63] text-[#F7F4EE] border-[#0F5F63]'
+                      : 'bg-[#FCFBF8] text-[#0F5F63] border-[#0F5F63]/35 hover:bg-[#0F5F63] hover:text-[#F7F4EE]'
+                  }`}
+                  title={`Escuchar ${audioRama.titulo} (${audioRama.duracion})`}
+                >
+                  {audioRamaSonando ? (
+                    <Pause className="w-3 h-3 fill-current" />
+                  ) : (
+                    <Play className="w-3 h-3 fill-current" />
+                  )}
+                  <span>
+                    {audioRamaSonando
+                      ? 'Pausar audio'
+                      : `Audio rama (${audioRama.duracion})`}
+                  </span>
+                </button>
+              )}
               <span className="text-[#8A6724] font-semibold">
                 {parentescoInfo.romano} · {parentescoInfo.parentesco}
               </span>

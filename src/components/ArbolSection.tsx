@@ -18,7 +18,7 @@ import {
 } from 'lucide-react';
 import { PERSONAS, RAMAS } from '../data/genealogia';
 import type { Persona, RamaId } from '../data/genealogia';
-import { obtenerAudioDeRama } from '../data/audioteca';
+import { AUDIOS_FAMILIA, obtenerAudioDeRama } from '../data/audioteca';
 import type { EpisodioAudio } from '../data/audioteca';
 import { INFOGRAFIA_GENEALOGIA } from '../data/notebooklmMedia';
 import {
@@ -413,6 +413,37 @@ export function ArbolSection({
             </button>
           </div>
         </div>
+
+        {/* Direct audio shortcuts for all 5 branches */}
+        <div className="pt-2.5 border-t border-[#EFEAE0] flex flex-wrap items-center gap-1.5">
+          <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#8C7355] font-semibold mr-1">
+            Audios de las 5 ramas:
+          </span>
+          {AUDIOS_FAMILIA.filter((a) => a.rama !== 'general').map((ep) => {
+            const sonando = audioActivo?.id === ep.id && reproduciendoAudio;
+            return (
+              <button
+                key={ep.id}
+                type="button"
+                onClick={() => onPlayAudio(ep)}
+                className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
+                  sonando
+                    ? 'bg-[#0F5F63] text-[#F7F4EE] border-[#0F5F63]'
+                    : 'bg-[#FAF7F0] text-[#1F2421]/85 border-[#D8CFC2] hover:border-[#0F5F63] hover:text-[#0F5F63]'
+                }`}
+                title={`${ep.titulo} (${ep.duracion})`}
+              >
+                {sonando ? (
+                  <Pause className="w-3 h-3 fill-current" />
+                ) : (
+                  <Play className="w-3 h-3 fill-current" />
+                )}
+                <span>{ep.etiquetaRama}</span>
+                <span className="font-mono text-[10px] opacity-75">{ep.duracion}</span>
+              </button>
+            );
+          })}
+        </div>
       </div>
 
       {/* VISTA DIAGRAMA DE LINAJE INTERACTIVO */}
@@ -438,30 +469,117 @@ export function ArbolSection({
             </p>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
               <div className="p-3 rounded-lg bg-[#F3EFE6] border border-[#D8CFC2] space-y-2">
-                <p className="text-[11px] uppercase tracking-wider font-bold text-[#0F5F63]">
-                  Sefarad / Constantinopla
-                </p>
+                <div className="flex items-center justify-between gap-2">
+                  <p className="text-[11px] uppercase tracking-wider font-bold text-[#0F5F63]">
+                    Sefarad / Constantinopla
+                  </p>
+                  {(() => {
+                    const ep = obtenerAudioDeRama('sefarad');
+                    const on = audioActivo?.id === ep.id && reproduciendoAudio;
+                    return (
+                      <button
+                        type="button"
+                        onClick={() => onPlayAudio(ep)}
+                        className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold border cursor-pointer transition-colors ${
+                          on
+                            ? 'bg-[#0F5F63] text-[#F7F4EE] border-[#0F5F63]'
+                            : 'bg-[#FCFBF8] text-[#0F5F63] border-[#0F5F63]/30 hover:bg-[#0F5F63] hover:text-[#F7F4EE]'
+                        }`}
+                        title={ep.titulo}
+                      >
+                        {on ? <Pause className="w-2.5 h-2.5 fill-current" /> : <Play className="w-2.5 h-2.5 fill-current" />}
+                        Audio
+                      </button>
+                    );
+                  })()}
+                </div>
                 <NodoLinaje id="avraham-zavaro" onSelect={onSelectPersona} />
                 <NodoLinaje id="sinyoru-nahamias" onSelect={onSelectPersona} />
               </div>
               <div className="p-3 rounded-lg bg-[#F3EFE6] border border-[#D8CFC2] space-y-2">
-                <p className="text-[11px] uppercase tracking-wider font-bold text-[#3B596A]">
-                  Alemania (Remscheid / Hamburgo)
-                </p>
+                <div className="flex items-center justify-between gap-2">
+                  <p className="text-[11px] uppercase tracking-wider font-bold text-[#3B596A]">
+                    Alemania (Remscheid / Hamburgo)
+                  </p>
+                  {(() => {
+                    const ep = obtenerAudioDeRama('alemania');
+                    const on = audioActivo?.id === ep.id && reproduciendoAudio;
+                    return (
+                      <button
+                        type="button"
+                        onClick={() => onPlayAudio(ep)}
+                        className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold border cursor-pointer transition-colors ${
+                          on
+                            ? 'bg-[#0F5F63] text-[#F7F4EE] border-[#0F5F63]'
+                            : 'bg-[#FCFBF8] text-[#0F5F63] border-[#0F5F63]/30 hover:bg-[#0F5F63] hover:text-[#F7F4EE]'
+                        }`}
+                        title={ep.titulo}
+                      >
+                        {on ? <Pause className="w-2.5 h-2.5 fill-current" /> : <Play className="w-2.5 h-2.5 fill-current" />}
+                        Audio
+                      </button>
+                    );
+                  })()}
+                </div>
                 <NodoLinaje id="max-krusse" onSelect={onSelectPersona} />
                 <NodoLinaje id="johanna-aline-bocker" onSelect={onSelectPersona} />
               </div>
               <div className="p-3 rounded-lg bg-[#F3EFE6] border border-[#D8CFC2] space-y-2">
-                <p className="text-[11px] uppercase tracking-wider font-bold text-[#8C5A3C]">
-                  Aragón (Ascara / Santa Cilia)
-                </p>
+                <div className="flex items-center justify-between gap-2">
+                  <p className="text-[11px] uppercase tracking-wider font-bold text-[#8C5A3C]">
+                    Aragón (Ascara / Santa Cilia)
+                  </p>
+                  {(() => {
+                    const ep = obtenerAudioDeRama('aragon');
+                    const on = audioActivo?.id === ep.id && reproduciendoAudio;
+                    return (
+                      <button
+                        type="button"
+                        onClick={() => onPlayAudio(ep)}
+                        className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold border cursor-pointer transition-colors ${
+                          on
+                            ? 'bg-[#0F5F63] text-[#F7F4EE] border-[#0F5F63]'
+                            : 'bg-[#FCFBF8] text-[#0F5F63] border-[#0F5F63]/30 hover:bg-[#0F5F63] hover:text-[#F7F4EE]'
+                        }`}
+                        title={ep.titulo}
+                      >
+                        {on ? <Pause className="w-2.5 h-2.5 fill-current" /> : <Play className="w-2.5 h-2.5 fill-current" />}
+                        Audio
+                      </button>
+                    );
+                  })()}
+                </div>
                 <NodoLinaje id="antonio-gregorio-sarasa" onSelect={onSelectPersona} />
                 <NodoLinaje id="valentina-garos-sieso" onSelect={onSelectPersona} />
               </div>
               <div className="p-3 rounded-lg bg-[#F3EFE6] border border-[#D8CFC2] space-y-2">
-                <p className="text-[11px] uppercase tracking-wider font-bold text-[#6E5D4F]">
-                  Italia + Galicia
-                </p>
+                <div className="flex items-center justify-between gap-1.5 flex-wrap">
+                  <p className="text-[11px] uppercase tracking-wider font-bold text-[#6E5D4F]">
+                    Italia + Galicia
+                  </p>
+                  <div className="flex items-center gap-1">
+                    {(['italia', 'galicia'] as const).map((rid) => {
+                      const ep = obtenerAudioDeRama(rid);
+                      const on = audioActivo?.id === ep.id && reproduciendoAudio;
+                      return (
+                        <button
+                          key={rid}
+                          type="button"
+                          onClick={() => onPlayAudio(ep)}
+                          className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold border cursor-pointer transition-colors ${
+                            on
+                              ? 'bg-[#0F5F63] text-[#F7F4EE] border-[#0F5F63]'
+                              : 'bg-[#FCFBF8] text-[#0F5F63] border-[#0F5F63]/30 hover:bg-[#0F5F63] hover:text-[#F7F4EE]'
+                          }`}
+                          title={ep.titulo}
+                        >
+                          {on ? <Pause className="w-2.5 h-2.5 fill-current" /> : <Play className="w-2.5 h-2.5 fill-current" />}
+                          {rid === 'italia' ? 'Italia' : 'Galicia'}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
                 <NodoLinaje id="giuseppe-tiribelli" onSelect={onSelectPersona} />
                 <NodoLinaje id="josefa-sueyro" onSelect={onSelectPersona} />
               </div>
@@ -587,9 +705,36 @@ export function ArbolSection({
                   className="space-y-4 scroll-mt-24"
                 >
                   <div className="space-y-1">
-                    <div className="flex items-center gap-3">
+                    <div className="flex flex-wrap items-center gap-3">
                       <h2 className="font-serif text-2xl text-[#0F5F63]">{grupo.titulo}</h2>
-                      <div className="flex-1 h-px bg-[#D8CFC2]" />
+                      <div className="flex-1 h-px bg-[#D8CFC2] min-w-[2rem]" />
+                      {vista === 'rama' &&
+                        grupo.key !== 'convergencia' &&
+                        (() => {
+                          const ep = obtenerAudioDeRama(grupo.key as RamaId);
+                          const on = audioActivo?.id === ep.id && reproduciendoAudio;
+                          return (
+                            <button
+                              type="button"
+                              onClick={() => onPlayAudio(ep)}
+                              className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
+                                on
+                                  ? 'bg-[#0F5F63] text-[#F7F4EE] border-[#0F5F63]'
+                                  : 'bg-[#FCFBF8] text-[#0F5F63] border-[#0F5F63]/35 hover:bg-[#0F5F63] hover:text-[#F7F4EE]'
+                              }`}
+                              title={ep.titulo}
+                            >
+                              {on ? (
+                                <Pause className="w-3 h-3 fill-current" />
+                              ) : (
+                                <Play className="w-3 h-3 fill-current" />
+                              )}
+                              <span>
+                                {on ? 'Pausar audio' : `Audio de la rama (${ep.duracion})`}
+                              </span>
+                            </button>
+                          );
+                        })()}
                       <span className="text-xs font-semibold uppercase tracking-wider text-[#8C7355]">
                         {grupo.items.length} {grupo.items.length === 1 ? 'ficha' : 'fichas'}
                       </span>

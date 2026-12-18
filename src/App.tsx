@@ -323,6 +323,9 @@ export default function App() {
           <TravesiasSection
             onOpenLightbox={(items, idx) => setLightbox({ items, index: idx })}
             onSelectPersona={(p) => abrirPersona(p)}
+            audioActivo={audioActivo}
+            reproduciendoAudio={reproduciendoAudio}
+            onPlayAudio={activarAudio}
           />
         )}
         {seccion === 'contexto' && (
@@ -339,6 +342,9 @@ export default function App() {
           <ZabbarSection
             onOpenLightbox={(items, idx) => setLightbox({ items, index: idx })}
             onSelectPersona={(p) => abrirPersona(p)}
+            audioActivo={audioActivo}
+            reproduciendoAudio={reproduciendoAudio}
+            onPlayAudio={activarAudio}
           />
         )}
         {seccion === 'color' && (
@@ -503,6 +509,9 @@ export default function App() {
             cerrarPersona();
             irASeccion('travesias');
           }}
+          audioActivo={audioActivo}
+          reproduciendoAudio={reproduciendoAudio}
+          onPlayAudio={activarAudio}
         />
       )}
 
