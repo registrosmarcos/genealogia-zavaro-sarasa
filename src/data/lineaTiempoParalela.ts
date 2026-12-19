@@ -680,9 +680,9 @@ export const HITOS_PARALELOS: HitoParalelo[] = [
       region: 'Alemania / Argentina',
     },
     familia: {
-      titular: 'Herta Böcker escapa en el vapor Jamaïque',
+      titular: 'Herta Böcker emigra en el vapor Jamaïque',
       descripcion:
-        'Convertida al judaísmo a mediados de los años treinta, Johanna Herta Böcker (23 años) zarpa desde Hamburgo hacia Buenos Aires del 5 al 16 de enero de 1937, dejando atrás a sus padres en Essen.',
+        'Criada en Essen, residente desde los 15 años en Holanda y Bélgica y convertida al judaísmo a mediados de los años treinta, Johanna Herta Böcker (23 años) zarpa desde Hamburgo hacia Buenos Aires del 5 al 16 de enero de 1937.',
       lugar: 'Hamburgo → Buenos Aires',
       personasVinculadas: [
         { id: 'johanna-herta-bocker', nombre: 'Herta Böcker' },

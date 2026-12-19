@@ -103,5 +103,5 @@ export const VIDEO_APELLIDO_ZAVARO = {
   titulo: 'El viaje de 500 años del apellido Zavaro',
   subtitulo: 'Síntesis audiovisual · Historia del apellido',
   descripcion:
-    'Recorrido narrado en vídeo desde la raíz andalusí żabbàr (podador de viñas) y la judería medieval de Pedraza hasta el exilio sefardí de 1492, cuatro siglos en Constantinopla y el retorno contemporáneo.',
+    'Recorrido narrado en vídeo desde la hipótesis etimológica de la raíz andalusí żabbàr (podador de viñas) y la judería medieval de Pedraza hasta el exilio sefardí de 1492, cuatro siglos en Constantinopla y el retorno contemporáneo.',
 };

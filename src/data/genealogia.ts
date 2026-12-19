@@ -251,7 +251,7 @@ export const BARCOS_MIGRATORIOS: BarcoMigratorio[] = [
     pasajeros: ['Johanna Herta Böcker'],
     rama: 'alemania',
     descripcion:
-      'Tras criarse en Essen y vivir en Holanda y Bélgica, Herta Böcker se convirtió al judaísmo a mediados de la década de 1930 y zarpó desde Hamburgo hacia Buenos Aires en enero de 1937, escapando del ascenso nazi en Europa.',
+      'Tras criarse en Essen y vivir desde los 15 años en Holanda y Bélgica, Herta Böcker se convirtió al judaísmo a mediados de la década de 1930 y zarpó desde Hamburgo hacia Buenos Aires en enero de 1937 en el vapor Jamaïque.',
   },
   {
     id: 'yapeyu',
@@ -589,7 +589,7 @@ export const PERSONAS: Persona[] = [
     foto: './images/historicas/juderia_medieval_pedraza.jpg',
     esRetratoVertical: false,
     biografia:
-      'Estirpe sefardí cuyo apellido hereditario, adoptado en la Península Ibérica entre los siglos X y XII, proviene del término árabe y judeoárabe żabbàr («podador de viñas» / «vinatero», raíz hebrea זבר). Documentada en los protocolos de Juan Ferranz en la aljama de Pedraza (1422–1430) —con Yaco Zavaro, Orobella, Rabí Simanya, don Yuto Savaron, Çag, Levy y Abraham— y en Cuéllar (1488–1495). Tras la expulsión de 1492 y su paso por Portugal, arraigó durante cuatro siglos en Constantinopla (Balat, Hasköy y Ortaköy) conservando el judeoespañol hasta enlazar con Nisim Zavaro.',
+      'Estirpe sefardí cuyo apellido hereditario, adoptado en la Península Ibérica entre los siglos X y XII, plantea el estudio como hipótesis que proviene del término árabe y judeoárabe żabbàr («podador de viñas» / «vinatero», raíz hebrea זבר). Documentada en los protocolos de Juan Ferranz en la aljama de Pedraza (1422–1430) —con Yaco Zavaro, Orobella, Rabí Simanya, don Yuto Savaron, Çag, Levy y Abraham— y en Cuéllar (1488–1495). Tras la expulsión de 1492 y su paso por Portugal, arraigó durante cuatro siglos en Constantinopla (Balat, Hasköy y Ortaköy) conservando el judeoespañol hasta enlazar con Nisim Zavaro.',
     hijos: ['Nisim Zavaro'],
     lugaresClave: [
       'Pedraza (Calle de Mediavilla)',
@@ -910,7 +910,7 @@ export const PERSONAS: Persona[] = [
     religion: 'Católica',
     notaNumero: 25,
     biografia:
-      "Casado con Agata Gostoli el 26/6/1873 en Sant'Angelo in Vado; tuvieron ocho hijos. Fabricaba zapatos que sus hijos vendían en pueblos vecinos. Emigró a Mar del Plata el 17/6/1897, iniciando junto a las familias Valentini y Dini el histórico puente migratorio entre Sant'Angelo in Vado y Mar del Plata.",
+      "Casado con Agata Gostoli el 26/6/1873 en Sant'Angelo in Vado; tuvieron ocho hijos. Fabricaba zapatos que sus hijos vendían en pueblos vecinos. Emigró a Mar del Plata el 17/6/1897, siguiendo la cadena migratoria iniciada en 1886 por Antonio Valentini y María Zaccagni, y continuada once años después (1897) cuando su yerno Alberto Dini llamó a la familia de su esposa, María Tiribelli.",
     foto: './images/familia/21_retrato_figlio_di_felice_tiribelli.png',
     esRetratoVertical: true,
     padres: ['Leopoldo Tiribelli', 'Mariana Ridarelli'],
@@ -2447,7 +2447,7 @@ export const VIDEOS_COBRANDO_VIDA: VideoCobrandoVida[] = [
     src: './video/cobrando-vida/03_aserradero_tiribelli_hnos_vivo.mp4',
     poster: './images/familia/tiribelli_hnos_aserradero.jpg',
     titulo: 'Una mañana en el aserradero Tiribelli Hnos.',
-    subtitulo: 'Camión +U.T. 375 y patio de maderas',
+    subtitulo: 'Camión U.T. 375 y patio de maderas',
     descripcion:
       'Escena en movimiento inspirada en la fotografía histórica del aserradero Tiribelli Hnos. (Av. Independencia 2301, Mar del Plata), con sus operarios, pilas de tablones y vehículo de reparto.',
     epoca: 'Década de 1920–1930',

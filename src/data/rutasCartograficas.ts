@@ -681,7 +681,7 @@ export const RUTAS_CARTOGRAFICAS: RutaCartografica[] = [
     origenTexto: 'Essen / Remscheid → Hamburgo',
     destinoTexto: 'Buenos Aires → Tandil → Mar del Plata',
     resumen:
-      'Tras convertirse al judaísmo en los años treinta y ante la persecución nazi posterior a las Leyes de Núremberg, Herta Böcker zarpó desde Hamburgo en el Jamaïque rumbo a Buenos Aires.',
+      'Criada en Essen y tras vivir desde los 15 años en Holanda y Bélgica, Herta Böcker se convirtió al judaísmo a mediados de los años treinta y migró a la Argentina desde Hamburgo en enero de 1937 en el vapor Jamaïque.',
     puertosIds: [
       'puerto-remscheid',
       'puerto-hamburgo',
@@ -816,7 +816,7 @@ export const RUTAS_CARTOGRAFICAS: RutaCartografica[] = [
     origenTexto: "Sant'Angelo in Vado → Génova",
     destinoTexto: 'Buenos Aires → Mar del Plata',
     resumen:
-      'Llamados por las cartas de su yerno Alberto Dini, Félix Tiribelli cruzó en junio de 1897 y Águeda Gostoli con sus hijos menores en diciembre, abriendo el puente vadese hacia Mar del Plata.',
+      'Siguiendo la cadena iniciada en 1886 por Antonio Valentini y María Zaccagni, once años después (1897) Alberto Dini llamó a la familia de su esposa María Tiribelli: Félix cruzó en junio y Águeda Gostoli con sus hijos menores en diciembre.',
     puertosIds: ['puerto-sant-angelo', 'puerto-buenos-aires', 'puerto-mar-del-plata'],
     tramos: [
       {

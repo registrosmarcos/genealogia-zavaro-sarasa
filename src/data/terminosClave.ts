@@ -21,14 +21,14 @@ export const TERMINOS_CLAVE: TerminoClave[] = [
     id: 'persona-roberto-zavaro',
     patrones: ['Roberto Zavaro'],
     destino: { tipo: 'persona', personaId: 'roberto-zavaro' },
-    descripcion: 'Abrir ficha biográfica de Roberto Zavaro (1905–1973)',
+    descripcion: 'Abrir ficha biográfica de Roberto Zavaro (1899–1973)',
     seccionDestino: 'arbol',
   },
   {
     id: 'persona-herta-bocker',
     patrones: ['Johanna Herta Böcker', 'Herta Böcker'],
     destino: { tipo: 'persona', personaId: 'johanna-herta-bocker' },
-    descripcion: 'Abrir ficha biográfica de Johanna Herta Böcker (1910–1986)',
+    descripcion: 'Abrir ficha biográfica de Johanna Herta Böcker (1913–1986)',
     seccionDestino: 'arbol',
   },
   {

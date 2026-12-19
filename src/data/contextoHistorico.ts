@@ -82,7 +82,7 @@ export const TABLA_COMPARATIVA_MIGRACIONES: FilaComparativaMigracion[] = [
     detonante:
       'Desequilibrio agrario-artesanal italiano y atracción por el progreso marplatense.',
     mecanismoTravesia:
-      'Cadena migratoria familiar abierta por los Valentini y el cuñado Alberto Dini (junio y diciembre de 1897).',
+      'Cadena migratoria iniciada por Antonio Valentini y María Zaccagni en 1886; once años después (1897), Alberto Dini llamó a la familia de su esposa María Tiribelli (junio y diciembre).',
     insercionDestino:
       'Fundadores de la industria maderera Tiribelli Hnos. (1905), clave en el auge edilicio.',
   },
@@ -128,7 +128,7 @@ export const TABLA_COMPARATIVA_MIGRACIONES: FilaComparativaMigracion[] = [
     contextoOrigen:
       'Cuenca metalúrgica del Bergisches Land (herreros desde 1627), puerto hanseático y polo industrial del Ruhr.',
     detonante:
-      '1937: persecución nazi tras la conversión de Herta al judaísmo. 1951: devastación de Essen y posguerra.',
+      '1937: migración de Herta Böcker a la Argentina tras su conversión al judaísmo. 1951: devastación de Essen y posguerra.',
     mecanismoTravesia:
       '1937: vapor Jamaïque (Chargeurs Réunis, Hamburgo). 1951: buque de inmigrantes Yapeyú (FANU).',
     insercionDestino:
@@ -196,12 +196,12 @@ export const CAPITULOS_CONTEXTO: CapituloContextoHistorico[] = [
           {
             titulo: 'El origen de la red (1886)',
             texto:
-              "La cadena se abrió con la llegada a Mar del Plata del boticario marchigiano Antonio Valentini (de Belforte all'Isauro) y su esposa María Zaccagni, atraídos por las perspectivas de progreso profesional y afinidad liberal.",
+              "La cadena se abrió en 1886 con la llegada a Mar del Plata del boticario marchigiano Antonio Valentini (de Belforte all'Isauro) y su esposa María Zaccagni, atraídos por las perspectivas de progreso profesional y afinidad liberal.",
           },
           {
-            titulo: 'El eslabón directo de los Tiribelli',
+            titulo: 'El eslabón directo de los Tiribelli (1897)',
             texto:
-              'Tras ellos llegó Alberto Dini —amigo de Valentini y casado con María Tiribelli—; al comprobar la pujanza de la ciudad, escribió a sus suegros y cuñados relatando que Mar del Plata era un lugar próspero, lo que decidió la partida de toda la familia Tiribelli.',
+              'Once años después (1897), Alberto Dini —amigo de Valentini y casado con María Tiribelli—, al comprobar la pujanza de la ciudad, escribió a la familia de su esposa relatando que Mar del Plata era un lugar próspero, lo que decidió la partida de los Tiribelli.',
           },
           {
             titulo: 'Viaje escalonado y efecto multiplicador (1897)',
@@ -404,9 +404,9 @@ export const CAPITULOS_CONTEXTO: CapituloContextoHistorico[] = [
         ],
         puntos: [
           {
-            titulo: 'La huida del nazismo (enero de 1937)',
+            titulo: 'La migración de Herta Böcker en el vapor Jamaïque (enero de 1937)',
             texto:
-              'Johanna Herta Böcker (nacida en Düsseldorf en 1913 y criada en Essen) vivió desde los quince años en Holanda y Bélgica y se convirtió al judaísmo a mediados de la década de 1930. Tras la llegada de Hitler al poder (1933) y la promulgación de las Leyes de Núremberg (1935), la vida de los judíos y conversos en Alemania se volvió rápidamente inviable por la exclusión civil, la persecución política y las crecientes trabas fiscales a la emigración. Antes del cierre casi total de las fronteras argentinas a los refugiados europeos (Circular 11 de julio de 1938), Herta logró embarcar en Hamburgo entre el 5 y el 16 de enero de 1937 en el vapor francés Jamaïque, de la Compagnie Maritime des Chargeurs Réunis, rumbo a Buenos Aires.',
+              'Johanna Herta Böcker (nacida en Düsseldorf en 1913 y criada en Essen) vivió desde los quince años en Holanda y Bélgica, se convirtió al judaísmo a mediados de la década de 1930 y migró a la Argentina embarcando en Hamburgo entre el 5 y el 16 de enero de 1937 en el vapor francés Jamaïque, de la Compagnie Maritime des Chargeurs Réunis, rumbo a Buenos Aires. Su viaje se produjo en el contexto histórico de la Europa de los años treinta —tras la llegada de Hitler al poder (1933) y las Leyes de Núremberg (1935)— y antes del endurecimiento migratorio argentino de la Circular 11 (julio de 1938).',
           },
           {
             titulo: 'La posguerra y la reunificación familiar (julio de 1951)',

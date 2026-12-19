@@ -548,7 +548,7 @@ export function ZabbarSection({
                 <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#1F2421] mt-1">
                   Origen etimológico: Zabbar{' '}
                   <span className="text-[#0F5F63] italic" dir="rtl">
-                    (זَبَّار)
+                    (زبّار)
                   </span>
                 </h2>
               </div>
@@ -557,7 +557,8 @@ export function ZabbarSection({
                 <p>
                   Zavaro no es una transliteración directa del hebreo bíblico, sino un
                   apellido hereditario adoptado en Sefarad con el alfabeto castellano entre
-                  los siglos X y XII. Su raíz remite al término árabe andalusí y judeoárabe{' '}
+                  los siglos X y XII. El estudio plantea como hipótesis que proviene del
+                  término árabe andalusí y judeoárabe{' '}
                   <strong className="text-[#0F5F63]">żabbàr / zabbār</strong> (زبّار), que
                   designa el oficio de <strong>podador de viñas y vinatero</strong>, ligado a
                   la viticultura comunitaria y a la elaboración de vino <em>kosher</em> para

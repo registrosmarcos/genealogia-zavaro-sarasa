@@ -72,7 +72,7 @@ export interface FuenteBibliograficaDestacada {
 }
 
 export const SUMARIO_CAPITULOS: CapituloSumario[] = [
-  { id: 'cap-etimologia', codigo: 'CAP. I', titulo: 'I. Etimología (זَبَّار)' },
+  { id: 'cap-etimologia', codigo: 'CAP. I', titulo: 'I. Etimología (زبّار)' },
   { id: 'cap-cataluna', codigo: 'CAP. II', titulo: 'II. Cataluña (s. XIII–XV)' },
   { id: 'cap-pedraza', codigo: 'CAP. III', titulo: 'III. Pedraza y Cuéllar' },
   { id: 'cap-exilio', codigo: 'CAP. IV', titulo: 'IV. Exilio de 1492' },
@@ -96,8 +96,8 @@ export const HIPOTESIS_FILOLOGICAS: HipotesisFilologica[] = [
   {
     id: 'hip-zabbar',
     validada: true,
-    etiquetaEstado: 'HIPÓTESIS CENTRAL VALIDADA',
-    termino: 'זَبَّار · żabbàr / zabbār',
+    etiquetaEstado: 'HIPÓTESIS PRINCIPAL DEL ESTUDIO',
+    termino: 'زبّار · żabbàr / zabbār',
     lengua: 'Árabe andalusí y judeoárabe (raíz hebrea זבר · Z-B-R)',
     acepcion: '«Podador de viñas» y «vinatero» (viticultura y elaboración de vino kosher).',
     explicacion:
@@ -208,7 +208,7 @@ export const RABI_SIMANYA_SPOTLIGHT = {
   etiquetas: 'Proceso Arias Dávila (1488–1489) · Exilio 1492',
   titulo: 'Rabí Simanya (Rabí Samaya / Symanya Savaron) y sus hermanos',
   descripcion:
-    'Hijo de Yaco Zavaro y Orobella, propietario de un telar, uno de los rabinos de la aljama de Pedraza junto a Çag de Aza (1422–1432) y mayordomo de García de Herrera, señor de la villa. Hacia 1488 residía en Cuéllar y declaró como testigo en el proceso inquisitorial contra los Arias Dávila. Al llegar el Decreto de 1492 —con unos 80 años— partió al exilio dejando contratos y deudas traspasados a su hermano bautizado Fernán Gómez de la Cueva, quien reclamó judicialmente en 1493–1495 casas vendidas en la judería segoviana junto a la mención de un tercer hermano, Rabí Simón.',
+    'Hijo de Yaco Zavaro y Orobella, propietario de un telar, uno de los rabinos de la aljama de Pedraza junto a Çag de Aza (1422–1432) y mayordomo de García de Herrera, señor de la villa. Hacia 1488 residía en Cuéllar y declaró como testigo en el proceso inquisitorial contra los Arias Dávila. Al llegar el Decreto de 1492 —con unos 80 años— partió al exilio dejando contratos y deudas traspasados a su hermano bautizado Fernán Gómez de la Cueva, quien reclamó judicialmente en 1493–1495 casas vendidas en la judería segoviana en un pleito que menciona a «un hermano suyo, llamado rabí Simón» (posible variante fonética o gráfica del propio Simanya/Simuel según el estudio).',
 };
 
 export const ITINERARIO_DIASPORA: EtapaDiaspora[] = [

@@ -54,7 +54,7 @@ export const AUDIOS_FAMILIA: EpisodioAudio[] = [
     titulo: 'De Remscheid a Mar del Plata',
     subtitulo: 'Rama Alemania · Böcker – Kruße – Engels – Reimers',
     descripcion:
-      'Once generaciones desde Luther Böcker (1627) y la herrería de cabrestantes Carl & Gustav Böcker (1848) hasta la huida del nazismo de Herta Böcker en el Jamaïque (1937) y el reencuentro de sus padres en el Yapeyú (1951).',
+      'Once generaciones desde Luther Böcker (1627) y la herrería de cabrestantes Carl & Gustav Böcker (1848) hasta la migración de Herta Böcker a la Argentina en el Jamaïque (enero de 1937) y el reencuentro de sus padres en el Yapeyú (1951).',
     duracion: '04:53',
     rama: 'alemania',
     etiquetaRama: 'Alemania',
