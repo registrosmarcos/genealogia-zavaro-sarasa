@@ -11,6 +11,7 @@ import {
   ChevronLeft,
   ChevronRight,
   Play,
+  Loader2,
 } from 'lucide-react';
 import { VIDEOS_COBRANDO_VIDA, PERSONAS, RAMAS } from '../data/genealogia';
 import type { Persona, RamaId, VideoCobrandoVida } from '../data/genealogia';
@@ -29,6 +30,7 @@ export function CobrandoVidaSection({
   const [filtroRama, setFiltroRama] = useState<'todas' | RamaId>('todas');
   const [enBucle, setEnBucle] = useState(true);
   const [videoActivoId, setVideoActivoId] = useState<string | null>(null);
+  const [cargandoVideoId, setCargandoVideoId] = useState<string | null>(null);
   const [videoModal, setVideoModal] = useState<VideoCobrandoVida | null>(null);
   const videoRefs = useRef<Record<string, HTMLVideoElement | null>>({});
 
@@ -262,27 +264,46 @@ export function CobrandoVidaSection({
                   }`}
                 >
                   {videoActivoId === item.id ? (
-                    <video
-                      ref={(el) => {
-                        videoRefs.current[item.id] = el;
-                      }}
-                      controls
-                      autoPlay
-                      playsInline
-                      preload="auto"
-                      loop={enBucle}
-                      poster={item.poster}
-                      onPlay={() => pausarOtros(item.id)}
-                      className="w-full h-full object-contain bg-[#141715]"
-                    >
-                      <source src={item.src} type="video/mp4" />
-                      Tu navegador no soporta la reproducción de vídeo HTML5.
-                    </video>
+                    <div className="relative w-full h-full flex items-center justify-center bg-[#141715]">
+                      <video
+                        ref={(el) => {
+                          videoRefs.current[item.id] = el;
+                        }}
+                        controls
+                        autoPlay
+                        playsInline
+                        preload="auto"
+                        loop={enBucle}
+                        poster={item.poster}
+                        onLoadStart={() => setCargandoVideoId(item.id)}
+                        onWaiting={() => setCargandoVideoId(item.id)}
+                        onCanPlay={() =>
+                          setCargandoVideoId((prev) => (prev === item.id ? null : prev))
+                        }
+                        onPlaying={() =>
+                          setCargandoVideoId((prev) => (prev === item.id ? null : prev))
+                        }
+                        onPlay={() => pausarOtros(item.id)}
+                        className="w-full h-full object-contain bg-[#141715]"
+                      >
+                        <source src={item.src} type="video/mp4" />
+                        Tu navegador no soporta la reproducción de vídeo HTML5.
+                      </video>
+                      {cargandoVideoId === item.id && (
+                        <div className="pointer-events-none absolute inset-0 bg-[#141715]/45 flex items-center justify-center">
+                          <span className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-[#1F2421]/90 text-[#F7F4EE] text-xs font-semibold border border-white/15 shadow-lg">
+                            <Loader2 className="w-4 h-4 animate-spin text-[#5BB8BD]" />
+                            Cargando vídeo…
+                          </span>
+                        </div>
+                      )}
+                    </div>
                   ) : (
                     <button
                       type="button"
                       onClick={() => {
                         pausarOtros(item.id);
+                        setCargandoVideoId(item.id);
                         setVideoActivoId(item.id);
                       }}
                       className="group relative w-full h-full flex items-center justify-center cursor-pointer"
